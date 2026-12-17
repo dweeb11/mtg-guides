@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
 CURRENT_SET = DATA / "current-set.json"
+LIMITED_ARCHIVES = DATA / "limited-archives.json"
 
 
 def asset_prefix(depth: int) -> str:
@@ -84,6 +85,31 @@ def format_long_date(ymd: str) -> str:
 
     y, m, d = (int(part) for part in ymd.split("-"))
     return date(y, m, d).strftime("%b %-d, %Y")
+
+
+def load_limited_archives() -> list[dict]:
+    """Frozen Limited set guides for the homepage Archives list."""
+    if not LIMITED_ARCHIVES.exists():
+        return []
+    payload = json.loads(LIMITED_ARCHIVES.read_text(encoding="utf-8"))
+    rows = payload.get("archives") or []
+    return sorted(rows, key=lambda row: row.get("freeze_date") or "", reverse=True)
+
+
+def archived_set_codes() -> set[str]:
+    return {
+        str(row.get("set_code") or "").upper()
+        for row in load_limited_archives()
+        if row.get("set_code")
+    }
+
+
+def archived_guide_slugs() -> set[str]:
+    return {str(row.get("guide_slug") or "") for row in load_limited_archives() if row.get("guide_slug")}
+
+
+def archived_data_dirs() -> set[str]:
+    return {str(row.get("data_dir") or "") for row in load_limited_archives() if row.get("data_dir")}
 
 
 def last_updated_label() -> str:

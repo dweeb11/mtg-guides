@@ -10,12 +10,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib_notebook import (  # noqa: E402
+    format_long_date,
     last_updated_label,
     latest_offbeat_edition,
     latest_offbeat_href,
     lede,
     limited_guide_href,
     load_current_set,
+    load_limited_archives,
     notebook_close,
     notebook_head,
     notebook_open,
@@ -98,6 +100,14 @@ def build() -> str:
     offbeat_href = latest_offbeat_href(0)
     edition = latest_offbeat_edition() or as_of
     updated = last_updated_label()
+    archive_items = "\n".join(
+        (
+            f'          <li><a href="{row.get("href") or ("./" + row.get("guide_slug", "") + "/")}">'
+            f'{row.get("title") or row.get("set_code")}</a>'
+            f' · frozen {format_long_date(row["freeze_date"]) if row.get("freeze_date") else "—"}</li>'
+        )
+        for row in load_limited_archives()
+    )
 
     return (
         notebook_head(
@@ -143,13 +153,9 @@ def build() -> str:
 
       <section class="sheet" id="archives">
         <h2>Archives</h2>
-        <p class="deck">Older set tutors and Standard snapshots, same notebook.</p>
+        <p class="deck">Older set tutors, frozen at their last update before the next set.</p>
         <ul class="archive-list">
-          <li><a href="./fracture/">Reality Fracture</a> · Limited archive · Oct 7, 2026</li>
-          <li><a href="./hobbit/">The Hobbit</a> · Limited archive · Aug 12, 2026</li>
-          <li><a href="./standard-bo1-2026-10-07/">Standard BO1 · Oct 7, 2026</a></li>
-          <li><a href="./standard-bo1-2026-08-13/">Standard BO1 · Aug 13, 2026</a></li>
-          <li><a href="./standard-bo1-offbeat/">Bo1 off-meta edition index</a></li>
+{archive_items}
         </ul>
       </section>
 

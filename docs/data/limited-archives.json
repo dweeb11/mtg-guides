@@ -1,0 +1,22 @@
+{
+  "schema": "mtg-guides.limited-archives.v1",
+  "notes": "Frozen Limited set guides. Weekly refresh must never rewrite these guide folders or their data_dir. When a new Premier Draft set takes over, snapshot the outgoing guide and append it here with freeze_date.",
+  "archives": [
+    {
+      "set_code": "FRA",
+      "data_dir": "fra",
+      "guide_slug": "fracture",
+      "title": "Reality Fracture",
+      "freeze_date": "2026-10-07",
+      "href": "./fracture/"
+    },
+    {
+      "set_code": "HOB",
+      "data_dir": null,
+      "guide_slug": "hobbit",
+      "title": "The Hobbit",
+      "freeze_date": "2026-08-12",
+      "href": "./hobbit/"
+    }
+  ]
+}

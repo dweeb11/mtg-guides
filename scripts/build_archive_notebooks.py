@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Rebuild archive set/standard pages in the site notebook chrome."""
+"""Rebuild archive set/standard pages in the site notebook chrome.
+
+Limited set folders listed in docs/data/limited-archives.json are frozen:
+weekly refresh must not rewrite them. This script is a manual/explicit rebuild
+only — do not call it from the scheduled data refresh.
+"""
 
 from __future__ import annotations
 

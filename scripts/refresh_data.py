@@ -31,6 +31,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "docs" / "data"
+DOCS_ROOT = ROOT / "docs"
+CURRENT_SET_PATH = DATA_ROOT / "current-set.json"
+LIMITED_ARCHIVES_PATH = DATA_ROOT / "limited-archives.json"
 USER_AGENT = "mtg-guides/1.0 (https://github.com/dweeb11/mtg-guides; fan project; contact via GitHub issues)"
 MIN_GAMES_FOR_RATE = 500
 REQUEST_PAUSE_S = 0.12
@@ -550,6 +553,71 @@ def write_json(path: Path, obj: Any) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def load_limited_archives() -> dict[str, Any]:
+    if not LIMITED_ARCHIVES_PATH.exists():
+        return {
+            "schema": "mtg-guides.limited-archives.v1",
+            "notes": (
+                "Frozen Limited set guides. Weekly refresh must never rewrite these "
+                "guide folders or their data_dir."
+            ),
+            "archives": [],
+        }
+    return json.loads(LIMITED_ARCHIVES_PATH.read_text(encoding="utf-8"))
+
+
+def archived_codes() -> set[str]:
+    return {
+        str(row.get("set_code") or "").upper()
+        for row in (load_limited_archives().get("archives") or [])
+        if row.get("set_code")
+    }
+
+
+def archived_data_dirs() -> set[str]:
+    return {
+        str(row.get("data_dir") or "")
+        for row in (load_limited_archives().get("archives") or [])
+        if row.get("data_dir")
+    }
+
+
+def load_current_set_pointer() -> dict[str, Any] | None:
+    if not CURRENT_SET_PATH.exists():
+        return None
+    return json.loads(CURRENT_SET_PATH.read_text(encoding="utf-8"))
+
+
+def freeze_outgoing_set(outgoing: dict[str, Any], *, freeze_date: str) -> None:
+    """Snapshot the outgoing Limited guide into the archives registry (folders stay put)."""
+    code = str(outgoing.get("set_code") or "").upper()
+    if not code:
+        return
+    payload = load_limited_archives()
+    archives = payload.setdefault("archives", [])
+    if any(str(row.get("set_code") or "").upper() == code for row in archives):
+        return
+    slug = outgoing.get("guide_slug") or outgoing.get("data_dir") or code.lower()
+    archives.append(
+        {
+            "set_code": code,
+            "data_dir": outgoing.get("data_dir"),
+            "guide_slug": slug,
+            "title": outgoing.get("set_name") or code,
+            "freeze_date": freeze_date,
+            "href": f"./{slug}/",
+        }
+    )
+    write_json(LIMITED_ARCHIVES_PATH, payload)
+    guide_dir = DOCS_ROOT / str(slug)
+    if guide_dir.is_dir():
+        print(
+            f"froze Limited archive {code} → {guide_dir.relative_to(ROOT)} "
+            f"(freeze_date {freeze_date})",
+            file=sys.stderr,
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--set", required=True, help="Set code, e.g. TRK or FRA")
@@ -570,6 +638,18 @@ def main(argv: list[str] | None = None) -> int:
     code = args.set.upper()
     out_dir = Path(args.out_dir) if args.out_dir else DATA_ROOT / code.lower()
 
+    if code in archived_codes() or out_dir.name in archived_data_dirs():
+        print(
+            f"error: {code} is a frozen Limited archive. "
+            "Weekly refresh must not rewrite archived set data or guide folders. "
+            "See docs/data/limited-archives.json.",
+            file=sys.stderr,
+        )
+        return 2
+
+    current = load_current_set_pointer()
+    rotating = bool(current and str(current.get("set_code") or "").upper() not in ("", code))
+
     print(f"Refreshing {code} ({args.format}) → {out_dir}", file=sys.stderr)
     payload = build_payload(
         set_code=code,
@@ -577,6 +657,14 @@ def main(argv: list[str] | None = None) -> int:
         start_date=args.start_date,
         end_date=args.end_date,
     )
+
+    meta = payload["meta"]
+    set_info = meta.get("set") or {}
+    freeze_date = meta.get("as_of_label") or (meta.get("generated_at") or "")[:10]
+
+    # New Premier Draft set: freeze the outgoing guide in place, then point current at the new set.
+    if rotating and current:
+        freeze_outgoing_set(current, freeze_date=freeze_date or iso_now()[:10])
 
     write_json(out_dir / "meta.json", payload["meta"])
     write_json(out_dir / "cards.json", {"meta": payload["meta"], "cards": payload["cards"]})
@@ -603,11 +691,9 @@ def main(argv: list[str] | None = None) -> int:
     }
     write_json(out_dir / "cardmap.json", cardmap)
 
-    meta = payload["meta"]
-    set_info = meta.get("set") or {}
     # Pointer for homepage hero + current-guide links (rebuild home after refresh).
     write_json(
-        DATA_ROOT / "current-set.json",
+        CURRENT_SET_PATH,
         {
             "set_code": code,
             "data_dir": out_dir.name,
