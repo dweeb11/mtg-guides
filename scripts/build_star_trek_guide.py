@@ -18,6 +18,7 @@ from lib_notebook import (  # noqa: E402
     notebook_open,
     page_tools,
     photo_clip,
+    site_nav_links,
 )
 
 OUT = ROOT / "docs" / "star-trek" / "index.html"
@@ -154,11 +155,10 @@ def traps_html() -> str:
 
 def build() -> str:
     arches = "\n".join(arch_panel(*a) for a in ARCHETYPES)
-    nav = """
+    path_extra = """
           <button type="button" class="tab path-btn active" data-path="both">Both</button>
           <button type="button" class="tab path-btn" data-path="draft">Draft</button>
           <button type="button" class="tab path-btn" data-path="sealed">Sealed</button>
-          <a class="tool" href="../standard-bo1-offbeat/">Offbeat</a>
 """
     body = (
         notebook_head(
@@ -170,7 +170,11 @@ def build() -> str:
             summary="../data/trk/summary.json",
         )
         + notebook_open()
-        + page_tools(brand_href="../", brand_html='TRK · <span>notebook</span>', nav_html=nav)
+        + page_tools(
+            brand_href="../",
+            brand_html='TRK · <span>notebook</span>',
+            nav_html=site_nav_links(depth=1, extra_html=path_extra),
+        )
         + photo_clip(
             src=HERO_ART,
             alt=f"Art from {HERO}",

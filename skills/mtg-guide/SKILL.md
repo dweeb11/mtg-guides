@@ -1,6 +1,6 @@
 ---
 name: mtg-guide
-description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering — Limited set tutors and weekly Standard BO1 offbeat spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
+description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering — Limited set tutors and weekly Standard BO1 off-meta spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
 version: 1.1.0
 author: dweeb11
 license: MIT

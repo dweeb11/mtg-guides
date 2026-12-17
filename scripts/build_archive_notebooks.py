@@ -15,6 +15,7 @@ from lib_notebook import (  # noqa: E402
     notebook_head,
     notebook_open,
     page_tools,
+    site_nav_links,
 )
 
 ARCHIVES = [
@@ -28,7 +29,6 @@ ARCHIVES = [
         "meta": "Archive · researched Sep 29 · updated Oct 7, 2026",
         "storage": "fra-archive",
         "depth": 1,
-        "nav_extra": '<a class="tool" href="../star-trek/">Star Trek</a>',
     },
     {
         "path": ROOT / "docs" / "hobbit" / "index.html",
@@ -40,7 +40,6 @@ ARCHIVES = [
         "meta": "Archive · Aug 12, 2026",
         "storage": "hob-archive",
         "depth": 1,
-        "nav_extra": '<a class="tool" href="../star-trek/">Star Trek</a>',
     },
     {
         "path": ROOT / "docs" / "standard-bo1-2026-10-07" / "index.html",
@@ -52,7 +51,6 @@ ARCHIVES = [
         "meta": "Archive · Oct 7, 2026",
         "storage": "std-bo1-20261007",
         "depth": 1,
-        "nav_extra": '<a class="tool" href="../standard-bo1-offbeat/">Offbeat</a>',
     },
     {
         "path": ROOT / "docs" / "standard-bo1-2026-08-13" / "index.html",
@@ -64,7 +62,6 @@ ARCHIVES = [
         "meta": "Archive · Aug 13, 2026",
         "storage": "std-bo1-20260813",
         "depth": 1,
-        "nav_extra": '<a class="tool" href="../standard-bo1-offbeat/">Offbeat</a>',
     },
 ]
 
@@ -151,7 +148,6 @@ def build_one(spec: dict) -> None:
     content, inline_scripts = extract_main(raw)
     depth = spec["depth"]
     home = "../" * depth
-    nav = f'{spec["nav_extra"]}\n          <a class="tool" href="{home}">Home</a>'
     html = (
         notebook_head(
             title=spec["title"],
@@ -161,7 +157,11 @@ def build_one(spec: dict) -> None:
         )
         + LEGACY_CSS
         + notebook_open()
-        + page_tools(brand_href=home, brand_html=spec["brand"], nav_html=nav)
+        + page_tools(
+            brand_href=home,
+            brand_html=spec["brand"],
+            nav_html=site_nav_links(depth=depth),
+        )
         + lede(title=spec["heading"], stand=spec["stand"], meta=spec["meta"])
         + f'\n      <section class="sheet legacy-wrap">\n{content}\n      </section>\n'
         + notebook_close(depth=depth, extra_scripts=inline_scripts)

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import html
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs" / "data"
+CURRENT_SET = DATA / "current-set.json"
 
 
 def asset_prefix(depth: int) -> str:
@@ -15,6 +18,108 @@ def asset_prefix(depth: int) -> str:
 
 def home_href(depth: int) -> str:
     return "../" * depth or "./"
+
+
+def depth_prefix(depth: int) -> str:
+    return "../" * depth or "./"
+
+
+def load_current_set() -> dict:
+    """Active Limited set pointer (written by refresh_data)."""
+    if CURRENT_SET.exists():
+        return json.loads(CURRENT_SET.read_text(encoding="utf-8"))
+    meta_path = DATA / "trk" / "meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    set_info = meta.get("set") or {}
+    pointer = {
+        "set_code": set_info.get("code") or "TRK",
+        "data_dir": "trk",
+        "set_name": set_info.get("name") or "Star Trek",
+        "guide_href": f"./{set_info.get('slug') or 'star-trek'}/",
+        "guide_slug": set_info.get("slug") or "star-trek",
+    }
+    CURRENT_SET.write_text(json.dumps(pointer, indent=2) + "\n", encoding="utf-8")
+    return pointer
+
+
+def limited_guide_href(depth: int) -> str:
+    """Relative link to the current Limited guide (follows current-set.json)."""
+    current = load_current_set()
+    slug = current.get("guide_slug") or "star-trek"
+    return f"{depth_prefix(depth)}{slug}/"
+
+
+def latest_offbeat_edition() -> str | None:
+    """Newest Standard BO1 off-meta edition folder name (YYYY-MM-DD), if any."""
+    root = ROOT / "docs" / "standard-bo1-offbeat"
+    if not root.exists():
+        return None
+    editions = sorted(
+        (p.name for p in root.iterdir() if p.is_dir() and (p / "index.html").exists()),
+        reverse=True,
+    )
+    return editions[0] if editions else None
+
+
+def latest_offbeat_href(depth: int) -> str:
+    """Relative link to the newest Standard BO1 off-meta edition."""
+    edition = latest_offbeat_edition()
+    if edition:
+        return f"{depth_prefix(depth)}standard-bo1-offbeat/{edition}/"
+    return f"{depth_prefix(depth)}standard-bo1-offbeat/"
+
+
+def _parse_ymd(value: str | None) -> str | None:
+    if not value:
+        return None
+    text = value.strip()
+    if len(text) >= 10 and text[4] == "-" and text[7] == "-":
+        return text[:10]
+    return None
+
+
+def format_long_date(ymd: str) -> str:
+    """Format YYYY-MM-DD as 'Mon D, YYYY'."""
+    from datetime import date
+
+    y, m, d = (int(part) for part in ymd.split("-"))
+    return date(y, m, d).strftime("%b %-d, %Y")
+
+
+def last_updated_label() -> str:
+    """Human 'Last updated …' from newest Limited data / off-meta edition date."""
+    candidates: list[str] = []
+    current = load_current_set()
+    for key in ("as_of_label", "generated_at"):
+        parsed = _parse_ymd(current.get(key) if isinstance(current.get(key), str) else None)
+        if parsed:
+            candidates.append(parsed)
+    data_dir = current.get("data_dir")
+    if data_dir:
+        meta_path = DATA / data_dir / "meta.json"
+        if meta_path.exists():
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            for key in ("as_of_label", "generated_at"):
+                parsed = _parse_ymd(meta.get(key) if isinstance(meta.get(key), str) else None)
+                if parsed:
+                    candidates.append(parsed)
+    edition = latest_offbeat_edition()
+    if edition:
+        candidates.append(edition)
+    if not candidates:
+        return "Last updated"
+    newest = max(candidates)
+    return f"Last updated {format_long_date(newest)}"
+
+
+def site_nav_links(*, depth: int, extra_html: str = "") -> str:
+    """Sitewide nav labels: Limited + Bo1 Off-Meta (plus optional page-local controls)."""
+    limited = limited_guide_href(depth)
+    offbeat = latest_offbeat_href(depth)
+    extra = (extra_html.strip() + "\n") if extra_html.strip() else ""
+    return f"""{extra}          <a class="tool" href="{html.escape(limited)}">Limited</a>
+          <a class="tool tool-offmeta" href="{html.escape(offbeat)}">Bo1 Off-Meta</a>
+"""
 
 
 def notebook_head(
