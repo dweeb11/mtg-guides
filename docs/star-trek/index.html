@@ -3,356 +3,265 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Star Trek Limited Guide — Draft &amp; Sealed | mtg-guides</title>
-<meta name="description" content="Ten-minute Star Trek (TRK) Limited tutor: archetypes, traps, top commons, and 17Lands grades for Draft and Sealed."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../assets/guide.css"/>
-<link rel="stylesheet" href="../assets/themes/trk.css"/>
+<title>Star Trek Limited — Draft &amp; Sealed | mtg-guides</title>
+<meta name="description" content="Star Trek Limited tutor as a player&#x27;s notebook — sleeved cards on a dotted page."/>
+<link rel="stylesheet" href="../assets/notebook.css"/>
 </head>
 <body>
-<div style="margin:0;padding:10px 16px;background:#1c1915;color:#f4efe6;font:14px/1.4 Georgia,serif;text-align:center">
-  Visual redesign in progress — <a href="../styles/" style="color:#f0c75e">compare magazine / binder / field guide</a> (real Scryfall card images). This page is the previous skin.
-</div>
-
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <a class="brand" href="../"><div class="brand-mark">TRK</div><div class="brand-text"><strong>Star Trek</strong><span>Limited · Draft &amp; Sealed</span></div></a>
-  <div class="topbar-meta">
-    <span class="status-pill">Data 2026-12-17</span>
-    <button type="button" class="ghost-btn" onclick="window.print()">Print</button>
-    <button type="button" class="ghost-btn" onclick="resetProg()">Reset</button>
+<div class="notebook">
+  <div class="notebook-spread">
+    <div class="facing-edge" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="notebook-inner">
+    <div class="bookmark" aria-hidden="true"></div>
+    <div class="bookmark alt" aria-hidden="true"></div>
+    <div class="washi washi-a" aria-hidden="true"></div>
+    <div class="washi washi-b" aria-hidden="true"></div>
+    <div class="page-pad" id="main">
+
+      <div class="page-tools">
+        <a class="brand" href="../">TRK · <span>notebook</span></a>
+        <nav>
+          
+          <button type="button" class="tab path-btn active" data-path="both">Both</button>
+          <button type="button" class="tab path-btn" data-path="draft">Draft</button>
+          <button type="button" class="tab path-btn" data-path="sealed">Sealed</button>
+          <a class="tool" href="../standard-bo1-offbeat/">Offbeat</a>
+
+          <a class="tool" href="#" data-page-toggle>cool page</a>
+        </nav>
+      </div>
+
+      <div class="photo-clip reveal" id="top">
+        <span class="tape" aria-hidden="true"></span>
+        <figure class="photo">
+          <img src="https://cards.scryfall.io/art_crop/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" alt="Art from Seven of Nine" width="1200" height="520"/>
+          <figcaption>taped-in art_crop · Seven of Nine · Scryfall</figcaption>
+        </figure>
+      </div>
+
+      <header class="lede reveal">
+        <h1>Star Trek Limited notes</h1>
+        <p class="stand">What a strong player would scribble before sitting down — keepers sleeved on the page, arrows where it matters.</p>
+        <p class="meta">449,350 games · baseline 55.0% · data 2026-12-17 · Premier Draft through Feb 2, 2027</p>
+      </header>
+
+      <section class="sheet" id="primer">
+        <h2>Cheat sheet</h2>
+        <p class="deck">Read once. Then draft.</p>
+        <p class="note note-pin">red first — trust the lanes</p>
+        
+<div class="cheat-punch">
+  <div class="hit reveal">
+    <h3>Default plan</h3>
+    <ol>
+      <li>Prioritize <strong>red</strong>.</li>
+      <li>Take clean interaction early.</li>
+      <li>Stay open through pack 1.</li>
+      <li>Play Planet duals.</li>
+    </ol>
   </div>
-</header>
-
-<div class="page">
-  <header class="hero" id="top">
-    <div class="hero-inner">
-      <div class="eyebrow">Arena Nov 10 · Tabletop Nov 13 · Premier Draft through Feb 2, 2027</div>
-      <h1>Know the set before you <em>engage.</em></h1>
-      <p class="lede">The ten-minute version of what a strong Limited player would tell you before a Star Trek draft or sealed: which pairs are winning, which commons punch up, and which shiny traps to leave for the table.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#primer">Open the cheat sheet</a>
-        <a class="btn btn-secondary" href="#archetypes">See the ten archetypes</a>
-      </div>
-      <div class="kpi-row">
-        <div class="kpi"><b>10</b><span>Archetypes</span></div>
-        <div class="kpi"><b>449,350</b><span>17Lands games</span></div>
-        <div class="kpi"><b>55.0%</b><span>Baseline WR</span></div>
-        <div class="kpi"><b>BR</b><span>Best pair right now</span></div>
-      </div>
-      <div class="data-banner">
-        <strong>Grades from public data.</strong>
-        Card tiers and pair win rates come from 17Lands Premier Draft
-        (<span id="data-stamp">generated 2026-12-17 · 449,350 games · baseline 55.0%</span>).
-        Prefer GIH win rate when published; otherwise deck win rate. Mythics and thin samples stay unrated.
-        Strategy prose is agent-authored and should be re-checked weekly against a fresh data pull.
-        Win-rate data © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.
-      </div>
-    </div>
-  </header>
-
-  <section class="primer" id="primer" data-search="primer cheat sheet mulligan splash">
-    <div class="primer-head">
-      <h2>Pre-draft cheat sheet</h2>
-      <p>Read this once. Then draft.</p>
-    </div>
-    <div class="primer-grid">
-      <div class="primer-block">
-        <h3>Default plan</h3>
-        <ol>
-          <li>Prioritize <strong>red</strong> — it has the deepest removal and the best pair partners.</li>
-          <li>Take clean interaction early: <a class="c" href="https://scryfall.com/card/trk/164/plasma-cascade?utm_source=api" target="_blank" rel="noopener" data-cname="Plasma Cascade" data-small="https://cards.scryfall.io/small/front/3/c/3c786a2f-3de4-4b24-a3a0-15b1f2a07324.jpg?1785981557" data-normal="https://cards.scryfall.io/normal/front/3/c/3c786a2f-3de4-4b24-a3a0-15b1f2a07324.jpg?1785981557">Plasma Cascade</a>, <a class="c" href="https://scryfall.com/card/trk/114/hes-dead-jim?utm_source=api" target="_blank" rel="noopener" data-cname="He&#x27;s Dead, Jim" data-small="https://cards.scryfall.io/small/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492" data-normal="https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492">He&#x27;s Dead, Jim</a>, <a class="c" href="https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api" target="_blank" rel="noopener" data-cname="Malfunctioning Holodeck" data-small="https://cards.scryfall.io/small/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" data-normal="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349">Malfunctioning Holodeck</a>, <a class="c" href="https://scryfall.com/card/trk/190/common-goal?utm_source=api" target="_blank" rel="noopener" data-cname="Common Goal" data-small="https://cards.scryfall.io/small/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568" data-normal="https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568">Common Goal</a>.</li>
-          <li>Stay open through pack 1; commit when a signpost uncommon or two strong gold cards appear.</li>
-          <li>Play your Planet duals. They fix, gain life, and feed Strange New Worlds.</li>
-        </ol>
-      </div>
-      <div class="primer-block">
-        <h3>Pairs to prefer</h3>
-        <ul>
-          <li><strong>BR Klingons</strong> — best win rate; sacrifice tokens that attack now.</li>
-          <li><strong>BG Archaeology</strong> / <strong>RG Landfall</strong> — close seconds; green bodies travel well.</li>
-          <li><strong>RW Command</strong> — fine when open; attack for 8+ total power.</li>
-          <li><strong>Avoid forcing UB Dilemmas</strong> unless the modal payoffs are absurd — lowest pair WR.</li>
-        </ul>
-      </div>
-      <div class="primer-block">
-        <h3>Do not</h3>
-        <ul>
-          <li>Station every Spacecraft. Two or three is plenty; tapping attackers to charge ships loses races.</li>
-          <li>Take <a class="c" href="https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api" target="_blank" rel="noopener" data-cname="Malfunctioning Holodeck" data-small="https://cards.scryfall.io/small/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" data-normal="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349">Malfunctioning Holodeck</a> / <a class="c" href="https://scryfall.com/card/trk/114/hes-dead-jim?utm_source=api" target="_blank" rel="noopener" data-cname="He&#x27;s Dead, Jim" data-small="https://cards.scryfall.io/small/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492" data-normal="https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492">He&#x27;s Dead, Jim</a> on vibe alone — both go early but win closer to average; <a class="c" href="https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api" target="_blank" rel="noopener" data-cname="Oberth-Class Starship" data-small="https://cards.scryfall.io/small/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" data-normal="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187">Oberth-Class Starship</a> often wins more.</li>
-          <li>Force Strange New Worlds without differently named lands (Planets, Anomalies, off-color basics).</li>
-          <li>Splash double-pipped cards. Single-pip only.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <div class="controls">
-    <div class="tabs">
-      <button type="button" class="tab" data-path="both">Both</button>
-      <button type="button" class="tab" data-path="draft">Draft</button>
-      <button type="button" class="tab" data-path="sealed">Sealed</button>
-    </div>
-    <div class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Search cards, mechanics…" autocomplete="off"/><kbd>/</kbd></div>
+  <div class="hit reveal">
+    <h3>Prefer</h3>
+    <ul>
+      <li><strong>BR</strong> Klingons</li>
+      <li><strong>BG</strong> / <strong>RG</strong> next</li>
+      <li>RW when open</li>
+    </ul>
   </div>
-
-  <div class="shell">
-    <nav class="toc" aria-label="Contents">
-      <h3>Contents</h3>
-      <a href="#primer">Cheat sheet</a>
-      <a href="#overview">Overview</a>
-      <a href="#mechanics">Mechanics</a>
-      <a href="#archetypes">Archetypes</a>
-      <a href="#cards">Top cards</a>
-      <div data-path="draft"><a href="#draft">Draft</a></div>
-      <div data-path="sealed"><a href="#sealed">Sealed</a></div>
-      <a href="#traps">Traps</a>
-      <a href="#sources">Sources</a>
-    </nav>
-
-    <main id="main">
-      <section class="section" id="overview">
-        <div class="section-head"><h2>Overview</h2><span class="badge">Start here</span></div>
-        <div class="prose">
-          <p><strong>Magic: The Gathering | Star Trek (TRK)</strong> is a Universes Beyond expansion drafted on Arena since <strong>Nov 10, 2026</strong> (tabletop Nov 13). Premier / Pick-Two / Traditional Draft run through <strong>Feb 2, 2027</strong>. Design lead Gavin Verhey aimed at “build-up” Limited — games that escalate — with classic aggro still supported (especially black-red Klingons).</p>
-          <div class="callout">Speed sits mid-to-slow if both players station ships, but red pairs punish hesitation. Expect longer games than a pure aggro set, shorter than a pure control set.</div>
-          <ul>
-            <li><strong>Boosters:</strong> Play Boosters; Draft = 3, Sealed = 6.</li>
-            <li><strong>Skeleton:</strong> 40 cards, ~23 spells / 17 lands (16 with landcyclers).</li>
-            <li><strong>Fixing:</strong> Common Planet duals (enter tapped, gain 1) + artifacts like <a class="c" href="https://scryfall.com/card/trk/259/class-f-shuttlecraft?utm_source=api" target="_blank" rel="noopener" data-cname="Class-F Shuttlecraft" data-small="https://cards.scryfall.io/small/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394" data-normal="https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394">Class-F Shuttlecraft</a>.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="mechanics">
-        <div class="section-head"><h2>Mechanics</h2><span class="badge">Limited translation</span></div>
-        <div class="prose">
-          <p>Official design notes from <em>Trekking Through Design</em> (Gavin Verhey, Oct 23, 2026). Reminder text paraphrased for Limited — always defer to the card.</p>
-        </div>
-        <div class="mech-grid" style="margin-top:12px">
-          <details class="detail" open data-search="station spacecraft charge">
-            <summary>Station — Spacecraft</summary>
-            <p class="reminder">Tap other creatures you control to put charge counters on a Spacecraft; at a threshold it becomes a creature (usually a flier).</p>
-            <p><strong>Limited:</strong> Early artifact impact, later payoff. Over-stationing means not attacking. Core of WU; splashable elsewhere.</p>
-          </details>
-          <details class="detail" open data-search="face a dilemma modal">
-            <summary>Face a dilemma</summary>
-            <p class="reminder">You face a dilemma when you choose one or more modes on a spell or ability.</p>
-            <p><strong>Limited:</strong> UB’s engine. Modal cards must be playable alone — payoffs like <a class="c" href="https://scryfall.com/card/trk/252/seven-of-nine?utm_source=api" target="_blank" rel="noopener" data-cname="Seven of Nine" data-small="https://cards.scryfall.io/small/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" data-normal="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768">Seven of Nine</a> are bonuses, not excuses for bad modal spells.</p>
-          </details>
-          <details class="detail" open data-search="strange new worlds lands">
-            <summary>Strange new worlds</summary>
-            <p class="reminder">Counts differently named lands you control; rewards usually scale with the count.</p>
-            <p><strong>Limited:</strong> GU’s plan. Planet duals and Anomaly lands each add a name. Off-color basics are a real draft tactic. Signpost: <a class="c" href="https://scryfall.com/card/trk/254/the-traveler?utm_source=api" target="_blank" rel="noopener" data-cname="The Traveler" data-small="https://cards.scryfall.io/small/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396" data-normal="https://cards.scryfall.io/normal/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396">The Traveler</a>.</p>
-          </details>
-          <details class="detail" data-search="beam me up graveyard">
-            <summary>Beam me up</summary>
-            <p><strong>Limited:</strong> Recast from the graveyard by also returning a creature you control to hand. Best with enter triggers (<a class="c" href="https://scryfall.com/card/trk/66/interstellar-effigy?utm_source=api" target="_blank" rel="noopener" data-cname="Interstellar Effigy" data-small="https://cards.scryfall.io/small/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241" data-normal="https://cards.scryfall.io/normal/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241">Interstellar Effigy</a>).</p>
-          </details>
-          <details class="detail" data-search="power 8 command attack">
-            <summary>Attack with 8+ power</summary>
-            <p><strong>Limited:</strong> RW Command threshold. Cheap fat and tokens get there fast. Signposts: <a class="c" href="https://scryfall.com/card/trk/243/kirk-commanding-officer?utm_source=api" target="_blank" rel="noopener" data-cname="Kirk, Commanding Officer" data-small="https://cards.scryfall.io/small/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356" data-normal="https://cards.scryfall.io/normal/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356">Kirk, Commanding Officer</a>, <a class="c" href="https://scryfall.com/card/trk/256/worf-honor-bound-warrior?utm_source=api" target="_blank" rel="noopener" data-cname="Worf, Honor-Bound Warrior" data-small="https://cards.scryfall.io/small/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408" data-normal="https://cards.scryfall.io/normal/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408">Worf</a>.</p>
-          </details>
-          <details class="detail" data-search="federation diversity mission">
-            <summary>Federation / Missions</summary>
-            <p><strong>Limited:</strong> Federation (diverse creature types, non-Borg) is a light touch. Missions gain quest counters — often too slow unless already winning.</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="section" id="archetypes">
-        <div class="section-head"><h2>Archetypes</h2><span class="badge">Ten pairs · Wizards</span></div>
-        <div class="prose">
-          <p>Each pair has a mechanical theme and a creative through-line (Verhey / Ethan Fleischer). Win rates below are 17Lands Premier Draft pair rates vs the 55.0% baseline.</p>
-          <div class="controls" style="margin:8px 0 12px">
-            <div class="tabs">
-              <button type="button" class="pill tab active" onclick="filtArch('all')">All</button>
-              <button type="button" class="pill tab" onclick="filtArch('aggro')">Aggro</button>
-              <button type="button" class="pill tab" onclick="filtArch('mid')">Mid</button>
-              <button type="button" class="pill tab" onclick="filtArch('control')">Control</button>
-            </div>
-          </div>
-        </div>
-        <div class="arch-grid">
-          <article class="arch" data-tags="aggro mid" data-search="BR klingon sacrifice duras" data-name="br">
-            <div class="arch-top"><span class="mana B">B</span><span class="mana R">R</span><h3>Klingons &amp; Dies</h3><span class="wr-pill ">57.5% WR</span></div>
-            <p class="plan">Hasty tokens that attack, then die for value. Clearest “just take the good cards” pair in the set.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/247/lrell-fierce-visionary?utm_source=api" target="_blank" rel="noopener" data-cname="L&#x27;Rell, Fierce Visionary" data-small="https://cards.scryfall.io/small/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377" data-normal="https://cards.scryfall.io/normal/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377">L&#x27;Rell</a> · <a class="c" href="https://scryfall.com/card/trk/235/the-duras-sisters?utm_source=api" target="_blank" rel="noopener" data-cname="The Duras Sisters" data-small="https://cards.scryfall.io/small/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321" data-normal="https://cards.scryfall.io/normal/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321">The Duras Sisters</a></p>
-          </article>
-          <article class="arch" data-tags="mid" data-search="BG graveyard archaeology" data-name="bg">
-            <div class="arch-top"><span class="mana B">B</span><span class="mana G">G</span><h3>Archaeology Graveyard</h3><span class="wr-pill ">56.7% WR</span></div>
-            <p class="plan">Value when cards leave the graveyard. Card quality stays high when synergies miss.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/255/vash-freelance-archaeologist?utm_source=api" target="_blank" rel="noopener" data-cname="Vash, Freelance Archaeologist" data-small="https://cards.scryfall.io/small/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403" data-normal="https://cards.scryfall.io/normal/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403">Vash</a> · <a class="c" href="https://scryfall.com/card/trk/232/daniels-temporal-agent?utm_source=api" target="_blank" rel="noopener" data-cname="Daniels, Temporal Agent" data-small="https://cards.scryfall.io/small/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309" data-normal="https://cards.scryfall.io/normal/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309">Daniels</a></p>
-          </article>
-          <article class="arch" data-tags="mid aggro" data-search="RG landfall away team" data-name="rg">
-            <div class="arch-top"><span class="mana R">R</span><span class="mana G">G</span><h3>Away Team Landfall</h3><span class="wr-pill ">56.5% WR</span></div>
-            <p class="plan">Extra land drops into tokens and mana. Prefers more lands / fetch effects over a single dual.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/229/cleveland-booker-empath?utm_source=api" target="_blank" rel="noopener" data-cname="Cleveland Booker, Empath" data-small="https://cards.scryfall.io/small/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285" data-normal="https://cards.scryfall.io/normal/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285">Cleveland Booker</a> · <a class="c" href="https://scryfall.com/card/trk/231/dal-rel-augment-orphan?utm_source=api" target="_blank" rel="noopener" data-cname="Dal R&#x27;El, Augment Orphan" data-small="https://cards.scryfall.io/small/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298" data-normal="https://cards.scryfall.io/normal/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298">Dal R&#x27;El</a></p>
-          </article>
-          <article class="arch" data-tags="aggro" data-search="RW command 8 power kirk worf" data-name="rw">
-            <div class="arch-top"><span class="mana R">R</span><span class="mana W">W</span><h3>Command (8+ power)</h3><span class="wr-pill ">56.1% WR</span></div>
-            <p class="plan">Go wide or grow, then cash attacks once total power hits 8.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/243/kirk-commanding-officer?utm_source=api" target="_blank" rel="noopener" data-cname="Kirk, Commanding Officer" data-small="https://cards.scryfall.io/small/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356" data-normal="https://cards.scryfall.io/normal/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356">Kirk</a> · <a class="c" href="https://scryfall.com/card/trk/256/worf-honor-bound-warrior?utm_source=api" target="_blank" rel="noopener" data-cname="Worf, Honor-Bound Warrior" data-small="https://cards.scryfall.io/small/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408" data-normal="https://cards.scryfall.io/normal/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408">Worf</a></p>
-          </article>
-          <article class="arch" data-tags="mid" data-search="UR scientists spells spock" data-name="ur">
-            <div class="arch-top"><span class="mana U">U</span><span class="mana R">R</span><h3>Scientists &amp; Spells</h3><span class="wr-pill mid">55.4% WR</span></div>
-            <p class="plan">Noncreature spells — and Spacecraft — trigger Scientist payoffs. Not pure spellslinger.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/253/spock-always-your-friend?utm_source=api" target="_blank" rel="noopener" data-cname="Spock, Always Your Friend" data-small="https://cards.scryfall.io/small/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391" data-normal="https://cards.scryfall.io/normal/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391">Spock</a> · <a class="c" href="https://scryfall.com/card/trk/238/gray-and-adira-forever-joined?utm_source=api" target="_blank" rel="noopener" data-cname="Gray and Adira, Forever Joined" data-small="https://cards.scryfall.io/small/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333" data-normal="https://cards.scryfall.io/normal/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333">Gray and Adira</a></p>
-          </article>
-          <article class="arch" data-tags="mid control" data-search="GU strange new worlds traveler" data-name="gu">
-            <div class="arch-top"><span class="mana G">G</span><span class="mana U">U</span><h3>Strange New Worlds</h3><span class="wr-pill mid">55.4% WR</span></div>
-            <p class="plan">Differently named lands scale your payoffs. Highest “homework” deck; rewarding when open.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/254/the-traveler?utm_source=api" target="_blank" rel="noopener" data-cname="The Traveler" data-small="https://cards.scryfall.io/small/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396" data-normal="https://cards.scryfall.io/normal/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396">The Traveler</a> · <a class="c" href="https://scryfall.com/card/trk/236/dvana-tendi-optimistic-ensign?utm_source=api" target="_blank" rel="noopener" data-cname="D&#x27;Vana Tendi, Optimistic Ensign" data-small="https://cards.scryfall.io/small/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323" data-normal="https://cards.scryfall.io/normal/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323">D&#x27;Vana Tendi</a></p>
-          </article>
-          <article class="arch" data-tags="mid" data-search="WB borg artifacts locutus" data-name="wb">
-            <div class="arch-top"><span class="mana W">W</span><span class="mana B">B</span><h3>Borg Artifacts</h3><span class="wr-pill mid">54.0% WR</span></div>
-            <p class="plan">Artifact creatures go wide; sacrifice the worst for the Collective. Strong early read; mid pair now.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/245/locutus-the-one-who-speaks?utm_source=api" target="_blank" rel="noopener" data-cname="Locutus, the One Who Speaks" data-small="https://cards.scryfall.io/small/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366" data-normal="https://cards.scryfall.io/normal/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366">Locutus</a> · <a class="c" href="https://scryfall.com/card/trk/258/zero-incorporeal-sensate?utm_source=api" target="_blank" rel="noopener" data-cname="Zero, Incorporeal Sensate" data-small="https://cards.scryfall.io/small/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418" data-normal="https://cards.scryfall.io/normal/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418">Zero</a></p>
-          </article>
-          <article class="arch" data-tags="mid" data-search="WU spacecraft artificers" data-name="wu">
-            <div class="arch-top"><span class="mana W">W</span><span class="mana U">U</span><h3>Spacecraft &amp; Artificers</h3><span class="wr-pill mid">53.2% WR</span></div>
-            <p class="plan">Station big fliers and protect them. Needs enter-value creatures and patience.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/239/hemmer-fixing-what-is-broken?utm_source=api" target="_blank" rel="noopener" data-cname="Hemmer, Fixing What Is Broken" data-small="https://cards.scryfall.io/small/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956" data-normal="https://cards.scryfall.io/normal/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956">Hemmer</a> · <a class="c" href="https://scryfall.com/card/trk/230/constable-odo?utm_source=api" target="_blank" rel="noopener" data-cname="Constable Odo" data-small="https://cards.scryfall.io/small/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297" data-normal="https://cards.scryfall.io/normal/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297">Constable Odo</a></p>
-          </article>
-          <article class="arch" data-tags="mid aggro" data-search="GW doctors counters phlox" data-name="gw">
-            <div class="arch-top"><span class="mana G">G</span><span class="mana W">W</span><h3>Doctors &amp; Counters</h3><span class="wr-pill mid">53.1% WR</span></div>
-            <p class="plan">Stack +1/+1 counters, draw on hits, turn sideways. Can borrow Spacecraft charge synergies.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/250/phlox-unorthodox-doctor?utm_source=api" target="_blank" rel="noopener" data-cname="Phlox, Unorthodox Doctor" data-small="https://cards.scryfall.io/small/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387" data-normal="https://cards.scryfall.io/normal/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387">Phlox</a> · <a class="c" href="https://scryfall.com/card/trk/234/the-doctor-emh?utm_source=api" target="_blank" rel="noopener" data-cname="The Doctor, EMH" data-small="https://cards.scryfall.io/small/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313" data-normal="https://cards.scryfall.io/normal/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313">The Doctor</a></p>
-          </article>
-          <article class="arch" data-tags="control" data-search="UB dilemma seven lore" data-name="ub">
-            <div class="arch-top"><span class="mana U">U</span><span class="mana B">B</span><h3>Dilemma Control</h3><span class="wr-pill low">50.3% WR</span></div>
-            <p class="plan">Modal spells plus dilemma payoffs. Only force when the payoffs are real — worst pair WR so far.</p>
-            <p class="meta-line"><strong>Signposts:</strong> <a class="c" href="https://scryfall.com/card/trk/252/seven-of-nine?utm_source=api" target="_blank" rel="noopener" data-cname="Seven of Nine" data-small="https://cards.scryfall.io/small/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" data-normal="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768">Seven of Nine</a> · <a class="c" href="https://scryfall.com/card/trk/246/lore-positronic-provocateur?utm_source=api" target="_blank" rel="noopener" data-cname="Lore, Positronic Provocateur" data-small="https://cards.scryfall.io/small/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378" data-normal="https://cards.scryfall.io/normal/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378">Lore</a></p>
-          </article>
-        </div>
-        <div id="live-pair-wrs" style="margin-top:14px"></div>
-      </section>
-
-      <section class="section" id="cards">
-        <div class="section-head"><h2>Top commons &amp; uncommons</h2><span class="badge">Live from data</span></div>
-        <div class="prose">
-          <p>By color, ranked on the graded win-rate metric (GIH preferred). Click a color. Full tier tables refresh when <code>scripts/refresh_data.py</code> is re-run.</p>
-        </div>
-        <div id="live-color-tops" style="margin-top:12px"></div>
-        <div class="callout" style="margin-top:14px">
-          <strong>Removal hierarchy (play these highly):</strong>
-          <a class="c" href="https://scryfall.com/card/trk/154/khaaaaaaaaaaaannn!?utm_source=api" target="_blank" rel="noopener" data-cname="Khaaaaaaaaaaaannn!" data-small="https://cards.scryfall.io/small/front/2/2/22c60c17-74ec-460b-bf7a-e56e42239826.jpg?1785981536" data-normal="https://cards.scryfall.io/normal/front/2/2/22c60c17-74ec-460b-bf7a-e56e42239826.jpg?1785981536">Khaaaaaaaaaaaannn!</a>, <a class="c" href="https://scryfall.com/card/trk/178/transporter-malfunction?utm_source=api" target="_blank" rel="noopener" data-cname="Transporter Malfunction" data-small="https://cards.scryfall.io/small/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273" data-normal="https://cards.scryfall.io/normal/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273">Transporter Malfunction</a>, <a class="c" href="https://scryfall.com/card/trk/164/plasma-cascade?utm_source=api" target="_blank" rel="noopener" data-cname="Plasma Cascade" data-small="https://cards.scryfall.io/small/front/3/c/3c786a2f-3de4-4b24-a3a0-15b1f2a07324.jpg?1785981557" data-normal="https://cards.scryfall.io/normal/front/3/c/3c786a2f-3de4-4b24-a3a0-15b1f2a07324.jpg?1785981557">Plasma Cascade</a>,
-          <a class="c" href="https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api" target="_blank" rel="noopener" data-cname="Malfunctioning Holodeck" data-small="https://cards.scryfall.io/small/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" data-normal="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349">Malfunctioning Holodeck</a>, <a class="c" href="https://scryfall.com/card/trk/114/hes-dead-jim?utm_source=api" target="_blank" rel="noopener" data-cname="He&#x27;s Dead, Jim" data-small="https://cards.scryfall.io/small/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492" data-normal="https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492">He&#x27;s Dead, Jim</a>, <a class="c" href="https://scryfall.com/card/trk/190/common-goal?utm_source=api" target="_blank" rel="noopener" data-cname="Common Goal" data-small="https://cards.scryfall.io/small/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568" data-normal="https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568">Common Goal</a>,
-          <a class="c" href="https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api" target="_blank" rel="noopener" data-cname="Oberth-Class Starship" data-small="https://cards.scryfall.io/small/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" data-normal="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187">Oberth-Class Starship</a> (threat that races), <a class="c" href="https://scryfall.com/card/trk/259/class-f-shuttlecraft?utm_source=api" target="_blank" rel="noopener" data-cname="Class-F Shuttlecraft" data-small="https://cards.scryfall.io/small/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394" data-normal="https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394">Class-F Shuttlecraft</a> (fix + station).
-        </div>
-      </section>
-
-      <section class="section" id="draft" data-path="draft">
-        <div class="section-head"><h2>Draft</h2><span class="badge">Stay open → commit</span></div>
-        <div data-pane-group="draft">
-          <div class="tabs">
-            <button type="button" class="tab active" data-pane="p1">P1 Stay open</button>
-            <button type="button" class="tab" data-pane="p2">P2 Commit</button>
-            <button type="button" class="tab" data-pane="p3">P3 Fix &amp; cut</button>
-          </div>
-          <div class="pane active" id="draft-p1" style="margin-top:10px">
-            <div class="prose">
-              <h3>Pack 1 — BREAD, Trek-tuned</h3>
-              <div class="table-wrap"><table>
-                <thead><tr><th>Priority</th><th>What</th><th>Why</th></tr></thead>
-                <tbody>
-                  <tr><td>Bombs</td><td>Rare/mythic that win alone</td><td>Build-up format still has outliers</td></tr>
-                  <tr><td>Removal</td><td>Instant speed preferred</td><td>Red/black deepest</td></tr>
-                  <tr><td>Efficient threats</td><td><a class="c" href="https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api" target="_blank" rel="noopener" data-cname="Oberth-Class Starship" data-small="https://cards.scryfall.io/small/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" data-normal="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187">Oberth-Class Starship</a>, <a class="c" href="https://scryfall.com/card/trk/66/interstellar-effigy?utm_source=api" target="_blank" rel="noopener" data-cname="Interstellar Effigy" data-small="https://cards.scryfall.io/small/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241" data-normal="https://cards.scryfall.io/normal/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241">Interstellar Effigy</a>, <a class="c" href="https://scryfall.com/card/trk/224/xenobotanist?utm_source=api" target="_blank" rel="noopener" data-cname="Xenobotanist" data-small="https://cards.scryfall.io/small/front/2/0/20a97cda-42b2-44f1-8e77-f64dd1c98f6f.jpg?1785981613" data-normal="https://cards.scryfall.io/normal/front/2/0/20a97cda-42b2-44f1-8e77-f64dd1c98f6f.jpg?1785981613">Xenobotanist</a></td><td>Win rates above baseline</td></tr>
-                  <tr><td>Flexibility</td><td>Hybrid / colorless fixers</td><td><a class="c" href="https://scryfall.com/card/trk/259/class-f-shuttlecraft?utm_source=api" target="_blank" rel="noopener" data-cname="Class-F Shuttlecraft" data-small="https://cards.scryfall.io/small/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394" data-normal="https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394">Class-F Shuttlecraft</a></td></tr>
-                  <tr><td>Speculation</td><td>Signpost uncommons</td><td>Only after the above</td></tr>
-                </tbody>
-              </table></div>
-            </div>
-          </div>
-          <div class="pane" id="draft-p2" style="margin-top:10px">
-            <div class="prose">
-              <p>Commit when you have a clear pair or two gold signposts. Prefer BR / BG / RG if the table is fighting over blue. Cut the opposite color of your lane hard in pack 2.</p>
-            </div>
-          </div>
-          <div class="pane" id="draft-p3" style="margin-top:10px">
-            <div class="prose">
-              <p>Fix mana, add Planet duals, trim the 24th spell. Splash only single-pip cards. For GU, count unique land names — off-color basics are legal tech.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="sealed" data-path="sealed">
-        <div class="section-head"><h2>Sealed</h2><span class="badge">Rule of 7</span></div>
-        <div class="prose">
-          <ol>
-            <li>Sort by removal and bombs first — colors with answers usually win.</li>
-            <li>Play Planets; they fix and feed Strange New Worlds.</li>
-            <li>Cap Spacecraft at 2–3 unless the pool is absurd.</li>
-            <li>Landcyclers (big late, land early) can support 16 lands.</li>
-          </ol>
-          <div class="checklist" style="margin-top:12px">
-            <label class="check"><input type="checkbox" data-key="s1"/> Count unconditional removal in each color</label>
-            <label class="check"><input type="checkbox" data-key="s2"/> Build 23/17 (or 24/16 with cyclers)</label>
-            <label class="check"><input type="checkbox" data-key="s3"/> Splash only single-pip cards</label>
-            <label class="check"><input type="checkbox" data-key="s4"/> Sideboard: enchantment hate / extra removal</label>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="traps">
-        <div class="section-head"><h2>Traps</h2><span class="badge">Leave these</span></div>
-        <div class="trap-list">
-          <div class="trap" data-search="spacecraft station trap">
-            <h3>Spacecraft tax</h3>
-            <p>Every creature tapped to station is not attacking. Two ships are a plan; five ships are a museum.</p>
-          </div>
-          <div class="trap" data-search="dilemma modal trap">
-            <h3>Modal for modal’s sake</h3>
-            <p>UB loses when it fills the deck with mediocre modal cards to “enable” dilemmas. The card has to be good alone.</p>
-          </div>
-          <div class="trap" data-search="holodeck hes dead jim overrate">
-            <h3>Hyped commons ≠ best commons</h3>
-            <p><a class="c" href="https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api" target="_blank" rel="noopener" data-cname="Malfunctioning Holodeck" data-small="https://cards.scryfall.io/small/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" data-normal="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349">Malfunctioning Holodeck</a> and <a class="c" href="https://scryfall.com/card/trk/114/hes-dead-jim?utm_source=api" target="_blank" rel="noopener" data-cname="He&#x27;s Dead, Jim" data-small="https://cards.scryfall.io/small/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492" data-normal="https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492">He&#x27;s Dead, Jim</a> still get taken highly; <a class="c" href="https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api" target="_blank" rel="noopener" data-cname="Oberth-Class Starship" data-small="https://cards.scryfall.io/small/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" data-normal="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187">Oberth-Class Starship</a> and several green commons often win more games in hand.</p>
-          </div>
-          <div class="trap" data-search="strange new worlds mana">
-            <h3>Strange New Worlds without lands</h3>
-            <p>Without Planet duals / Anomalies / intentional basics, GU is just a medium green-blue deck.</p>
-          </div>
-          <div class="trap" data-search="missions slow">
-            <h3>Mission enchantments in aggressive seats</h3>
-            <p>Quest counters are fine when ahead; they are slow when you needed a two-drop.</p>
-          </div>
-        </div>
-        <div class="cheat-grid" style="margin-top:14px">
-          <div class="cheat"><h3>Mulligan</h3><p>Keep hands with a two or three and interaction. Ship-heavy one-landers are not keeps.</p></div>
-          <div class="cheat"><h3>Stalled board</h3><p>Prioritize fliers (stationed ships) and bounce (<a class="c" href="https://scryfall.com/card/trk/66/interstellar-effigy?utm_source=api" target="_blank" rel="noopener" data-cname="Interstellar Effigy" data-small="https://cards.scryfall.io/small/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241" data-normal="https://cards.scryfall.io/normal/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241">Interstellar Effigy</a>). Don’t tap your only blockers to charge.</p></div>
-          <div class="cheat"><h3>Vs BR</h3><p>Respect haste tokens and sacrifice payoffs. Block aggressively; exile &gt; destroy when you can.</p></div>
-          <div class="cheat"><h3>Vs GU</h3><p>Pressure early before land count scales. Land destruction / bounce on Planets hurts.</p></div>
-        </div>
-      </section>
-
-      <section class="section" id="sources">
-        <div class="section-head"><h2>Sources</h2><span class="badge">Cite · don’t republish</span></div>
-        <div class="sources">
-          <ul>
-            <li>Gavin Verhey — <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026) — archetypes &amp; mechanics.</li>
-            <li>Wizards — <a href="https://magic.wizards.com/en/news/mtg-arena/star-trek-event-schedule" target="_blank" rel="noopener">Star Trek Arena event schedule</a>.</li>
-            <li><a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a> public card_ratings / color_ratings — win rates (attribution required; not affiliated).</li>
-            <li><a href="https://scryfall.com/sets/trk" target="_blank" rel="noopener">Scryfall TRK</a> — card data &amp; images (hover previews per Scryfall guidelines).</li>
-            <li>NerdSnack — <a href="https://nerdsnack.com/mtg-star-trek-draft-guide/" target="_blank" rel="noopener">Star Trek draft guide</a> (updated Nov 29, 2026) — early consensus cross-check.</li>
-            <li>MTG Arena Zone — <a href="https://mtgazone.com/star-trek-trk-limited-archetypes-guide-and-example-decks/" target="_blank" rel="noopener">Archetypes &amp; example decks</a>.</li>
-          </ul>
-          <p>Podcast / article takeaways (Limited Resources, Lords of Limited, etc.): summarize in your own words and link the episode — never republish transcripts.</p>
-          <p>Guide researched for this rebuild on Dec 17, 2026. Data file generated 2026-12-17T08:09:44Z.</p>
-        </div>
-      </section>
-    </main>
+  <div class="hit reveal">
+    <h3>Do not</h3>
+    <ul>
+      <li>Station every ship</li>
+      <li>Force UB without payoffs</li>
+      <li>Splash double-pips</li>
+    </ul>
   </div>
 </div>
 
-<footer class="foot">
-  <p>Unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
-  <p><a href="../#how">How these guides are made</a> · Card images © Wizards via Scryfall · Win rates © 17Lands</p>
-</footer>
-<script src="../assets/guide.js" defer></script>
-</body>
-</html>
+        <p class="arrow-note"><span class="arr">↘</span> interaction I'd actually take</p>
+        <div class="sleeve-row"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/154/khaaaaaaaaaaaannn!?utm_source=api" target="_blank" rel="noopener" data-cname="Khaaaaaaaaaaaannn!" data-normal="https://cards.scryfall.io/normal/front/2/2/22c60c17-74ec-460b-bf7a-e56e42239826.jpg?1785981536" title="Khaaaaaaaaaaaannn!"><img src="https://cards.scryfall.io/normal/front/2/2/22c60c17-74ec-460b-bf7a-e56e42239826.jpg?1785981536" alt="Khaaaaaaaaaaaannn!" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Khaaaaaaaaaaaannn!</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/178/transporter-malfunction?utm_source=api" target="_blank" rel="noopener" data-cname="Transporter Malfunction" data-normal="https://cards.scryfall.io/normal/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273" title="Transporter Malfunction"><img src="https://cards.scryfall.io/normal/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273" alt="Transporter Malfunction" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Transporter Malfunction</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/164/plasma-cascade?utm_source=api" target="_blank" rel="noopener" data-cname="Plasma Cascade" data-normal="https://cards.scryfall.io/normal/front/3/c/3c786a2f-3de4-4b24-a3a0-15b1f2a07324.jpg?1785981557" title="Plasma Cascade"><img src="https://cards.scryfall.io/normal/front/3/c/3c786a2f-3de4-4b24-a3a0-15b1f2a07324.jpg?1785981557" alt="Plasma Cascade" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Plasma Cascade</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api" target="_blank" rel="noopener" data-cname="Malfunctioning Holodeck" data-normal="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" title="Malfunctioning Holodeck"><img src="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" alt="Malfunctioning Holodeck" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Malfunctioning Holodeck</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/114/hes-dead-jim?utm_source=api" target="_blank" rel="noopener" data-cname="He&#x27;s Dead, Jim" data-normal="https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492" title="He&#x27;s Dead, Jim"><img src="https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492" alt="He&#x27;s Dead, Jim" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">He&#x27;s Dead, Jim</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/190/common-goal?utm_source=api" target="_blank" rel="noopener" data-cname="Common Goal" data-normal="https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568" title="Common Goal"><img src="https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568" alt="Common Goal" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Common Goal</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api" target="_blank" rel="noopener" data-cname="Oberth-Class Starship" data-normal="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" title="Oberth-Class Starship"><img src="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" alt="Oberth-Class Starship" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Oberth-Class Starship</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/259/class-f-shuttlecraft?utm_source=api" target="_blank" rel="noopener" data-cname="Class-F Shuttlecraft" data-normal="https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394" title="Class-F Shuttlecraft"><img src="https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394" alt="Class-F Shuttlecraft" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Class-F Shuttlecraft</span></a></div>
+        <p class="note note-pin">Planet duals earn their slot every time</p>
+      </section>
+
+      <section class="sheet" id="overview">
+        <h2>Set read</h2>
+        <p class="deck">Build-up Limited. Red pairs punish hesitation. Cap Spacecraft at 2–3. Planet duals fix and feed Strange New Worlds.</p>
+      </section>
+
+      <section class="sheet" id="archetypes">
+        <h2>Archetype pages</h2>
+        <p class="deck">Two signature keepers per pair. Rates vs 55.0% baseline.</p>
+        <div class="controls">
+          <button type="button" class="tab active" data-arch="all" onclick="filtArch('all')">All</button>
+          <button type="button" class="tab" data-arch="aggro" onclick="filtArch('aggro')">Aggro</button>
+          <button type="button" class="tab" data-arch="mid" onclick="filtArch('mid')">Mid</button>
+          <button type="button" class="tab" data-arch="control" onclick="filtArch('control')">Control</button>
+          <div class="search"><input id="q" placeholder="Find a pair…" autocomplete="off"/></div>
+        </div>
+        <div class="arch-stack">
+<article class="arch-panel reveal" data-tags="aggro mid" data-search="br klingons &amp; dies">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/247/lrell-fierce-visionary?utm_source=api" target="_blank" rel="noopener" data-cname="L&#x27;Rell, Fierce Visionary" data-normal="https://cards.scryfall.io/normal/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377" title="L&#x27;Rell, Fierce Visionary"><img src="https://cards.scryfall.io/normal/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377" alt="L&#x27;Rell, Fierce Visionary" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">L&#x27;Rell, Fierce Visionary</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/235/the-duras-sisters?utm_source=api" target="_blank" rel="noopener" data-cname="The Duras Sisters" data-normal="https://cards.scryfall.io/normal/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321" title="The Duras Sisters"><img src="https://cards.scryfall.io/normal/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321" alt="The Duras Sisters" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">The Duras Sisters</span></a></div>
+  <div>
+    <p class="note note-pin">keep BR open</p>
+    <h3>Klingons &amp; Dies</h3>
+    <p class="wr">57.5% WR · 57,519 games</p>
+    <p class="plan">Hasty tokens that attack, then die for value.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/247/lrell-fierce-visionary?utm_source=api" target="_blank" rel="noopener" data-cname="L&#x27;Rell, Fierce Visionary" data-small="https://cards.scryfall.io/small/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377" data-normal="https://cards.scryfall.io/normal/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377" data-art="https://cards.scryfall.io/art_crop/front/7/b/7b06bbb9-7c6d-4889-b55a-1de77c27fd18.jpg?1792508377">L&#x27;Rell, Fierce Visionary</a> · <a class="c" href="https://scryfall.com/card/trk/235/the-duras-sisters?utm_source=api" target="_blank" rel="noopener" data-cname="The Duras Sisters" data-small="https://cards.scryfall.io/small/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321" data-normal="https://cards.scryfall.io/normal/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321" data-art="https://cards.scryfall.io/art_crop/front/7/e/7eb112eb-2abf-4ba3-b9bd-b45ffa80f7eb.jpg?1792508321">The Duras Sisters</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid" data-search="bg archaeology graveyard">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/255/vash-freelance-archaeologist?utm_source=api" target="_blank" rel="noopener" data-cname="Vash, Freelance Archaeologist" data-normal="https://cards.scryfall.io/normal/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403" title="Vash, Freelance Archaeologist"><img src="https://cards.scryfall.io/normal/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403" alt="Vash, Freelance Archaeologist" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Vash, Freelance Archaeologist</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/232/daniels-temporal-agent?utm_source=api" target="_blank" rel="noopener" data-cname="Daniels, Temporal Agent" data-normal="https://cards.scryfall.io/normal/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309" title="Daniels, Temporal Agent"><img src="https://cards.scryfall.io/normal/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309" alt="Daniels, Temporal Agent" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Daniels, Temporal Agent</span></a></div>
+  <div>
+    <p class="note note-pin">graveyard keepers</p>
+    <h3>Archaeology Graveyard</h3>
+    <p class="wr">56.7% WR · 43,553 games</p>
+    <p class="plan">Value when cards leave the graveyard.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/255/vash-freelance-archaeologist?utm_source=api" target="_blank" rel="noopener" data-cname="Vash, Freelance Archaeologist" data-small="https://cards.scryfall.io/small/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403" data-normal="https://cards.scryfall.io/normal/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403" data-art="https://cards.scryfall.io/art_crop/front/d/1/d1f51765-f336-4ca2-a0f5-e42dc352c0fa.jpg?1792508403">Vash, Freelance Archaeologist</a> · <a class="c" href="https://scryfall.com/card/trk/232/daniels-temporal-agent?utm_source=api" target="_blank" rel="noopener" data-cname="Daniels, Temporal Agent" data-small="https://cards.scryfall.io/small/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309" data-normal="https://cards.scryfall.io/normal/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309" data-art="https://cards.scryfall.io/art_crop/front/b/6/b64dd792-7dc7-4d22-9776-9b9e25e1173d.jpg?1792508309">Daniels, Temporal Agent</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid aggro" data-search="rg away team landfall">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/229/cleveland-booker-empath?utm_source=api" target="_blank" rel="noopener" data-cname="Cleveland Booker, Empath" data-normal="https://cards.scryfall.io/normal/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285" title="Cleveland Booker, Empath"><img src="https://cards.scryfall.io/normal/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285" alt="Cleveland Booker, Empath" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Cleveland Booker, Empath</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/231/dal-rel-augment-orphan?utm_source=api" target="_blank" rel="noopener" data-cname="Dal R&#x27;El, Augment Orphan" data-normal="https://cards.scryfall.io/normal/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298" title="Dal R&#x27;El, Augment Orphan"><img src="https://cards.scryfall.io/normal/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298" alt="Dal R&#x27;El, Augment Orphan" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Dal R&#x27;El, Augment Orphan</span></a></div>
+  <div>
+    <p class="note note-pin">lands matter</p>
+    <h3>Away Team Landfall</h3>
+    <p class="wr">56.5% WR · 62,962 games</p>
+    <p class="plan">Extra land drops into tokens and mana.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/229/cleveland-booker-empath?utm_source=api" target="_blank" rel="noopener" data-cname="Cleveland Booker, Empath" data-small="https://cards.scryfall.io/small/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285" data-normal="https://cards.scryfall.io/normal/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285" data-art="https://cards.scryfall.io/art_crop/front/6/b/6b2e52e2-5cb9-4360-92d6-5c0d9e435d09.jpg?1792508285">Cleveland Booker, Empath</a> · <a class="c" href="https://scryfall.com/card/trk/231/dal-rel-augment-orphan?utm_source=api" target="_blank" rel="noopener" data-cname="Dal R&#x27;El, Augment Orphan" data-small="https://cards.scryfall.io/small/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298" data-normal="https://cards.scryfall.io/normal/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298" data-art="https://cards.scryfall.io/art_crop/front/0/d/0da52d3a-dd83-4662-8e6d-3f4d4d389c3d.jpg?1792508298">Dal R&#x27;El, Augment Orphan</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="aggro" data-search="wr command (8+ power)">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/243/kirk-commanding-officer?utm_source=api" target="_blank" rel="noopener" data-cname="Kirk, Commanding Officer" data-normal="https://cards.scryfall.io/normal/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356" title="Kirk, Commanding Officer"><img src="https://cards.scryfall.io/normal/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356" alt="Kirk, Commanding Officer" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Kirk, Commanding Officer</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/256/worf-honor-bound-warrior?utm_source=api" target="_blank" rel="noopener" data-cname="Worf, Honor-Bound Warrior" data-normal="https://cards.scryfall.io/normal/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408" title="Worf, Honor-Bound Warrior"><img src="https://cards.scryfall.io/normal/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408" alt="Worf, Honor-Bound Warrior" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Worf, Honor-Bound Warrior</span></a></div>
+  <div>
+    <p class="note note-pin">hit 8</p>
+    <h3>Command (8+ power)</h3>
+    <p class="wr">56.1% WR · 31,746 games</p>
+    <p class="plan">Go wide or grow, then cash attacks at 8 power.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/243/kirk-commanding-officer?utm_source=api" target="_blank" rel="noopener" data-cname="Kirk, Commanding Officer" data-small="https://cards.scryfall.io/small/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356" data-normal="https://cards.scryfall.io/normal/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356" data-art="https://cards.scryfall.io/art_crop/front/2/4/245d0430-0967-44f1-8c59-985104a8db30.jpg?1792508356">Kirk, Commanding Officer</a> · <a class="c" href="https://scryfall.com/card/trk/256/worf-honor-bound-warrior?utm_source=api" target="_blank" rel="noopener" data-cname="Worf, Honor-Bound Warrior" data-small="https://cards.scryfall.io/small/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408" data-normal="https://cards.scryfall.io/normal/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408" data-art="https://cards.scryfall.io/art_crop/front/b/2/b2d1955f-e834-4157-a139-9b6ec94bcd2a.jpg?1792508408">Worf, Honor-Bound Warrior</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid" data-search="ur scientists &amp; spells">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/253/spock-always-your-friend?utm_source=api" target="_blank" rel="noopener" data-cname="Spock, Always Your Friend" data-normal="https://cards.scryfall.io/normal/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391" title="Spock, Always Your Friend"><img src="https://cards.scryfall.io/normal/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391" alt="Spock, Always Your Friend" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Spock, Always Your Friend</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/238/gray-and-adira-forever-joined?utm_source=api" target="_blank" rel="noopener" data-cname="Gray and Adira, Forever Joined" data-normal="https://cards.scryfall.io/normal/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333" title="Gray and Adira, Forever Joined"><img src="https://cards.scryfall.io/normal/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333" alt="Gray and Adira, Forever Joined" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Gray and Adira, Forever Joined</span></a></div>
+  <div>
+    <p class="note note-pin">spell payoffs</p>
+    <h3>Scientists &amp; Spells</h3>
+    <p class="wr">55.4% WR · 27,270 games</p>
+    <p class="plan">Noncreature spells and Spacecraft trigger Scientists.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/253/spock-always-your-friend?utm_source=api" target="_blank" rel="noopener" data-cname="Spock, Always Your Friend" data-small="https://cards.scryfall.io/small/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391" data-normal="https://cards.scryfall.io/normal/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391" data-art="https://cards.scryfall.io/art_crop/front/1/b/1be731d5-8b21-4883-91c0-dd9070b1eadd.jpg?1792508391">Spock, Always Your Friend</a> · <a class="c" href="https://scryfall.com/card/trk/238/gray-and-adira-forever-joined?utm_source=api" target="_blank" rel="noopener" data-cname="Gray and Adira, Forever Joined" data-small="https://cards.scryfall.io/small/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333" data-normal="https://cards.scryfall.io/normal/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333" data-art="https://cards.scryfall.io/art_crop/front/e/e/eede6822-c8bc-4344-81a9-bc608245d5b6.jpg?1792508333">Gray and Adira, Forever Joined</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid control" data-search="ug strange new worlds">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/254/the-traveler?utm_source=api" target="_blank" rel="noopener" data-cname="The Traveler" data-normal="https://cards.scryfall.io/normal/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396" title="The Traveler"><img src="https://cards.scryfall.io/normal/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396" alt="The Traveler" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">The Traveler</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/236/dvana-tendi-optimistic-ensign?utm_source=api" target="_blank" rel="noopener" data-cname="D&#x27;Vana Tendi, Optimistic Ensign" data-normal="https://cards.scryfall.io/normal/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323" title="D&#x27;Vana Tendi, Optimistic Ensign"><img src="https://cards.scryfall.io/normal/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323" alt="D&#x27;Vana Tendi, Optimistic Ensign" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">D&#x27;Vana Tendi, Optimistic Ensign</span></a></div>
+  <div>
+    <p class="note note-pin">name your lands</p>
+    <h3>Strange New Worlds</h3>
+    <p class="wr">55.4% WR · 42,367 games</p>
+    <p class="plan">Differently named lands scale your payoffs.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/254/the-traveler?utm_source=api" target="_blank" rel="noopener" data-cname="The Traveler" data-small="https://cards.scryfall.io/small/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396" data-normal="https://cards.scryfall.io/normal/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396" data-art="https://cards.scryfall.io/art_crop/front/1/7/171932ba-26da-48e9-b8a2-c71aafe5c6a6.jpg?1792508396">The Traveler</a> · <a class="c" href="https://scryfall.com/card/trk/236/dvana-tendi-optimistic-ensign?utm_source=api" target="_blank" rel="noopener" data-cname="D&#x27;Vana Tendi, Optimistic Ensign" data-small="https://cards.scryfall.io/small/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323" data-normal="https://cards.scryfall.io/normal/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323" data-art="https://cards.scryfall.io/art_crop/front/2/0/206239ca-341a-4f07-8149-a24ccf20ee45.jpg?1792508323">D&#x27;Vana Tendi, Optimistic Ensign</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid" data-search="wb borg artifacts">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/245/locutus-the-one-who-speaks?utm_source=api" target="_blank" rel="noopener" data-cname="Locutus, the One Who Speaks" data-normal="https://cards.scryfall.io/normal/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366" title="Locutus, the One Who Speaks"><img src="https://cards.scryfall.io/normal/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366" alt="Locutus, the One Who Speaks" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Locutus, the One Who Speaks</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/258/zero-incorporeal-sensate?utm_source=api" target="_blank" rel="noopener" data-cname="Zero, Incorporeal Sensate" data-normal="https://cards.scryfall.io/normal/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418" title="Zero, Incorporeal Sensate"><img src="https://cards.scryfall.io/normal/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418" alt="Zero, Incorporeal Sensate" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Zero, Incorporeal Sensate</span></a></div>
+  <div>
+    <p class="note note-pin">artifacts</p>
+    <h3>Borg Artifacts</h3>
+    <p class="wr">54.0% WR · 38,687 games</p>
+    <p class="plan">Artifact creatures go wide; sacrifice for the Collective.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/245/locutus-the-one-who-speaks?utm_source=api" target="_blank" rel="noopener" data-cname="Locutus, the One Who Speaks" data-small="https://cards.scryfall.io/small/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366" data-normal="https://cards.scryfall.io/normal/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366" data-art="https://cards.scryfall.io/art_crop/front/2/9/296f1127-14a0-42c4-9e4a-c0d929720748.jpg?1792508366">Locutus, the One Who Speaks</a> · <a class="c" href="https://scryfall.com/card/trk/258/zero-incorporeal-sensate?utm_source=api" target="_blank" rel="noopener" data-cname="Zero, Incorporeal Sensate" data-small="https://cards.scryfall.io/small/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418" data-normal="https://cards.scryfall.io/normal/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418" data-art="https://cards.scryfall.io/art_crop/front/9/3/93f616fe-6906-4e5d-b9fe-b432cccdb0ec.jpg?1792508418">Zero, Incorporeal Sensate</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid" data-search="wu spacecraft &amp; artificers">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/239/hemmer-fixing-what-is-broken?utm_source=api" target="_blank" rel="noopener" data-cname="Hemmer, Fixing What Is Broken" data-normal="https://cards.scryfall.io/normal/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956" title="Hemmer, Fixing What Is Broken"><img src="https://cards.scryfall.io/normal/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956" alt="Hemmer, Fixing What Is Broken" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Hemmer, Fixing What Is Broken</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/230/constable-odo?utm_source=api" target="_blank" rel="noopener" data-cname="Constable Odo" data-normal="https://cards.scryfall.io/normal/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297" title="Constable Odo"><img src="https://cards.scryfall.io/normal/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297" alt="Constable Odo" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Constable Odo</span></a></div>
+  <div>
+    <p class="note note-pin">2–3 ships max</p>
+    <h3>Spacecraft &amp; Artificers</h3>
+    <p class="wr">53.2% WR · 16,852 games</p>
+    <p class="plan">Station big fliers and protect them.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/239/hemmer-fixing-what-is-broken?utm_source=api" target="_blank" rel="noopener" data-cname="Hemmer, Fixing What Is Broken" data-small="https://cards.scryfall.io/small/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956" data-normal="https://cards.scryfall.io/normal/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956" data-art="https://cards.scryfall.io/art_crop/front/f/3/f3e730d7-3fd1-4bd2-a35b-6fb85bfd3c65.jpg?1792550956">Hemmer, Fixing What Is Broken</a> · <a class="c" href="https://scryfall.com/card/trk/230/constable-odo?utm_source=api" target="_blank" rel="noopener" data-cname="Constable Odo" data-small="https://cards.scryfall.io/small/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297" data-normal="https://cards.scryfall.io/normal/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297" data-art="https://cards.scryfall.io/art_crop/front/3/d/3df582e4-3bfb-4413-9b39-898f33a5c1fd.jpg?1792508297">Constable Odo</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="mid aggro" data-search="wg doctors &amp; counters">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/250/phlox-unorthodox-doctor?utm_source=api" target="_blank" rel="noopener" data-cname="Phlox, Unorthodox Doctor" data-normal="https://cards.scryfall.io/normal/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387" title="Phlox, Unorthodox Doctor"><img src="https://cards.scryfall.io/normal/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387" alt="Phlox, Unorthodox Doctor" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Phlox, Unorthodox Doctor</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/234/the-doctor-emh?utm_source=api" target="_blank" rel="noopener" data-cname="The Doctor, EMH" data-normal="https://cards.scryfall.io/normal/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313" title="The Doctor, EMH"><img src="https://cards.scryfall.io/normal/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313" alt="The Doctor, EMH" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">The Doctor, EMH</span></a></div>
+  <div>
+    <p class="note note-pin">counters</p>
+    <h3>Doctors &amp; Counters</h3>
+    <p class="wr">53.1% WR · 21,467 games</p>
+    <p class="plan">Stack +1/+1 counters and turn sideways.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/250/phlox-unorthodox-doctor?utm_source=api" target="_blank" rel="noopener" data-cname="Phlox, Unorthodox Doctor" data-small="https://cards.scryfall.io/small/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387" data-normal="https://cards.scryfall.io/normal/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387" data-art="https://cards.scryfall.io/art_crop/front/2/6/2695e76e-c27d-49fc-9ef2-d9eaff449f3d.jpg?1792508387">Phlox, Unorthodox Doctor</a> · <a class="c" href="https://scryfall.com/card/trk/234/the-doctor-emh?utm_source=api" target="_blank" rel="noopener" data-cname="The Doctor, EMH" data-small="https://cards.scryfall.io/small/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313" data-normal="https://cards.scryfall.io/normal/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313" data-art="https://cards.scryfall.io/art_crop/front/8/f/8fbad0dd-5f74-40c0-9e3e-c06be8eabb14.jpg?1792508313">The Doctor, EMH</a></p>
+  </div>
+</article>
+
+<article class="arch-panel reveal" data-tags="control" data-search="ub dilemma control">
+  <div class="pops"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/252/seven-of-nine?utm_source=api" target="_blank" rel="noopener" data-cname="Seven of Nine" data-normal="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" title="Seven of Nine"><img src="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" alt="Seven of Nine" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Seven of Nine</span></a><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/246/lore-positronic-provocateur?utm_source=api" target="_blank" rel="noopener" data-cname="Lore, Positronic Provocateur" data-normal="https://cards.scryfall.io/normal/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378" title="Lore, Positronic Provocateur"><img src="https://cards.scryfall.io/normal/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378" alt="Lore, Positronic Provocateur" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Lore, Positronic Provocateur</span></a></div>
+  <div>
+    <p class="note note-pin">don&#x27;t force</p>
+    <h3>Dilemma Control</h3>
+    <p class="wr">50.3% WR · 21,934 games</p>
+    <p class="plan">Modal spells plus dilemma payoffs — only when payoffs are real.</p>
+    <p class="plan">Signposts: <a class="c" href="https://scryfall.com/card/trk/252/seven-of-nine?utm_source=api" target="_blank" rel="noopener" data-cname="Seven of Nine" data-small="https://cards.scryfall.io/small/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" data-normal="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" data-art="https://cards.scryfall.io/art_crop/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768">Seven of Nine</a> · <a class="c" href="https://scryfall.com/card/trk/246/lore-positronic-provocateur?utm_source=api" target="_blank" rel="noopener" data-cname="Lore, Positronic Provocateur" data-small="https://cards.scryfall.io/small/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378" data-normal="https://cards.scryfall.io/normal/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378" data-art="https://cards.scryfall.io/art_crop/front/6/2/62afa55d-d4ba-48d5-9991-0f8408f9c92c.jpg?1792508378">Lore, Positronic Provocateur</a></p>
+  </div>
+</article></div>
+        <div id="live-pair-wrs" style="margin-top:12px"></div>
+      </section>
+
+      <section class="sheet" id="cards">
+        <h2>Commons by color</h2>
+        <p class="deck">Live tops — tap a face to preview.</p>
+        <div id="live-color-tops" data-gallery="gallery"></div>
+      </section>
+
+      <section class="sheet" id="draft" data-path="draft">
+        <h2>Draft route</h2>
+        <p class="deck">Bombs → removal → efficient threats → fixers → signposts.</p>
+        <p class="note note-pin">cut the opposite lane hard in pack 2</p>
+      </section>
+
+      <section class="sheet" id="sealed" data-path="sealed">
+        <h2>Sealed checklist</h2>
+        <div class="checklist">
+          <label class="check"><input type="checkbox" data-key="s1"/> Removal / bombs counted</label>
+          <label class="check"><input type="checkbox" data-key="s2"/> 23/17 (or 24/16 with cyclers)</label>
+          <label class="check"><input type="checkbox" data-key="s3"/> Ships capped at 2–3</label>
+        </div>
+      </section>
+
+      <section class="sheet" id="traps">
+        <h2>Pass list</h2>
+        <p class="deck">Leave these for someone else's sleeve.</p>
+        <div class="reveal" data-search="spacecraft tax" style="display:grid;gap:12px;grid-template-columns:minmax(96px,120px) 1fr;align-items:start;margin:0 0 16px"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api" target="_blank" rel="noopener" data-cname="Oberth-Class Starship" data-normal="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" title="Oberth-Class Starship"><img src="https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187" alt="Oberth-Class Starship" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Oberth-Class Starship</span></a><div><p class="arrow-note"><span class="arr">→</span> Spacecraft tax</p><p class="plan" style="margin:0;color:var(--mute)">Two ships are a plan. Five ships are a museum.</p></div></div><div class="reveal" data-search="modal bait" style="display:grid;gap:12px;grid-template-columns:minmax(96px,120px) 1fr;align-items:start;margin:0 0 16px"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/252/seven-of-nine?utm_source=api" target="_blank" rel="noopener" data-cname="Seven of Nine" data-normal="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" title="Seven of Nine"><img src="https://cards.scryfall.io/normal/front/6/2/6204cfdb-6fb4-4030-96b6-9306c8266bcf.jpg?1793538768" alt="Seven of Nine" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Seven of Nine</span></a><div><p class="arrow-note"><span class="arr">→</span> Modal bait</p><p class="plan" style="margin:0;color:var(--mute)">UB loses when mediocre modals &#x27;enable&#x27; dilemmas. The card must be good alone.</p></div></div><div class="reveal" data-search="hyped commons" style="display:grid;gap:12px;grid-template-columns:minmax(96px,120px) 1fr;align-items:start;margin:0 0 16px"><a class="sleeved card-tilt" href="https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api" target="_blank" rel="noopener" data-cname="Malfunctioning Holodeck" data-normal="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" title="Malfunctioning Holodeck"><img src="https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349" alt="Malfunctioning Holodeck" loading="lazy" decoding="async" width="244" height="340"/><span class="cap">Malfunctioning Holodeck</span></a><div><p class="arrow-note"><span class="arr">→</span> Hyped commons</p><p class="plan" style="margin:0;color:var(--mute)">Holodeck / He&#x27;s Dead, Jim get taken highly; Oberth often wins more.</p></div></div>
+      </section>
+
+      <section class="sheet sources" id="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>Gavin Verhey — <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
+          <li><a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a> public ratings · <a href="https://scryfall.com/sets/trk" target="_blank" rel="noopener">Scryfall TRK</a>.</li>
+          <li>NerdSnack / MTG Arena Zone archetype guides (summarize + link).</li>
+          <li>Community: <a href="https://www.reddit.com/r/lrcast/" target="_blank" rel="noopener">r/lrcast</a>, <a href="https://www.reddit.com/r/magicTCG/" target="_blank" rel="noopener">r/magicTCG</a>.</li>
+        </ul>
+        <p style="color:var(--mute);font-size:12px">Researched Dec 17, 2026 · data <span id="data-stamp">2026-12-17</span></p>
+      </section>
+
+      <footer class="foot">
+        <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
+        <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
+        <p><a href="../">mtg-guides home</a></p>
+      </footer>
+    </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/notebook-theme.js" defer></script>
+<script src="../assets/guide-cards.js" defer></script>
+<script src="../assets/fx.js" defer></script>
+
+</body></html>

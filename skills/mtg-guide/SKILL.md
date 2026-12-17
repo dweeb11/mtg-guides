@@ -18,26 +18,30 @@ metadata:
 
 - **Limited:** the ten-minute version of what a strong player would tell you before a draft/sealed — not a 17Lands clone or KPI dashboard.
 - **Standard BO1 spotlight:** weekly “off the beaten path” — 3–4 oddball decks that still hold up (control / superfriends especially welcome).
-- **Visual:** real Scryfall card images throughout. Prefer the direction under `docs/styles/` the owner picks (magazine / binder / field guide). Avoid AI-dashboard tells: no KPI stat tiles, gradient headlines, glowing cards, all-caps eyebrows on every section, or pill clusters.
+- **Visual:** the live site is the **notebook** (`docs/assets/notebook.css`) — charcoal page by default, cool off-white toggle. Real Scryfall card images throughout. Archived A–G previews (including cinematic D) live under `docs/archive/styles/` and are not linked from nav. Avoid AI-dashboard tells: no KPI stat tiles, gradient headlines, glowing cards, all-caps eyebrows on every section, or pill clusters.
 - Later phase (not yet): draft coaching from uploaded 17Lands/Arena pick logs. Keep `draft_support` in `meta.json` reserved; do not build coaching UI yet.
 
 ## Repo map
 
 ```
-docs/assets/                 # legacy shared skin (being replaced by styles/)
-docs/styles/                 # A magazine · B binder · C field guide
-docs/styles/<a|b|c>/star-trek/
-docs/styles/<a|b|c>/standard-bo1-offbeat/<date>/
+docs/assets/notebook.css     # live notebook skin (charcoal + cool toggle)
+docs/archive/styles/         # A–G visual previews (unlisted; D cinematic kept)
+docs/star-trek/              # current Limited tutor (notebook)
+docs/standard-bo1-offbeat/   # weekly editions (notebook)
 docs/data/<set>/             # refresh_data.py output (committed)
 docs/data/standard/<YYYY-MM-DD>/  # Arena lists + cardmap.json
 scripts/refresh_data.py
 scripts/validate_decklist.py
-scripts/build_style_variants.py
-scripts/build_star_trek_guide.py      # legacy single-skin builder
-scripts/build_standard_spotlight.py   # legacy single-skin builder
+scripts/lib_notebook.py
+scripts/build_home.py
+scripts/build_star_trek_guide.py
+scripts/build_standard_spotlight.py
+scripts/build_archive_notebooks.py
+scripts/build_style_variants.py   # rebuilds archive A–C
+scripts/build_bold_styles.py      # rebuilds archive D–G
 ```
 
-Landing page (`docs/index.html`) stays **critterhaus-design**. Guide pages use `docs/styles/*`.
+Landing page and guides share the notebook chrome. Weekly refreshes rebuild via `build_star_trek_guide.py` / `build_standard_spotlight.py`.
 
 ---
 
@@ -75,7 +79,7 @@ Writes under `docs/data/<set>/`:
 
 1. **Resolve the set** — current Premier Draft set as of today (research; don’t assume).
 2. **Deep research** — see **Research sources** below. Keep raw notes in ignored `.private/<slug>/`.
-3. **Visual identity** — rebuild under `docs/styles/<a|b|c>/` (or the chosen direction once the owner picks). Content stays shared; CSS/HTML structure differs by direction.
+3. **Visual identity** — live pages use the notebook (`lib_notebook.py` + `docs/assets/notebook.css`). Do not reintroduce the style switcher on user-facing pages.
 4. **Write the guide** with card faces in archetypes, best commons, and traps:
    - Primer / pre-draft cheat sheet (first)
    - Overview, mechanics, archetype sections with signpost **card images** + live pair WRs
@@ -83,7 +87,7 @@ Writes under `docs/data/<set>/`:
    - Draft / Sealed path toggle
    - Traps with a representative card face
    - Sources with dates and links
-5. **Build:** `python3 scripts/build_style_variants.py`
+5. **Build:** `python3 scripts/build_star_trek_guide.py` (and `build_home.py` / `build_standard_spotlight.py` as needed)
 6. **Public copy** — “researched \<date\>"; absolute dates; Fan Content Policy footer; no job IDs or local paths in `docs/`.
 
 ### C) Weekly re-grade (agent + fresh JSON)

@@ -1,141 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-storage-key="fra-archive">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MTG: Reality Fracture — Limited Strategy Guide | Draft &amp; Sealed</title>
-<meta name="description" content="Strategy guide for Magic: The Gathering — Reality Fracture (FRA) limited: draft & sealed, 10 archetypes, Empower Jace / Heartwood / Prepare mechanics, prerelease kit tips."/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>:root{--fra-midnight:#0B1024;--fra-tower:#17171D;--fra-jace:#173F78;--fra-cyan:#22B9D1;--fra-violet:#6A55A5;--fra-silver:#CAD7DB;--fra-shard:#F4F7F2;--bg:var(--fra-midnight);--panel:color-mix(in srgb,var(--fra-jace) 24%,var(--fra-midnight));--panel2:color-mix(in srgb,var(--fra-jace) 14%,var(--fra-midnight));--parchment:var(--fra-silver);--gold:var(--fra-cyan);--gold2:var(--fra-shard);--ink:var(--fra-midnight);--dim:color-mix(in srgb,var(--fra-silver) 68%,var(--fra-midnight));--faint:color-mix(in srgb,var(--fra-silver) 46%,var(--fra-midnight));--cyargb:34,185,209;--violargb:106,85,165;--shadow:0 12px 40px rgba(0,0,0,.55)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--parchment);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-::selection{background:rgba(var(--cyargb),.35)}
-a{color:var(--gold)}
-.topbar{position:sticky;top:0;z-index:50;background:rgba(11,16,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--cyargb),.3)}
-.topbar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--parchment)}
-.rune{width:40px;height:40px;border-radius:8px;background:linear-gradient(145deg,var(--fra-jace),var(--fra-tower));display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--fra-shard);border:1px solid rgba(var(--cyargb),.55);clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%)}
-.brand h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;line-height:1}
-.brand h1 span{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold);margin-top:3px}
-.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-.nav button{appearance:none;border:1px solid rgba(var(--cyargb),.3);background:rgba(var(--cyargb),.06);color:var(--parchment);padding:6px 10px;border-radius:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer}
-.nav button:hover{background:var(--gold);color:var(--ink)}
-.badge-live{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px dashed rgba(var(--cyargb),.4);padding:5px 9px;border-radius:6px;white-space:nowrap}
-.hero{max-width:1280px;margin:0 auto;padding:22px 16px 10px;display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}}
-.hero-card{background:var(--panel);border:1px solid rgba(var(--cyargb),.25);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.hero-media{padding:22px;text-align:center;background:radial-gradient(600px 300px at 20% 0%,rgba(var(--cyargb),.2),transparent 60%),radial-gradient(700px 400px at 90% 30%,rgba(var(--violargb),.22),transparent 60%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(244,247,242,.045) 46px 47px,transparent 47px 96px),linear-gradient(180deg,color-mix(in srgb,var(--fra-jace) 55%,var(--fra-midnight)),var(--fra-midnight))}
-.hero-media h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.01em;margin:8px 0;color:var(--fra-shard)}
-.hero-media h2 .frac{color:var(--gold)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi{background:rgba(var(--cyargb),.05);border:1px solid rgba(var(--cyargb),.18);border-radius:8px;padding:10px;text-align:center}
-.kpi b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--gold2)}
-.towerbar{height:6px;background:linear-gradient(90deg,var(--fra-cyan),var(--fra-violet),var(--fra-silver),var(--fra-violet),var(--fra-cyan))}
-.shell{max-width:1280px;margin:0 auto;padding:10px 16px 40px;display:grid;grid-template-columns:250px 1fr;gap:16px}
-@media(max-width:980px){.shell{grid-template-columns:1fr}}
-.toc{position:sticky;top:62px;align-self:start;background:var(--panel);border:1px solid rgba(var(--cyargb),.2);border-left:3px solid var(--gold);border-radius:8px;overflow:hidden}
-.toc h3{margin:0;padding:12px 12px 8px;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.toc a{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--parchment);text-decoration:none;border-top:1px solid rgba(var(--cyargb),.1)}
-.toc a.active{background:linear-gradient(90deg,rgba(var(--cyargb),.2),transparent);color:var(--gold2);border-left:3px solid var(--gold)}
-.card{background:var(--panel);border:1px solid rgba(var(--cyargb),.2);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
-.card-head{padding:14px 16px 10px;border-bottom:1px solid rgba(var(--cyargb),.15);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card-head h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:16px;color:var(--fra-shard)}
-.card-head h2::before{content:"◆ ";color:var(--gold)}
-.badge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:5px 8px;border-radius:4px;background:rgba(var(--cyargb),.14);color:var(--gold2);border:1px solid rgba(var(--cyargb),.3)}
-.card-body{padding:14px 16px}
-.prose{color:var(--parchment);font-size:13.5px;line-height:1.65}
-.prose h3{font-family:'Space Grotesk',sans-serif;color:var(--gold2);margin:16px 0 6px;font-size:14px}
-.callout{border-left:3px solid var(--gold);background:rgba(var(--cyargb),.08);padding:9px 11px;border-radius:8px;margin:10px 0;font-size:13px;color:var(--fra-shard)}
-.callout.viol{border-left-color:var(--fra-violet);background:rgba(var(--violargb),.1)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}}
-.archgroup{grid-column:1/-1;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(var(--cyargb),.25);padding:8px 2px 4px;margin-top:6px}
-.archgroup small{color:var(--dim);letter-spacing:.03em;text-transform:none;margin-left:6px}
-.pill{font-size:10px;padding:4px 8px;border-radius:4px;border:1px solid rgba(var(--cyargb),.25);background:rgba(var(--cyargb),.06);color:var(--gold2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.mana{width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;font-weight:800;font-size:11px;color:#111;border:1px solid rgba(0,0,0,.2);vertical-align:middle}
-.mana.W{background:#f0e6b8}.mana.U{background:#7fb6d6}.mana.B{background:#8a7a8a;color:#fff}.mana.R{background:#d96a4a}.mana.G{background:#7ab07a}
-.arche{border:1px solid rgba(var(--cyargb),.16);background:rgba(var(--cyargb),.04);border-radius:8px;padding:11px}
-.table-wrap{overflow:auto;border:1px solid rgba(var(--cyargb),.16);border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
-th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(var(--cyargb),.1);padding:8px 10px}
-td{padding:8px 10px;border-top:1px solid rgba(var(--cyargb),.12);color:var(--parchment);vertical-align:top}
-tr:hover td{background:rgba(var(--cyargb),.06)}
-.tier{display:inline-block;padding:2px 7px;border-radius:4px;font-weight:800;font-size:11px}
-.tier.S{background:#22B9D1;color:#0B1024}.tier.A{background:#6A55A5;color:#F4F7F2}.tier.B{background:#CAD7DB;color:#0B1024}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{appearance:none;border:1px solid rgba(var(--cyargb),.22);background:rgba(var(--cyargb),.05);color:var(--parchment);padding:7px 11px;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer}
-.tab.active{background:var(--gold);color:var(--ink)}
-.pane{display:none}.pane.active{display:block}
-.checklist{display:grid;gap:7px}
-.check{display:flex;gap:8px;align-items:flex-start;background:rgba(var(--cyargb),.04);border:1px solid rgba(var(--cyargb),.12);border-radius:8px;padding:8px 10px;font-size:13px}
-.check input{margin-top:3px;accent-color:var(--gold)}
-.detail{border:1px solid rgba(var(--cyargb),.16);background:rgba(var(--cyargb),.04);border-radius:8px;padding:10px}
-.detail summary{cursor:pointer;font-weight:700;color:var(--gold2);font-family:'Space Grotesk',sans-serif;font-size:12px}
-.detail.shard{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--fra-cyan),var(--fra-violet),var(--fra-silver)) border-box}
-.search{flex:1;min-width:180px;display:flex;align-items:center;gap:6px;background:rgba(10,12,17,.6);border:1px solid rgba(var(--cyargb),.2);border-radius:6px;padding:6px 10px}
-.search input{flex:1;background:transparent;border:0;outline:0;color:var(--parchment);font-size:13px}
-.hero-card>.search{flex:none}
-.c{color:var(--fra-shard);text-decoration:underline dotted;text-decoration-color:rgba(var(--cyargb),.65);text-underline-offset:2px;cursor:pointer}
-.c:hover{color:#fff}
-#prev{position:fixed;z-index:200;pointer-events:none;display:none;width:244px;background:var(--fra-tower);border:1px solid rgba(var(--cyargb),.5);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden}
-#prev img{display:block;width:100%;height:auto;background:var(--fra-tower)}
-#prev .pl{display:block;padding:6px 8px;font-size:10px;color:var(--dim);border-top:1px solid rgba(var(--cyargb),.25);font-family:'Space Grotesk',sans-serif;letter-spacing:.04em}
-kbd{font-family:JetBrains Mono,monospace;background:#17171D;border:1px solid rgba(var(--cyargb),.25);border-bottom-width:2px;padding:1px 5px;border-radius:4px;color:var(--gold2);font-size:10px}
-.foot{max-width:1280px;margin:0 auto;padding:16px;color:var(--faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:center;border-top:1px solid rgba(var(--cyargb),.15)}
-@media print{.topbar,.toc,.search,.nav,.tabs{display:none!important}body{background:#fff;color:#111}.hero,.shell{grid-template-columns:1fr}.hero-card,.card,.detail,.callout,.kpi,.arche{background:#fff!important;color:#111!important;border-color:#999!important;box-shadow:none!important}.prose,.prose h3,.card-head h2,.detail summary,td{color:#111!important}.hero-media{background:#fff!important}.hero-media h2{color:#111!important}a{color:#111}}
-</style>
-<link rel="stylesheet" href="../assets/themes/archive.css"/>
+<title>Reality Fracture — Limited archive | mtg-guides</title>
+<meta name="description" content="Archived Reality Fracture (FRA) Limited guide in the notebook."/>
+<link rel="stylesheet" href="../assets/notebook.css"/>
 </head>
 <body>
-<div class="archive-banner">Archive — Reality Fracture. For the current Limited set see <a href="../star-trek/">Star Trek</a>. For off-meta Standard see <a href="../standard-bo1-offbeat/">Off the beaten path</a>.</div>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="#top"><div class="rune">◈</div><h1>MTG: REALITY FRACTURE<span>LIMITED STRATEGY GUIDE — FRA • UPDATED OCT 7 2026</span></h1></a>
-<div class="nav"><button onclick="go('mechanics')">Mechanics</button><button onclick="go('archetypes')">Archetypes</button><button onclick="go('draft')">Draft</button><button onclick="go('sealed')">Sealed</button><button onclick="go('cards')">Cards</button></div>
-<div class="badge-live">● UPDATED OCT 7 • WIN-RATE DATA</div>
-</div></header>
+<style>
+.legacy-wrap { font-size: 14px; }
+.legacy-wrap .card, .legacy-wrap .hero-card, .legacy-wrap .deckbox, .legacy-wrap .deck {
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--page) 92%, black);
+  margin: 0 0 14px;
+  padding: 12px 14px;
+}
+.legacy-wrap .card-head, .legacy-wrap .deck-head {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline;
+  margin: 0 0 8px; padding: 0 0 8px; border-bottom: 1px solid var(--rule);
+}
+.legacy-wrap h2, .legacy-wrap h3 { color: var(--ink); font-family: var(--display); }
+.legacy-wrap .prose, .legacy-wrap p, .legacy-wrap li { color: var(--mute); }
+.legacy-wrap .badge, .legacy-wrap .pill, .legacy-wrap .wr-pill {
+  font-size: 11px; border: 1px solid var(--rule); padding: 2px 6px; color: var(--set-1);
+}
+.legacy-wrap .toc { display: none; }
+.legacy-wrap .shell { display: block; }
+.legacy-wrap .grid2, .legacy-wrap .primer-grid, .legacy-wrap .kpis {
+  display: grid; gap: 10px;
+}
+@media (min-width: 720px) {
+  .legacy-wrap .grid2, .legacy-wrap .primer-grid { grid-template-columns: 1fr 1fr; }
+  .legacy-wrap .kpis { grid-template-columns: repeat(3, 1fr); }
+}
+.legacy-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.legacy-wrap th, .legacy-wrap td { border-bottom: 1px solid var(--rule); padding: 6px 4px; text-align: left; color: var(--mute); }
+.legacy-wrap .hero, .legacy-wrap .hero-media { margin: 0 0 14px; }
+.legacy-wrap .topbar, .legacy-wrap .towerbar { display: none !important; }
+.legacy-wrap pre, .legacy-wrap .decklist-box pre {
+  white-space: pre-wrap; font-family: var(--mono); font-size: 12px;
+  background: color-mix(in srgb, var(--page) 80%, black); padding: 10px; border: 1px solid var(--rule);
+}
+.legacy-wrap .btn, .legacy-wrap button.copy-btn, .legacy-wrap .ghost-btn {
+  appearance: none; border: 1px solid var(--rule); background: color-mix(in srgb, var(--page) 88%, black);
+  color: var(--mute); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 8px; cursor: pointer;
+}
+</style>
+<div class="notebook">
+  <div class="notebook-spread">
+    <div class="facing-edge" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="notebook-inner">
+    <div class="bookmark" aria-hidden="true"></div>
+    <div class="bookmark alt" aria-hidden="true"></div>
+    <div class="washi washi-a" aria-hidden="true"></div>
+    <div class="washi washi-b" aria-hidden="true"></div>
+    <div class="page-pad" id="main">
 
-<div class="hero" id="top">
-<div class="hero-card"><div class="hero-media">
-<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:700">FRA 270 cards • All-formats legal • Arena Sep 29 / Tabletop Oct 2</div>
-<h2>Fracture the Multiverse:<br><span class="frac">Draft &amp; Sealed Mastery</span></h2>
-<p style="max-width:46ch;margin:8px auto 0;color:#d8cbb0;font-size:13px">Built from the full FRA gallery (Sep 18), Wizards mechanics &amp; release notes, the prerelease guide, and early-access reviews — then re-graded on Oct 7 against 17Lands win rates from the first week of Arena drafts. Ten archetypes, three headline mechanics, and a 50-minute sealed plan.</p>
-<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<button onclick="go('draft')" style="appearance:none;border:0;padding:9px 14px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink)">Start Draft Walkthrough →</button>
-<button onclick="go('sealed')" style="appearance:none;border:1px solid rgba(200,162,74,.35);background:transparent;color:var(--parchment);padding:9px 14px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer">I’m playing Sealed</button>
-</div>
-</div>
-<div class="towerbar"></div>
-<div style="padding:14px">
-<div class="kpis"><div class="kpi"><b>10</b><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#b9ad90">Archetypes</span></div><div class="kpi"><b>270</b><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#b9ad90">Cards in set</span></div><div class="kpi"><b>3</b><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#b9ad90">Headline mechanics</span></div></div>
-<div class="grid2" style="margin-top:10px">
-<div class="arche" onclick="go('mechanics')"><b style="font-family:'Space Grotesk',sans-serif;color:var(--gold2);font-size:12px">◈ mechanics</b><p style="margin:4px 0 0;font-size:11px;color:var(--dim)">Empower Jace, Heartwood tokens, returning Prepare — with official reminder text — plus Way enchantments &amp; echoed pairs.</p></div>
-<div class="arche" onclick="go('archetypes')"><b style="font-family:'Space Grotesk',sans-serif;color:var(--gold2);font-size:12px">◐ archetypes</b><p style="margin:4px 0 0;font-size:11px;color:var(--dim)">5 Hexhaven schools (allied) + the Lorwyn Five (enemy) — signposts, hybrids, prepare spells &amp; lands.</p></div>
-</div>
-</div></div>
-<div class="hero-card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Choose your path</h3></div>
-<div class="tabs"><button class="tab active" data-path="both" onclick="setPath('both')">Both</button><button class="tab" data-path="draft" onclick="setPath('draft')">Draft Night</button><button class="tab" data-path="sealed" onclick="setPath('sealed')">Prerelease Sealed</button></div>
-<div class="search"><span style="color:var(--gold)">⌕</span><input id="q" placeholder="Search cards, mechanics…" oninput="filterAll(this.value)"/><kbd>/</kbd></div>
-<div style="font-size:11px;color:var(--dim);line-height:1.5"><b style="color:var(--gold2)">How to use:</b> Jump around with the contents list. Click an archetype to expand it. Checklist progress saves in your browser. At a prerelease, pick Sealed to fade out draft-only advice.</div>
-<div class="callout" style="margin:0">◆ First written Sep 29 (Arena launch day), <b>updated Oct 7</b> with 17Lands data: 294,000 Premier Draft games, Sep 29–Oct 7. Card and archetype grades now come from win rates. Mythics are still too rare to have reliable numbers.</div>
-<div style="display:flex;gap:8px"><button onclick="window.print()" style="flex:1;appearance:none;border:1px solid rgba(200,162,74,.25);background:rgba(255,255,255,.04);color:var(--parchment);padding:8px;border-radius:999px;font-weight:700;font-size:11px;cursor:pointer">Print / Save PDF</button><button onclick="resetProg()" style="appearance:none;border:1px solid rgba(200,162,74,.25);background:transparent;color:var(--parchment);padding:8px 12px;border-radius:999px;font-weight:700;font-size:11px;cursor:pointer">Reset</button></div>
-</div>
-</div>
+      <div class="page-tools">
+        <a class="brand" href="../">FRA · <span>archive</span></a>
+        <nav>
+          <a class="tool" href="../star-trek/">Star Trek</a>
+          <a class="tool" href="../">Home</a>
+          <a class="tool" href="#" data-page-toggle>cool page</a>
+        </nav>
+      </div>
 
-<div class="shell">
-<nav class="toc" id="toc"><h3>The Fracture</h3>
-<a href="#overview" data-sec="overview">1 · Overview</a>
-<a href="#mechanics" data-sec="mechanics">2 · Mechanics</a>
-<a href="#archetypes" data-sec="archetypes">3 · Archetypes</a>
-<a href="#draft" data-sec="draft">4 · Draft</a>
-<a href="#sealed" data-sec="sealed">5 · Sealed</a>
-<a href="#prerelease" data-sec="prerelease">6 · Prerelease Kit</a>
-<a href="#cards" data-sec="cards">7 · Cards &amp; Removal</a>
-<a href="#mistakes" data-sec="mistakes">8 · Traps</a>
-<a href="#appendix" data-sec="appendix">9 · Sources</a>
-</nav>
-<main style="min-width:0">
+      <header class="lede reveal">
+        <h1>Reality Fracture notes</h1>
+        <p class="stand">Archived Limited tutor from before Star Trek took over Premier Draft. Same notebook chrome as the live guides.</p>
+        <p class="meta">Archive · researched Sep 29 · updated Oct 7, 2026</p>
+      </header>
 
+      <section class="sheet legacy-wrap">
 <section class="card" id="overview"><div class="card-head"><h2>1 · Overview — What FRA actually is</h2><span class="badge">Start here • 3 min</span></div><div class="card-body prose">
 <p><b>Magic: The Gathering — Reality Fracture (FRA)</b> — large, 10-archetype, all-formats-legal Echoverse set. <b>270</b> main-rarity cards (71 common / 109 uncommon / 64 rare / 26 mythic) + 10 common duals + 10 basics = <b>280 Draft cards</b> (collectors 1–280). Scryfall's 461 counts printings/treatments, not unique draftables. Companion codes: <b>FRC</b> (Commander) + <b>SPG</b> (Special Guests, eternal-only except reprints). Preview debut <b>Sep 8</b>, full gallery <b>Sep 18</b>, prerelease <b>Sep 25–Oct 1</b>, Arena <b>Sep 29</b>, tabletop <b>Oct 2</b>.</p>
 <div class="grid2">
@@ -269,9 +209,20 @@ kbd{font-family:JetBrains Mono,monospace;background:#17171D;border:1px solid rgb
 </ul>
 <p style="font-size:11px;color:#9e9378">One page, works offline, prints cleanly. <a href="../">More guides</a>.<br>“Jace would doubtless crown himself anyway.”</p>
 </div></section>
+      </section>
 
-</main></div>
-<footer class="foot">MTG: Reality Fracture (FRA) Strategy Guide — Draft &amp; Sealed • Researched Sep 29 2026 • Updated Oct 7 2026 with 17Lands win rates<br>Unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</footer>
+      <footer class="foot">
+        <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
+        <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
+        <p><a href="../">mtg-guides home</a></p>
+      </footer>
+    </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/notebook-theme.js" defer></script>
+<script src="../assets/guide-cards.js" defer></script>
+<script src="../assets/fx.js" defer></script>
 <script>
 function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function setPath(p){
@@ -295,9 +246,7 @@ const tocLinks=[...document.querySelectorAll('.toc a')], secs=tocLinks.map(a=>do
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(l=>l.classList.remove('active'));document.querySelector(`.toc a[data-sec="${e.target.id}"]`)?.classList.add('active')}})},{rootMargin:'-45% 0px -45% 0px'});
 secs.forEach(s=>obs.observe(s));
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();document.getElementById('q')?.focus()}});
-</script>
-<div id="prev" role="tooltip"><img alt=""/><span class="pl"></span></div>
-<script>
+</script><script>
 
 (function(){
 var prev=document.getElementById('prev'),img=prev.querySelector('img'),lbl=prev.querySelector('.pl'),t=null,cur=null;
@@ -317,5 +266,4 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
 })();
 </script>
-</body>
-</html>
+</body></html>

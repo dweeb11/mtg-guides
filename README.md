@@ -6,12 +6,13 @@ Clickable, printable strategy guides for Magic: The Gathering — a personal set
 
 | Guide | Format | As of |
 |---|---|---|
-| [**Choose a visual direction (A/B/C)**](https://dweeb11.github.io/mtg-guides/styles/) | Limited + BO1 | Dec 17, 2026 · magazine / binder / field guide |
-| [Star Trek](https://dweeb11.github.io/mtg-guides/styles/a/star-trek/) | Draft & Sealed | Dec 17, 2026 · 17Lands grades · Scryfall card images |
-| [Standard BO1 · Off the beaten path](https://dweeb11.github.io/mtg-guides/styles/a/standard-bo1-offbeat/2026-12-17/) | Constructed (weekly) | Dec 17, 2026 · Superfriends / Kona / Theorist |
+| [Star Trek](https://dweeb11.github.io/mtg-guides/star-trek/) | Draft & Sealed | Dec 17, 2026 · notebook · 17Lands grades · Scryfall card images |
+| [Standard BO1 · Off the beaten path](https://dweeb11.github.io/mtg-guides/standard-bo1-offbeat/2026-12-17/) | Constructed (weekly) | Dec 17, 2026 · Superfriends / Kona / Theorist |
 | [Reality Fracture](https://dweeb11.github.io/mtg-guides/fracture/) | Draft & Sealed | archive · Oct 7, 2026 |
 | [The Hobbit](https://dweeb11.github.io/mtg-guides/hobbit/) | Draft & Sealed | archive · Aug 12, 2026 |
 | [Standard BO1 snapshots](https://dweeb11.github.io/mtg-guides/standard-bo1-2026-10-07/) | Constructed | archive · Oct / Aug 2026 |
+
+The live site is the **notebook** (charcoal page by default, cool off-white toggle). Older visual directions A–G (including cinematic D) are kept under `docs/archive/styles/` for reference and are not linked from the site nav.
 
 These are **not** a stats dashboard. Each Limited guide is the ten-minute set tutor with real Scryfall card faces. The Standard spotlight chases oddball decks that still hold up in Best-of-One — especially control and superfriends.
 ## What’s automated vs agent-run
@@ -23,7 +24,7 @@ These are **not** a stats dashboard. Each Limited guide is the ten-minute set tu
 | Strategy prose | Agent | Mechanics, archetypes, traps, cheat sheet, podcast/article summaries (cite only) |
 | Weekly re-grade | Agent + refreshed JSON | Re-read tiers vs new data; update prose where the numbers overturn advice |
 | Offbeat spotlight picks | Agent | Choose 3–4 off-meta decks, write evidence, write fun/plan notes, commit a dated edition |
-| Design / theme | Style variants | `docs/styles/{a,b,c}/` — magazine, binder, field guide; Scryfall art_crop + normal faces |
+| Design | Notebook skin | `docs/assets/notebook.css` — charcoal default, cool page toggle; archives under `docs/archive/styles/` |
 
 No secrets in the repo. No LLM or paid API keys required in CI. Optional LLM tooling for agents is documented in the skill only.
 
@@ -31,8 +32,15 @@ No secrets in the repo. No LLM or paid API keys required in CI. Optional LLM too
 # Refresh Limited data for the current set
 python3 scripts/refresh_data.py --set TRK --start-date 2026-11-10 --end-date 2026-12-17
 
-# Rebuild A/B/C style variants (Star Trek + BO1 spotlight)
+# Rebuild the live notebook site
+python3 scripts/build_home.py
+python3 scripts/build_star_trek_guide.py
+python3 scripts/build_standard_spotlight.py
+python3 scripts/build_archive_notebooks.py
+
+# Optional: rebuild archived style previews (A–G)
 python3 scripts/build_style_variants.py
+python3 scripts/build_bold_styles.py
 
 # Validate a Standard Arena list
 python3 scripts/validate_decklist.py docs/data/standard/2026-12-17/abzan-superfriends.txt
@@ -42,18 +50,22 @@ python3 scripts/validate_decklist.py docs/data/standard/2026-12-17/abzan-superfr
 
 ```
 docs/
-  index.html                 # landing (critterhaus house style)
-  styles/                    # A magazine · B binder · C field guide
-  styles/shared/guide-cards.js
+  index.html                 # notebook homepage
+  assets/notebook.css        # charcoal default + cool toggle
+  archive/styles/            # A–G visual previews (unlisted)
   data/trk/                  # versioned Limited JSON (committed)
   data/standard/<date>/      # Arena decklists + cardmap for spotlights
-  star-trek/                 # legacy single-skin (see styles/)
-  standard-bo1-offbeat/      # weekly edition index + legacy skin
-  fracture/ hobbit/ …        # archives
+  star-trek/                 # current Limited tutor
+  standard-bo1-offbeat/      # weekly edition index + dated editions
+  fracture/ hobbit/ …        # archives (notebook chrome)
 scripts/
   refresh_data.py
   validate_decklist.py
-  build_style_variants.py
+  build_home.py
+  build_star_trek_guide.py
+  build_standard_spotlight.py
+  build_archive_notebooks.py
+  lib_notebook.py
 skills/mtg-guide/SKILL.md
 ```
 

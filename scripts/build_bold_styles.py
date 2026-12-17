@@ -136,7 +136,7 @@ def foot(rel_styles: str) -> str:
 <footer class="foot">
   <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
   <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
-  <p><a href="{rel_styles}">Style picker</a> · <a href="{rel_styles}../">mtg-guides home</a></p>
+  <p><a href="{rel_styles}">Style archive</a> · <a href="{rel_styles}../../">mtg-guides home</a></p>
 </footer>
 """
 
@@ -246,7 +246,7 @@ def scripts() -> str:
 
 def build_trk_d() -> str:
     arches = "\n".join(arch_panel("d", *a) for a in ARCHETYPES)
-    return head("d", "Star Trek · Cinematic | mtg-guides", "trk-style-d", "../../../data") + f"""
+    return head("d", "Star Trek · Cinematic | mtg-guides", "trk-style-d", "../../../../data") + f"""
 <header class="cine-nav">
   <a class="brand" href="../../">TRK · <span>Style D</span></a>
   <nav>
@@ -325,7 +325,7 @@ def build_trk_d() -> str:
 
 def build_trk_e() -> str:
     arches = "\n".join(arch_panel("e", *a) for a in ARCHETYPES)
-    return head("e", "Star Trek · Arcade HUD | mtg-guides", "trk-style-e", "../../../data") + f"""
+    return head("e", "Star Trek · Arcade HUD | mtg-guides", "trk-style-e", "../../../../data") + f"""
 <header class="hud-bar">
   <a class="brand" href="../../">TRK <b>MISSION SELECT</b> · E</a>
   <div class="slots">
@@ -424,7 +424,7 @@ def build_trk_f() -> str:
         f"<span>{html.escape(n)}</span></a>"
         for n in REMOVAL
     )
-    return head("f", "Star Trek · Gallery wall | mtg-guides", "trk-style-f", "../../../data") + f"""
+    return head("f", "Star Trek · Gallery wall | mtg-guides", "trk-style-f", "../../../../data") + f"""
 <header class="wall-top">
   <a class="brand" href="../../">TRK <em>gallery</em> · F</a>
   <nav>
@@ -515,7 +515,7 @@ def build_trk_notebook(style: str) -> str:
     other_label = "cool page" if style == "g" else "charcoal page"
     storage = f"trk-style-{style}"
     return f"""<!DOCTYPE html>
-<html lang="en" data-storage-key="{storage}" data-cardmap="../../../data/trk/cardmap.json" data-summary="../../../data/trk/summary.json">
+<html lang="en" data-storage-key="{storage}" data-cardmap="../../../../data/trk/cardmap.json" data-summary="../../../../data/trk/summary.json">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -542,7 +542,7 @@ def build_trk_notebook(style: str) -> str:
           <button type="button" class="tab path-btn" data-path="draft">Draft</button>
           <button type="button" class="tab path-btn" data-path="sealed">Sealed</button>
           <a class="tool" href="../../{other}/star-trek/">{other_label}</a>
-          <a class="tool" href="../../">All styles</a>
+          <a class="tool" href="../../">Style archive</a>
         </nav>
       </div>
 
@@ -711,7 +711,8 @@ def deck_block(style: str, d: dict) -> str:
 
 def spotlight_shell(style: str, body_inner: str) -> str:
     storage = f"std-offbeat-edition-{EDITION.replace('-', '')}-{style}"
-    data = "../../../../data"
+    # docs/archive/styles/<style>/standard-bo1-offbeat/<date>/ → docs/data
+    data = "../../../../../data"
     return f"""<!DOCTYPE html>
 <html lang="en" data-storage-key="{storage}" data-cardmap="{data}/standard/{EDITION}/cardmap.json">
 <head>
@@ -807,7 +808,7 @@ def build_spotlight(style: str) -> str:
         other_label = "cool page" if style == "g" else "charcoal page"
         storage = f"std-offbeat-edition-{EDITION.replace('-', '')}-{style}"
         return f"""<!DOCTYPE html>
-<html lang="en" data-storage-key="{storage}" data-cardmap="../../../../data/standard/{EDITION}/cardmap.json">
+<html lang="en" data-storage-key="{storage}" data-cardmap="../../../../../data/standard/{EDITION}/cardmap.json">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -877,9 +878,9 @@ def write(path: Path, text: str) -> None:
 
 def main() -> None:
     for style, fn in BUILDERS.items():
-        write(ROOT / "docs" / "styles" / style / "star-trek" / "index.html", fn())
+        write(ROOT / "docs" / "archive" / "styles" / style / "star-trek" / "index.html", fn())
         write(
-            ROOT / "docs" / "styles" / style / "standard-bo1-offbeat" / EDITION / "index.html",
+            ROOT / "docs" / "archive" / "styles" / style / "standard-bo1-offbeat" / EDITION / "index.html",
             build_spotlight(style),
         )
 
