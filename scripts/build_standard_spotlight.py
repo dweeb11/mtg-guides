@@ -126,7 +126,7 @@ DECKS = [
 ]
 
 EDITION_HTML = f"""<!DOCTYPE html>
-<html lang="en" data-storage-key="std-offbeat-{EDITION}">
+<html lang="en" data-storage-key="std-offbeat-edition-{EDITION.replace("-", "")}">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>

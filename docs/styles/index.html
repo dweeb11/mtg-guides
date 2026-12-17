@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Visual directions — mtg-guides</title>
+<style>
+  :root { font-family: Georgia, serif; }
+  body { margin: 0; background: #f2efe8; color: #1c1915; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 8px; }
+  .lede { color: #5a5348; margin: 0 0 28px; max-width: 40em; }
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  article { background: #fff; border: 1px solid #d2c9b8; padding: 16px; }
+  article h2 { margin: 0 0 6px; font-size: 1.15rem; }
+  article p { margin: 0 0 12px; font-size: 0.95rem; color: #5a5348; }
+  article a { display: block; margin: 4px 0; color: #1f4b6e; }
+  .back { margin-top: 28px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Choose a visual direction</h1>
+  <p class="lede">Same Star Trek tutor and Standard BO1 offbeat spotlight, three genuinely different layouts — all using real Scryfall card images (art_crop for banners, normal for faces).</p>
+  <div class="grid">
+    <article>
+      <h2>A · Magazine</h2>
+      <p>Editorial feature: big set art, serif reading layout, figure-inset cards.</p>
+      <a href="a/star-trek/">Star Trek Limited</a>
+      <a href="a/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+    <article>
+      <h2>B · Binder</h2>
+      <p>Card-forward gallery: pocket pages, dense faces, short annotations.</p>
+      <a href="b/star-trek/">Star Trek Limited</a>
+      <a href="b/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+    <article>
+      <h2>C · Field guide</h2>
+      <p>Planeswalker almanac: parchment, specimen plates, stamped entries.</p>
+      <a href="c/star-trek/">Star Trek Limited</a>
+      <a href="c/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+  </div>
+  <p class="back"><a href="../">← mtg-guides home</a></p>
+</main>
+</body>
+</html>

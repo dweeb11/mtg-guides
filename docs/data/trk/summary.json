@@ -152,7 +152,8 @@
         "ever_drawn_game_count": 273,
         "scryfall_uri": "https://scryfall.com/card/trk/21/hologram-janeway?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/0/2/02d29047-a7b8-43fb-8b90-b35ba34da5f9.jpg?1793100636",
-        "image_normal": "https://cards.scryfall.io/normal/front/0/2/02d29047-a7b8-43fb-8b90-b35ba34da5f9.jpg?1793100636"
+        "image_normal": "https://cards.scryfall.io/normal/front/0/2/02d29047-a7b8-43fb-8b90-b35ba34da5f9.jpg?1793100636",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/0/2/02d29047-a7b8-43fb-8b90-b35ba34da5f9.jpg?1793100636"
       },
       {
         "name": "Assembly Specialist",
@@ -165,7 +166,8 @@
         "ever_drawn_game_count": 194,
         "scryfall_uri": "https://scryfall.com/card/trk/4/assembly-specialist?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/a/4/a4d339a5-198c-49bd-845e-2632476746e0.jpg?1793100612",
-        "image_normal": "https://cards.scryfall.io/normal/front/a/4/a4d339a5-198c-49bd-845e-2632476746e0.jpg?1793100612"
+        "image_normal": "https://cards.scryfall.io/normal/front/a/4/a4d339a5-198c-49bd-845e-2632476746e0.jpg?1793100612",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/a/4/a4d339a5-198c-49bd-845e-2632476746e0.jpg?1793100612"
       },
       {
         "name": "Ghost of Illyria",
@@ -178,7 +180,8 @@
         "ever_drawn_game_count": 278,
         "scryfall_uri": "https://scryfall.com/card/trk/20/ghost-of-illyria?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/9/9/99830058-c97a-4326-8c2f-8658cf8a1561.jpg?1793359367",
-        "image_normal": "https://cards.scryfall.io/normal/front/9/9/99830058-c97a-4326-8c2f-8658cf8a1561.jpg?1793359367"
+        "image_normal": "https://cards.scryfall.io/normal/front/9/9/99830058-c97a-4326-8c2f-8658cf8a1561.jpg?1793359367",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/9/9/99830058-c97a-4326-8c2f-8658cf8a1561.jpg?1793359367"
       },
       {
         "name": "Oberth-Class Starship",
@@ -191,7 +194,8 @@
         "ever_drawn_game_count": 652,
         "scryfall_uri": "https://scryfall.com/card/trk/26/oberth-class-starship?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187",
-        "image_normal": "https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187"
+        "image_normal": "https://cards.scryfall.io/normal/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/7/e/7efe3788-ecf7-4b56-8970-bc324092941c.jpg?1793361187"
       },
       {
         "name": "Malfunctioning Holodeck",
@@ -204,7 +208,8 @@
         "ever_drawn_game_count": 646,
         "scryfall_uri": "https://scryfall.com/card/trk/22/malfunctioning-holodeck?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349",
-        "image_normal": "https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349"
+        "image_normal": "https://cards.scryfall.io/normal/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/0/f/0faeffee-bb07-4b9d-8cdd-e9731bbd2396.jpg?1785981349"
       }
     ],
     "U": [
@@ -219,7 +224,8 @@
         "ever_drawn_game_count": 816,
         "scryfall_uri": "https://scryfall.com/card/trk/66/interstellar-effigy?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241",
-        "image_normal": "https://cards.scryfall.io/normal/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241"
+        "image_normal": "https://cards.scryfall.io/normal/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/4/b/4b7d505f-2a6b-4525-87c7-19e06d49c9df.jpg?1793361241"
       },
       {
         "name": "Make It So",
@@ -232,7 +238,8 @@
         "ever_drawn_game_count": 701,
         "scryfall_uri": "https://scryfall.com/card/trk/71/make-it-so?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/7/1/7149df19-4833-47ca-8add-b897f55b930c.jpg?1793013541",
-        "image_normal": "https://cards.scryfall.io/normal/front/7/1/7149df19-4833-47ca-8add-b897f55b930c.jpg?1793013541"
+        "image_normal": "https://cards.scryfall.io/normal/front/7/1/7149df19-4833-47ca-8add-b897f55b930c.jpg?1793013541",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/7/1/7149df19-4833-47ca-8add-b897f55b930c.jpg?1793013541"
       },
       {
         "name": "Cloak and Phaser",
@@ -245,7 +252,8 @@
         "ever_drawn_game_count": 387,
         "scryfall_uri": "https://scryfall.com/card/trk/49/cloak-and-phaser?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/2/d/2d9fb7e7-582d-41e7-be9e-98372505ea44.jpg?1793187986",
-        "image_normal": "https://cards.scryfall.io/normal/front/2/d/2d9fb7e7-582d-41e7-be9e-98372505ea44.jpg?1793187986"
+        "image_normal": "https://cards.scryfall.io/normal/front/2/d/2d9fb7e7-582d-41e7-be9e-98372505ea44.jpg?1793187986",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/2/d/2d9fb7e7-582d-41e7-be9e-98372505ea44.jpg?1793187986"
       },
       {
         "name": "Suurok-Class Science Vessel",
@@ -258,7 +266,8 @@
         "ever_drawn_game_count": 383,
         "scryfall_uri": "https://scryfall.com/card/trk/83/suurok-class-science-vessel?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/7/6/7608943e-329e-41f9-b098-a0a94b01e6a1.jpg?1793361260",
-        "image_normal": "https://cards.scryfall.io/normal/front/7/6/7608943e-329e-41f9-b098-a0a94b01e6a1.jpg?1793361260"
+        "image_normal": "https://cards.scryfall.io/normal/front/7/6/7608943e-329e-41f9-b098-a0a94b01e6a1.jpg?1793361260",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/7/6/7608943e-329e-41f9-b098-a0a94b01e6a1.jpg?1793361260"
       },
       {
         "name": "Consider the Prime Directive",
@@ -271,7 +280,8 @@
         "ever_drawn_game_count": 495,
         "scryfall_uri": "https://scryfall.com/card/trk/51/consider-the-prime-directive?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/4/e/4e8f75b8-cca7-4ed3-90db-bcac02e74611.jpg?1784036751",
-        "image_normal": "https://cards.scryfall.io/normal/front/4/e/4e8f75b8-cca7-4ed3-90db-bcac02e74611.jpg?1784036751"
+        "image_normal": "https://cards.scryfall.io/normal/front/4/e/4e8f75b8-cca7-4ed3-90db-bcac02e74611.jpg?1784036751",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/4/e/4e8f75b8-cca7-4ed3-90db-bcac02e74611.jpg?1784036751"
       }
     ],
     "B": [
@@ -286,7 +296,8 @@
         "ever_drawn_game_count": 766,
         "scryfall_uri": "https://scryfall.com/card/trk/114/hes-dead-jim?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492",
-        "image_normal": "https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492"
+        "image_normal": "https://cards.scryfall.io/normal/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/2/c/2c309b0d-94b4-405e-be6c-18b407323e51.jpg?1785981492"
       },
       {
         "name": "Storied Veteran",
@@ -299,7 +310,8 @@
         "ever_drawn_game_count": 260,
         "scryfall_uri": "https://scryfall.com/card/trk/129/storied-veteran?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/3/b/3b80995c-8e9a-4a9c-8854-59439a58166f.jpg?1792753937",
-        "image_normal": "https://cards.scryfall.io/normal/front/3/b/3b80995c-8e9a-4a9c-8854-59439a58166f.jpg?1792753937"
+        "image_normal": "https://cards.scryfall.io/normal/front/3/b/3b80995c-8e9a-4a9c-8854-59439a58166f.jpg?1792753937",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/3/b/3b80995c-8e9a-4a9c-8854-59439a58166f.jpg?1792753937"
       },
       {
         "name": "Fugitive Listener",
@@ -312,7 +324,8 @@
         "ever_drawn_game_count": 792,
         "scryfall_uri": "https://scryfall.com/card/trk/107/fugitive-listener?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/b/d/bd04c738-b4e3-481e-9a68-d257524bf40e.jpg?1793361283",
-        "image_normal": "https://cards.scryfall.io/normal/front/b/d/bd04c738-b4e3-481e-9a68-d257524bf40e.jpg?1793361283"
+        "image_normal": "https://cards.scryfall.io/normal/front/b/d/bd04c738-b4e3-481e-9a68-d257524bf40e.jpg?1793361283",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/b/d/bd04c738-b4e3-481e-9a68-d257524bf40e.jpg?1793361283"
       },
       {
         "name": "D'Ghor Bloodletter",
@@ -325,7 +338,8 @@
         "ever_drawn_game_count": 285,
         "scryfall_uri": "https://scryfall.com/card/trk/101/dghor-bloodletter?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/5/0/5075645d-ef69-4559-953e-c3140153bd75.jpg?1792753733",
-        "image_normal": "https://cards.scryfall.io/normal/front/5/0/5075645d-ef69-4559-953e-c3140153bd75.jpg?1792753733"
+        "image_normal": "https://cards.scryfall.io/normal/front/5/0/5075645d-ef69-4559-953e-c3140153bd75.jpg?1792753733",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/5/0/5075645d-ef69-4559-953e-c3140153bd75.jpg?1792753733"
       },
       {
         "name": "Assault Drone",
@@ -338,7 +352,8 @@
         "ever_drawn_game_count": 284,
         "scryfall_uri": "https://scryfall.com/card/trk/92/assault-drone?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/5/c/5ca2da7a-afbf-4b32-8ff6-ae899b9f70ad.jpg?1785981435",
-        "image_normal": "https://cards.scryfall.io/normal/front/5/c/5ca2da7a-afbf-4b32-8ff6-ae899b9f70ad.jpg?1785981435"
+        "image_normal": "https://cards.scryfall.io/normal/front/5/c/5ca2da7a-afbf-4b32-8ff6-ae899b9f70ad.jpg?1785981435",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/5/c/5ca2da7a-afbf-4b32-8ff6-ae899b9f70ad.jpg?1785981435"
       }
     ],
     "R": [
@@ -353,7 +368,8 @@
         "ever_drawn_game_count": 386,
         "scryfall_uri": "https://scryfall.com/card/trk/158/munitions-enthusiast?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/6/d/6d73bb1c-39e3-429c-b6bb-96dae2254708.jpg?1785981544",
-        "image_normal": "https://cards.scryfall.io/normal/front/6/d/6d73bb1c-39e3-429c-b6bb-96dae2254708.jpg?1785981544"
+        "image_normal": "https://cards.scryfall.io/normal/front/6/d/6d73bb1c-39e3-429c-b6bb-96dae2254708.jpg?1785981544",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6d73bb1c-39e3-429c-b6bb-96dae2254708.jpg?1785981544"
       },
       {
         "name": "Sarcophagus, Ship of the Dead",
@@ -366,7 +382,8 @@
         "ever_drawn_game_count": 244,
         "scryfall_uri": "https://scryfall.com/card/trk/170/sarcophagus-ship-of-the-dead?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/b/5/b5ea32b5-aa58-4f87-ac2e-4e3b8dd4a752.jpg?1793187110",
-        "image_normal": "https://cards.scryfall.io/normal/front/b/5/b5ea32b5-aa58-4f87-ac2e-4e3b8dd4a752.jpg?1793187110"
+        "image_normal": "https://cards.scryfall.io/normal/front/b/5/b5ea32b5-aa58-4f87-ac2e-4e3b8dd4a752.jpg?1793187110",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/b/5/b5ea32b5-aa58-4f87-ac2e-4e3b8dd4a752.jpg?1793187110"
       },
       {
         "name": "The Naked Time",
@@ -379,7 +396,8 @@
         "ever_drawn_game_count": 192,
         "scryfall_uri": "https://scryfall.com/card/trk/159/the-naked-time?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/6/2/627c2ff6-88be-4c37-a676-0eddf453e8c6.jpg?1793359584",
-        "image_normal": "https://cards.scryfall.io/normal/front/6/2/627c2ff6-88be-4c37-a676-0eddf453e8c6.jpg?1793359584"
+        "image_normal": "https://cards.scryfall.io/normal/front/6/2/627c2ff6-88be-4c37-a676-0eddf453e8c6.jpg?1793359584",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/6/2/627c2ff6-88be-4c37-a676-0eddf453e8c6.jpg?1793359584"
       },
       {
         "name": "Transporter Malfunction",
@@ -392,7 +410,8 @@
         "ever_drawn_game_count": 359,
         "scryfall_uri": "https://scryfall.com/card/trk/178/transporter-malfunction?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273",
-        "image_normal": "https://cards.scryfall.io/normal/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273"
+        "image_normal": "https://cards.scryfall.io/normal/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/8/5/85b108c3-00b5-4dfb-90de-57fa483c4926.jpg?1793274273"
       },
       {
         "name": "Starfleet Security",
@@ -405,7 +424,8 @@
         "ever_drawn_game_count": 292,
         "scryfall_uri": "https://scryfall.com/card/trk/173/starfleet-security?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/6/2/62acde0e-791d-4259-83bc-3690e498f3b0.jpg?1793359516",
-        "image_normal": "https://cards.scryfall.io/normal/front/6/2/62acde0e-791d-4259-83bc-3690e498f3b0.jpg?1793359516"
+        "image_normal": "https://cards.scryfall.io/normal/front/6/2/62acde0e-791d-4259-83bc-3690e498f3b0.jpg?1793359516",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/6/2/62acde0e-791d-4259-83bc-3690e498f3b0.jpg?1793359516"
       }
     ],
     "G": [
@@ -420,7 +440,8 @@
         "ever_drawn_game_count": 925,
         "scryfall_uri": "https://scryfall.com/card/trk/224/xenobotanist?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/2/0/20a97cda-42b2-44f1-8e77-f64dd1c98f6f.jpg?1785981613",
-        "image_normal": "https://cards.scryfall.io/normal/front/2/0/20a97cda-42b2-44f1-8e77-f64dd1c98f6f.jpg?1785981613"
+        "image_normal": "https://cards.scryfall.io/normal/front/2/0/20a97cda-42b2-44f1-8e77-f64dd1c98f6f.jpg?1785981613",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/2/0/20a97cda-42b2-44f1-8e77-f64dd1c98f6f.jpg?1785981613"
       },
       {
         "name": "Moopsy",
@@ -433,7 +454,8 @@
         "ever_drawn_game_count": 779,
         "scryfall_uri": "https://scryfall.com/card/trk/207/moopsy?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/d/f/dfbaf597-6be2-4aa0-88ae-cc4c94878add.jpg?1785981590",
-        "image_normal": "https://cards.scryfall.io/normal/front/d/f/dfbaf597-6be2-4aa0-88ae-cc4c94878add.jpg?1785981590"
+        "image_normal": "https://cards.scryfall.io/normal/front/d/f/dfbaf597-6be2-4aa0-88ae-cc4c94878add.jpg?1785981590",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/d/f/dfbaf597-6be2-4aa0-88ae-cc4c94878add.jpg?1785981590"
       },
       {
         "name": "Temporal Conqueror",
@@ -446,7 +468,8 @@
         "ever_drawn_game_count": 813,
         "scryfall_uri": "https://scryfall.com/card/trk/219/temporal-conqueror?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/b/0/b0bb51a7-1ae2-45d0-8be9-5454a3c8f751.jpg?1793361377",
-        "image_normal": "https://cards.scryfall.io/normal/front/b/0/b0bb51a7-1ae2-45d0-8be9-5454a3c8f751.jpg?1793361377"
+        "image_normal": "https://cards.scryfall.io/normal/front/b/0/b0bb51a7-1ae2-45d0-8be9-5454a3c8f751.jpg?1793361377",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/b/0/b0bb51a7-1ae2-45d0-8be9-5454a3c8f751.jpg?1793361377"
       },
       {
         "name": "Syndicate Liquidators",
@@ -459,7 +482,8 @@
         "ever_drawn_game_count": 258,
         "scryfall_uri": "https://scryfall.com/card/trk/218/syndicate-liquidators?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/1/8/18bb2edd-8dee-4714-a707-6542b6ebbd53.jpg?1786005573",
-        "image_normal": "https://cards.scryfall.io/normal/front/1/8/18bb2edd-8dee-4714-a707-6542b6ebbd53.jpg?1786005573"
+        "image_normal": "https://cards.scryfall.io/normal/front/1/8/18bb2edd-8dee-4714-a707-6542b6ebbd53.jpg?1786005573",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/1/8/18bb2edd-8dee-4714-a707-6542b6ebbd53.jpg?1786005573"
       },
       {
         "name": "Common Goal",
@@ -472,7 +496,8 @@
         "ever_drawn_game_count": 904,
         "scryfall_uri": "https://scryfall.com/card/trk/190/common-goal?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568",
-        "image_normal": "https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568"
+        "image_normal": "https://cards.scryfall.io/normal/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/4/f/4fddc950-fbc5-4cf7-b694-dcd54ffccb31.jpg?1785981568"
       }
     ],
     "": [
@@ -487,7 +512,8 @@
         "ever_drawn_game_count": 324,
         "scryfall_uri": "https://scryfall.com/card/trk/302/temporal-anomaly?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/d/2/d2000219-0a57-48e6-ab0f-d5ad0fb7bcf6.jpg?1793361445",
-        "image_normal": "https://cards.scryfall.io/normal/front/d/2/d2000219-0a57-48e6-ab0f-d5ad0fb7bcf6.jpg?1793361445"
+        "image_normal": "https://cards.scryfall.io/normal/front/d/2/d2000219-0a57-48e6-ab0f-d5ad0fb7bcf6.jpg?1793361445",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/d/2/d2000219-0a57-48e6-ab0f-d5ad0fb7bcf6.jpg?1793361445"
       },
       {
         "name": "Tricorder",
@@ -500,7 +526,8 @@
         "ever_drawn_game_count": 282,
         "scryfall_uri": "https://scryfall.com/card/trk/270/tricorder?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/3/c/3c872f02-80ac-49e3-a777-3526d35ad7cc.jpg?1792508457",
-        "image_normal": "https://cards.scryfall.io/normal/front/3/c/3c872f02-80ac-49e3-a777-3526d35ad7cc.jpg?1792508457"
+        "image_normal": "https://cards.scryfall.io/normal/front/3/c/3c872f02-80ac-49e3-a777-3526d35ad7cc.jpg?1792508457",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/3/c/3c872f02-80ac-49e3-a777-3526d35ad7cc.jpg?1792508457"
       },
       {
         "name": "Orion",
@@ -513,7 +540,8 @@
         "ever_drawn_game_count": 336,
         "scryfall_uri": "https://scryfall.com/card/trk/288/orion?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/d/e/dec37ff4-d6e9-4b87-865b-125b17162465.jpg?1792632952",
-        "image_normal": "https://cards.scryfall.io/normal/front/d/e/dec37ff4-d6e9-4b87-865b-125b17162465.jpg?1792632952"
+        "image_normal": "https://cards.scryfall.io/normal/front/d/e/dec37ff4-d6e9-4b87-865b-125b17162465.jpg?1792632952",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/d/e/dec37ff4-d6e9-4b87-865b-125b17162465.jpg?1792632952"
       },
       {
         "name": "Class-F Shuttlecraft",
@@ -526,7 +554,8 @@
         "ever_drawn_game_count": 500,
         "scryfall_uri": "https://scryfall.com/card/trk/259/class-f-shuttlecraft?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394",
-        "image_normal": "https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394"
+        "image_normal": "https://cards.scryfall.io/normal/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/5/5/55e0a183-4145-472f-8bed-a1f247febe06.jpg?1793361394"
       },
       {
         "name": "Bajor",
@@ -539,7 +568,8 @@
         "ever_drawn_game_count": 272,
         "scryfall_uri": "https://scryfall.com/card/trk/277/bajor?utm_source=api",
         "image_small": "https://cards.scryfall.io/small/front/f/f/ff5254a6-4961-4604-b65b-2eb0ce9b1c82.jpg?1792632930",
-        "image_normal": "https://cards.scryfall.io/normal/front/f/f/ff5254a6-4961-4604-b65b-2eb0ce9b1c82.jpg?1792632930"
+        "image_normal": "https://cards.scryfall.io/normal/front/f/f/ff5254a6-4961-4604-b65b-2eb0ce9b1c82.jpg?1792632930",
+        "image_art_crop": "https://cards.scryfall.io/art_crop/front/f/f/ff5254a6-4961-4604-b65b-2eb0ce9b1c82.jpg?1792632930"
       }
     ]
   },

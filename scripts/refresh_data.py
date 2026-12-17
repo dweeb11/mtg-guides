@@ -139,11 +139,16 @@ def fetch_17lands_color_ratings(
     return data
 
 
-def scryfall_images(card: dict[str, Any]) -> tuple[str | None, str | None]:
+def scryfall_images(card: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
+    """Return (small, normal, art_crop) per Scryfall image guidelines.
+
+    Use art_crop for heroes/banners; normal for full card faces. Never crop
+    or cover the artist credit / copyright line on normal faces.
+    """
     img = card.get("image_uris") or {}
     if not img and card.get("card_faces"):
         img = (card["card_faces"][0] or {}).get("image_uris") or {}
-    return img.get("small"), img.get("normal")
+    return img.get("small"), img.get("normal"), img.get("art_crop")
 
 
 def normalize_colors(colors: list[str] | None, color_identity: list[str] | None) -> str:
@@ -187,7 +192,7 @@ def pick_grade_metric(row: dict[str, Any]) -> tuple[float | None, int | None, st
 
 
 def slim_scryfall(card: dict[str, Any]) -> dict[str, Any]:
-    small, normal = scryfall_images(card)
+    small, normal, art_crop = scryfall_images(card)
     return {
         "name": card.get("name"),
         "scryfall_id": card.get("id"),
@@ -210,8 +215,8 @@ def slim_scryfall(card: dict[str, Any]) -> dict[str, Any]:
         "scryfall_uri": card.get("scryfall_uri"),
         "image_small": small,
         "image_normal": normal,
+        "image_art_crop": art_crop,
     }
-
 
 def index_ratings(ratings: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
@@ -302,6 +307,7 @@ def top_by_color(
                 "scryfall_uri": card.get("scryfall_uri"),
                 "image_small": card.get("image_small"),
                 "image_normal": card.get("image_normal"),
+                "image_art_crop": card.get("image_art_crop"),
             }
         )
     return {k: v for k, v in buckets.items() if v}
@@ -383,6 +389,7 @@ def build_payload(
                 "scryfall_uri": None,
                 "image_small": None,
                 "image_normal": None,
+                "image_art_crop": None,
                 "ratings": {
                     "avg_seen": row.get("avg_seen"),
                     "avg_pick": row.get("avg_pick"),
@@ -506,6 +513,7 @@ def build_payload(
                 "scryfall_uri": c.get("scryfall_uri"),
                 "image_small": c.get("image_small"),
                 "image_normal": c.get("image_normal"),
+                "image_art_crop": c.get("image_art_crop"),
             }
             for c in graded
             if c.get("rarity") in ("common", "uncommon")
@@ -584,6 +592,7 @@ def main(argv: list[str] | None = None) -> int:
             "uri": c.get("scryfall_uri"),
             "small": c.get("image_small"),
             "normal": c.get("image_normal"),
+            "art_crop": c.get("image_art_crop"),
             "tier": c.get("tier"),
             "provisional": c.get("provisional"),
             "gih": (c.get("ratings") or {}).get("ever_drawn_win_rate") if c.get("ratings") else None,
