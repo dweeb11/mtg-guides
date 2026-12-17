@@ -669,6 +669,23 @@ th { font-size: 11px; color: var(--mute); font-weight: 600; }
   color: var(--mute);
 }
 .foot p { margin: 0 0 6px; max-width: 48em; }
+.foot-title {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.foot .note.note-pin {
+  display: inline-block;
+  margin: 8px 0 10px;
+  max-width: none;
+}
+.foot-sources {
+  max-width: 58em;
+  line-height: 1.45;
+}
 
 #prev {
   display: none;

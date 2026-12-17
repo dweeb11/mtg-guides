@@ -190,15 +190,31 @@ def notebook_open() -> str:
 """
 
 
-def notebook_close(*, depth: int, extra_scripts: str = "") -> str:
-    assets = asset_prefix(depth)
+RECIPE_URL = (
+    "https://github.com/dweeb11/mtg-guides/blob/main/skills/mtg-guide/SKILL.md"
+)
+
+
+def site_footer(*, depth: int) -> str:
+    """Shared page footer: agentic blurb, handwritten tag, named sources, legal."""
     home = home_href(depth)
     return f"""
-      <footer class="foot">
+      <footer class="foot" id="agentic">
+        <h2 class="foot-title">Agentic built guides</h2>
+        <p>This site is 100% AI generated and maintained. Want to borrow the process? <a href="{RECIPE_URL}">Read the recipe</a>.</p>
+        <p class="note note-pin">AI-assisted, not AI-certified — every page lists its sources</p>
+        <p class="foot-sources">Sources: Wizards announcements · 17Lands · Scryfall · MTGGoldfish · Untapped.gg · MTGAZone · Aetherhub · Limited podcasts (e.g. Lords of Limited) · YouTube creators · X posts · Reddit</p>
         <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
         <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
         <p><a href="{home}">mtg-guides home</a></p>
       </footer>
+"""
+
+
+def notebook_close(*, depth: int, extra_scripts: str = "") -> str:
+    assets = asset_prefix(depth)
+    return f"""
+{site_footer(depth=depth)}
     </div>
     </div>
   </div>

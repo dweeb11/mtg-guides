@@ -158,11 +158,6 @@ def build() -> str:
 {archive_items}
         </ul>
       </section>
-
-      <section class="sheet" id="how">
-        <h2>How a guide is built</h2>
-        <p class="deck prose-block">Refresh public data → research Wizards + community sources → grade with 17Lands → write the notebook → validate Standard lists. The recipe lives in <a href="https://github.com/dweeb11/mtg-guides/blob/main/skills/mtg-guide/SKILL.md">skills/mtg-guide/SKILL.md</a>.</p>
-      </section>
 """
         + notebook_close(depth=0)
     )

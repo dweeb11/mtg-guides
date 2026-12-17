@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build weekly Standard BO1 offbeat spotlight as the site notebook."""
+"""Build weekly Standard BO1 off-meta spotlight as the site notebook."""
 
 from __future__ import annotations
 
