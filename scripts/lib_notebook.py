@@ -227,10 +227,27 @@ def notebook_close(*, depth: int, extra_scripts: str = "") -> str:
 """
 
 
-def page_tools(*, brand_href: str, brand_html: str, nav_html: str) -> str:
+def site_brand(*, depth: int, section: str | None = None) -> str:
+    """Homepage-linked 'MTG Guides' lockup; optional non-linked section suffix."""
+    home = home_href(depth)
+    lockup = f'<a class="brand" href="{html.escape(home)}">MTG Guides</a>'
+    if section:
+        lockup += (
+            f'<span class="brand-section"> - {html.escape(section)}</span>'
+        )
+    return f'<span class="brand-lockup">{lockup}</span>'
+
+
+def page_tools(
+    *,
+    depth: int,
+    nav_html: str,
+    section: str | None = None,
+) -> str:
+    """Top toolbar: fixed MTG Guides home brand (+ optional section) and nav."""
     return f"""
       <div class="page-tools">
-        <a class="brand" href="{brand_href}">{brand_html}</a>
+        {site_brand(depth=depth, section=section)}
         <nav>
           {nav_html}
         </nav>

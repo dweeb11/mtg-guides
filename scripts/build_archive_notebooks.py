@@ -28,7 +28,7 @@ ARCHIVES = [
         "path": ROOT / "docs" / "fracture" / "index.html",
         "title": "Reality Fracture — Limited archive | mtg-guides",
         "description": "Archived Reality Fracture (FRA) Limited guide in the notebook.",
-        "brand": 'FRA · <span>archive</span>',
+        "section": "Limited",
         "heading": "Reality Fracture notes",
         "stand": "Archived Limited tutor from before Star Trek took over Premier Draft. Same notebook chrome as the live guides.",
         "meta": "Archive · researched Sep 29 · updated Oct 7, 2026",
@@ -39,7 +39,7 @@ ARCHIVES = [
         "path": ROOT / "docs" / "hobbit" / "index.html",
         "title": "The Hobbit — Limited archive | mtg-guides",
         "description": "Archived The Hobbit (HOB) Limited guide in the notebook.",
-        "brand": 'HOB · <span>archive</span>',
+        "section": "Limited",
         "heading": "The Hobbit notes",
         "stand": "Archived Limited tutor for The Hobbit — Pick-Two draft, five companies, curve-first sealed.",
         "meta": "Archive · Aug 12, 2026",
@@ -50,7 +50,7 @@ ARCHIVES = [
         "path": ROOT / "docs" / "standard-bo1-2026-10-07" / "index.html",
         "title": "Standard BO1 — Oct 7, 2026 archive | mtg-guides",
         "description": "Archived Standard BO1 snapshot (Oct 7, 2026) in the notebook.",
-        "brand": 'BO1 · <span>archive</span>',
+        "section": None,
         "heading": "Standard BO1 · Oct 7",
         "stand": "Archived Best-of-One Standard snapshot from October 2026.",
         "meta": "Archive · Oct 7, 2026",
@@ -61,7 +61,7 @@ ARCHIVES = [
         "path": ROOT / "docs" / "standard-bo1-2026-08-13" / "index.html",
         "title": "Standard BO1 — Aug 13, 2026 archive | mtg-guides",
         "description": "Archived Standard BO1 snapshot (Aug 13, 2026) in the notebook.",
-        "brand": 'BO1 · <span>archive</span>',
+        "section": None,
         "heading": "Standard BO1 · Aug 13",
         "stand": "Archived Best-of-One Standard snapshot from August 2026.",
         "meta": "Archive · Aug 13, 2026",
@@ -152,7 +152,6 @@ def build_one(spec: dict) -> None:
     raw = path.read_text(encoding="utf-8")
     content, inline_scripts = extract_main(raw)
     depth = spec["depth"]
-    home = "../" * depth
     html = (
         notebook_head(
             title=spec["title"],
@@ -163,8 +162,8 @@ def build_one(spec: dict) -> None:
         + LEGACY_CSS
         + notebook_open()
         + page_tools(
-            brand_href=home,
-            brand_html=spec["brand"],
+            depth=depth,
+            section=spec.get("section"),
             nav_html=site_nav_links(depth=depth),
         )
         + lede(title=spec["heading"], stand=spec["stand"], meta=spec["meta"])

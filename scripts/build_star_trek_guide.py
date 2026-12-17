@@ -171,8 +171,8 @@ def build() -> str:
         )
         + notebook_open()
         + page_tools(
-            brand_href="../",
-            brand_html='TRK · <span>notebook</span>',
+            depth=1,
+            section="Limited",
             nav_html=site_nav_links(depth=1, extra_html=path_extra),
         )
         + photo_clip(

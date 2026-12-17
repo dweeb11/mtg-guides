@@ -118,8 +118,7 @@ def build() -> str:
         )
         + notebook_open()
         + page_tools(
-            brand_href="./",
-            brand_html='mtg · <span>guides</span>',
+            depth=0,
             nav_html=site_nav_links(depth=0),
         )
         + photo_clip(
