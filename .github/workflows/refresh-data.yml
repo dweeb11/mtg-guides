@@ -1,0 +1,55 @@
+name: Refresh Limited data
+
+on:
+  schedule:
+    # Weekly Monday 14:00 UTC — after weekend Arena volume lands.
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Set code to refresh (default TRK)"
+        required: false
+        default: "TRK"
+      format:
+        description: "17Lands format (PremierDraft, TraditionalDraft, …)"
+        required: false
+        default: "PremierDraft"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh public data
+        env:
+          SET_CODE: ${{ github.event.inputs.set || 'TRK' }}
+          FORMAT: ${{ github.event.inputs.format || 'PremierDraft' }}
+        run: |
+          # Default window: Arena launch of Star Trek → today (UTC).
+          # Override by editing this step or extending workflow_dispatch inputs later.
+          START="2026-11-10"
+          END="$(date -u +%F)"
+          python3 scripts/refresh_data.py --set "$SET_CODE" --format "$FORMAT" \
+            --start-date "$START" --end-date "$END"
+
+      - name: Commit updated JSON (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --staged --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: refresh $(echo "${{ github.event.inputs.set || 'TRK' }}" | tr '[:lower:]' '[:upper:]') Limited ratings"
+            git push
+          fi

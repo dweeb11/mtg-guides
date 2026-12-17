@@ -1,0 +1,12 @@
+/* Shared archive badge styling for retired guides. */
+.archive-banner {
+  margin: 12px auto 0;
+  max-width: 1280px;
+  padding: 10px 16px;
+  border: 1px dashed rgba(168, 168, 154, 0.45);
+  border-radius: 8px;
+  color: #a8a89a;
+  font-size: 13px;
+  background: rgba(19, 22, 31, 0.65);
+}
+.archive-banner a { color: #7ee7ff; }

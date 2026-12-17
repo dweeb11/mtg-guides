@@ -1,27 +1,27 @@
-.DS_Store
-*.log
 
-# Credentials and local configuration (examples may be published).
-.env
-.env.*
-!.env.example
-!.env.*.example
-*.pem
-*.key
-*.p12
-*.pfx
-id_rsa*
-id_ed25519*
-credentials.json
-*-credentials.json
-
-# Private research, build scratch files, and editor backups.
-.private/
-.research/
-.build/
-.cache/
-tmp/
+*~
+*.backup
 *.bak
 *.bak.*
-*.backup
-*~
+.build/
+.cache/
+# Credentials and local configuration (examples may be published).
+*-credentials.json
+credentials.json
+.DS_Store
+.env
+.env.*
+!.env.*.example
+!.env.example
+id_ed25519*
+id_rsa*
+*.key
+*.log
+*.p12
+*.pem
+*.pfx
+.private/
+# Private research, build scratch files, and editor backups.
+__pycache__/
+.research/
+tmp/

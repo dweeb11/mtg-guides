@@ -1,0 +1,548 @@
+{
+  "Abandoned Air Temple": {
+    "uri": "https://scryfall.com/card/tla/263/abandoned-air-temple?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/9/c/9c0433f9-8f1e-4a19-a83f-a41925f1b1a9.jpg?1783904914",
+    "normal": "https://cards.scryfall.io/normal/front/9/c/9c0433f9-8f1e-4a19-a83f-a41925f1b1a9.jpg?1783904914",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/c/9c0433f9-8f1e-4a19-a83f-a41925f1b1a9.jpg?1783904914",
+    "name": "Abandoned Air Temple"
+  },
+  "Ajani Resolute": {
+    "uri": "https://scryfall.com/card/fra/195/ajani-resolute?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/a/5/a5e1a7dd-8c49-4435-935c-bcc78704082b.jpg?1788329189",
+    "normal": "https://cards.scryfall.io/normal/front/a/5/a5e1a7dd-8c49-4435-935c-bcc78704082b.jpg?1788329189",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/5/a5e1a7dd-8c49-4435-935c-bcc78704082b.jpg?1788329189",
+    "name": "Ajani Resolute"
+  },
+  "Ajani Unrelenting": {
+    "uri": "https://scryfall.com/card/fra/242/ajani-unrelenting?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/c/bc3c096f-7f6c-474c-a2c8-75d3e6ddd6f5.jpg?1788329317",
+    "normal": "https://cards.scryfall.io/normal/front/b/c/bc3c096f-7f6c-474c-a2c8-75d3e6ddd6f5.jpg?1788329317",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/c/bc3c096f-7f6c-474c-a2c8-75d3e6ddd6f5.jpg?1788329317",
+    "name": "Ajani Unrelenting"
+  },
+  "Ajani, Outland Chaperone": {
+    "uri": "https://scryfall.com/card/ecl/4/ajani-outland-chaperone?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/1/6124a691-ae83-4d22-a177-0aee65b47064.jpg?1783904513",
+    "normal": "https://cards.scryfall.io/normal/front/6/1/6124a691-ae83-4d22-a177-0aee65b47064.jpg?1783904513",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/1/6124a691-ae83-4d22-a177-0aee65b47064.jpg?1783904513",
+    "name": "Ajani, Outland Chaperone"
+  },
+  "Ashling, Rekindled": {
+    "uri": "https://scryfall.com/card/ecl/124/ashling-rekindled-ashling-rimebound?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/7/d/7d7faefe-9c0d-45b6-8ea4-5fa666762a2c.jpg?1783904460",
+    "normal": "https://cards.scryfall.io/normal/front/7/d/7d7faefe-9c0d-45b6-8ea4-5fa666762a2c.jpg?1783904460",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/d/7d7faefe-9c0d-45b6-8ea4-5fa666762a2c.jpg?1783904460",
+    "name": "Ashling, Rekindled // Ashling, Rimebound"
+  },
+  "Authority of the Consuls": {
+    "uri": "https://scryfall.com/card/fdn/137/authority-of-the-consuls?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/4/2/42ce2d7f-5924-47c0-b5ed-dacf9f9617a0.jpg?1783909087",
+    "normal": "https://cards.scryfall.io/normal/front/4/2/42ce2d7f-5924-47c0-b5ed-dacf9f9617a0.jpg?1783909087",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/4/2/42ce2d7f-5924-47c0-b5ed-dacf9f9617a0.jpg?1783909087",
+    "name": "Authority of the Consuls"
+  },
+  "Bleachbone Verge": {
+    "uri": "https://scryfall.com/card/dft/250/bleachbone-verge?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/5/2/52dcdabd-a186-45fe-9fee-6c0f1afeaf16.jpg?1783907843",
+    "normal": "https://cards.scryfall.io/normal/front/5/2/52dcdabd-a186-45fe-9fee-6c0f1afeaf16.jpg?1783907843",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/2/52dcdabd-a186-45fe-9fee-6c0f1afeaf16.jpg?1783907843",
+    "name": "Bleachbone Verge"
+  },
+  "Blooming Marsh": {
+    "uri": "https://scryfall.com/card/otj/266/blooming-marsh?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/8/6/861caabb-0573-4e94-8b03-342f90465064.jpg?1783911773",
+    "normal": "https://cards.scryfall.io/normal/front/8/6/861caabb-0573-4e94-8b03-342f90465064.jpg?1783911773",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/6/861caabb-0573-4e94-8b03-342f90465064.jpg?1783911773",
+    "name": "Blooming Marsh"
+  },
+  "Breeding Pool": {
+    "uri": "https://scryfall.com/card/trk/279/breeding-pool?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/3/63e4dc07-c742-41bd-8301-861637908fd1.jpg?1784036820",
+    "normal": "https://cards.scryfall.io/normal/front/6/3/63e4dc07-c742-41bd-8301-861637908fd1.jpg?1784036820",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/3/63e4dc07-c742-41bd-8301-861637908fd1.jpg?1784036820",
+    "name": "Breeding Pool"
+  },
+  "Cavern of Souls": {
+    "uri": "https://scryfall.com/card/lci/269/cavern-of-souls?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/3/a/3aad15a2-8a1b-4460-9b06-e85863081878.jpg?1783913719",
+    "normal": "https://cards.scryfall.io/normal/front/3/a/3aad15a2-8a1b-4460-9b06-e85863081878.jpg?1783913719",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/3/a/3aad15a2-8a1b-4460-9b06-e85863081878.jpg?1783913719",
+    "name": "Cavern of Souls"
+  },
+  "Concealed Courtyard": {
+    "uri": "https://scryfall.com/card/otj/268/concealed-courtyard?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/7/b75df1f0-0513-40e4-a449-454f75de6434.jpg?1783911773",
+    "normal": "https://cards.scryfall.io/normal/front/b/7/b75df1f0-0513-40e4-a449-454f75de6434.jpg?1783911773",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/7/b75df1f0-0513-40e4-a449-454f75de6434.jpg?1783911773",
+    "name": "Concealed Courtyard"
+  },
+  "Consult the Star Charts": {
+    "uri": "https://scryfall.com/card/eoe/51/consult-the-star-charts?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/a/1/a16a6555-2e3a-4587-aacd-0307d696b26c.jpg?1783905984",
+    "normal": "https://cards.scryfall.io/normal/front/a/1/a16a6555-2e3a-4587-aacd-0307d696b26c.jpg?1783905984",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/1/a16a6555-2e3a-4587-aacd-0307d696b26c.jpg?1783905984",
+    "name": "Consult the Star Charts"
+  },
+  "Countersculpt": {
+    "uri": "https://scryfall.com/card/fra/25/countersculpt?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/4/145b928d-a7ff-4fe5-ae4d-bbae7b1d955b.jpg?1793032893",
+    "normal": "https://cards.scryfall.io/normal/front/1/4/145b928d-a7ff-4fe5-ae4d-bbae7b1d955b.jpg?1793032893",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/4/145b928d-a7ff-4fe5-ae4d-bbae7b1d955b.jpg?1793032893",
+    "name": "Countersculpt"
+  },
+  "Day of Judgment": {
+    "uri": "https://scryfall.com/card/fdn/140/day-of-judgment?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+    "normal": "https://cards.scryfall.io/normal/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+    "name": "Day of Judgment"
+  },
+  "Demolition Field": {
+    "uri": "https://scryfall.com/card/fdn/687/demolition-field?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/0/c/0c7e51b6-4898-4632-b39c-3ce438caa882.jpg?1783908902",
+    "normal": "https://cards.scryfall.io/normal/front/0/c/0c7e51b6-4898-4632-b39c-3ce438caa882.jpg?1783908902",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/0/c/0c7e51b6-4898-4632-b39c-3ce438caa882.jpg?1783908902",
+    "name": "Demolition Field"
+  },
+  "Deserted Beach": {
+    "uri": "https://scryfall.com/card/fra/176/deserted-beach?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/5/6/56dae4c4-3e71-4a32-979b-4e26d9c9e96c.jpg?1788878239",
+    "normal": "https://cards.scryfall.io/normal/front/5/6/56dae4c4-3e71-4a32-979b-4e26d9c9e96c.jpg?1788878239",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/6/56dae4c4-3e71-4a32-979b-4e26d9c9e96c.jpg?1788878239",
+    "name": "Deserted Beach"
+  },
+  "Doubling Season": {
+    "uri": "https://scryfall.com/card/fdn/216/doubling-season?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/f/2/f2c4f80e-84a0-463b-82c3-5c6503809351.jpg?1783909062",
+    "normal": "https://cards.scryfall.io/normal/front/f/2/f2c4f80e-84a0-463b-82c3-5c6503809351.jpg?1783909062",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/2/f2c4f80e-84a0-463b-82c3-5c6503809351.jpg?1783909062",
+    "name": "Doubling Season"
+  },
+  "Dreamroot Cascade": {
+    "uri": "https://scryfall.com/card/sos/254/dreamroot-cascade?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/e/f/ef662b92-5a7f-48c9-bcc1-14b55e091aef.jpg?1783903621",
+    "normal": "https://cards.scryfall.io/normal/front/e/f/ef662b92-5a7f-48c9-bcc1-14b55e091aef.jpg?1783903621",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/e/f/ef662b92-5a7f-48c9-bcc1-14b55e091aef.jpg?1783903621",
+    "name": "Dreamroot Cascade"
+  },
+  "Elspeth, Storm Slayer": {
+    "uri": "https://scryfall.com/card/tdm/11/elspeth-storm-slayer?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/7/3/73a065e3-b530-4e62-ab3c-4f6f908184ec.jpg?1783907414",
+    "normal": "https://cards.scryfall.io/normal/front/7/3/73a065e3-b530-4e62-ab3c-4f6f908184ec.jpg?1783907414",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/3/73a065e3-b530-4e62-ab3c-4f6f908184ec.jpg?1783907414",
+    "name": "Elspeth, Storm Slayer"
+  },
+  "Erode": {
+    "uri": "https://scryfall.com/card/sos/15/erode?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/3/2/32e670da-7563-4f6a-a7db-4c126a440eb8.jpg?1783903705",
+    "normal": "https://cards.scryfall.io/normal/front/3/2/32e670da-7563-4f6a-a7db-4c126a440eb8.jpg?1783903705",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/3/2/32e670da-7563-4f6a-a7db-4c126a440eb8.jpg?1783903705",
+    "name": "Erode"
+  },
+  "Evendo, Waking Haven": {
+    "uri": "https://scryfall.com/card/eoe/253/evendo-waking-haven?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/2/f/2fa09104-acbe-4410-b101-2fe6ac28efde.jpg?1783905915",
+    "normal": "https://cards.scryfall.io/normal/front/2/f/2fa09104-acbe-4410-b101-2fe6ac28efde.jpg?1783905915",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/f/2fa09104-acbe-4410-b101-2fe6ac28efde.jpg?1783905915",
+    "name": "Evendo, Waking Haven"
+  },
+  "Floodfarm Verge": {
+    "uri": "https://scryfall.com/card/dsk/259/floodfarm-verge?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/d/5/d53ed0db-1199-44b3-8eda-8189dfcf53d1.jpg?1783909428",
+    "normal": "https://cards.scryfall.io/normal/front/d/5/d53ed0db-1199-44b3-8eda-8189dfcf53d1.jpg?1783909428",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/5/d53ed0db-1199-44b3-8eda-8189dfcf53d1.jpg?1783909428",
+    "name": "Floodfarm Verge"
+  },
+  "Forest": {
+    "uri": "https://scryfall.com/card/mdd/301/forest?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/2/e/2e781bfd-f8cb-4d20-b977-4359f3a21311.jpg?1791578317",
+    "normal": "https://cards.scryfall.io/normal/front/2/e/2e781bfd-f8cb-4d20-b977-4359f3a21311.jpg?1791578317",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/e/2e781bfd-f8cb-4d20-b977-4359f3a21311.jpg?1791578317",
+    "name": "Forest"
+  },
+  "Formidable Speaker": {
+    "uri": "https://scryfall.com/card/ecl/176/formidable-speaker?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/2/6/265522eb-4f6a-40e7-b374-3833fa63c80b.jpg?1783904430",
+    "normal": "https://cards.scryfall.io/normal/front/2/6/265522eb-4f6a-40e7-b374-3833fa63c80b.jpg?1783904430",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/6/265522eb-4f6a-40e7-b374-3833fa63c80b.jpg?1783904430",
+    "name": "Formidable Speaker"
+  },
+  "Fountainport": {
+    "uri": "https://scryfall.com/card/blb/253/fountainport?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/5/658cfcb7-81b7-48c6-9dd2-1663d06108cf.jpg?1783910785",
+    "normal": "https://cards.scryfall.io/normal/front/6/5/658cfcb7-81b7-48c6-9dd2-1663d06108cf.jpg?1783910785",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/5/658cfcb7-81b7-48c6-9dd2-1663d06108cf.jpg?1783910785",
+    "name": "Fountainport"
+  },
+  "Get Lost": {
+    "uri": "https://scryfall.com/card/lci/14/get-lost?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/5/2/522aa72b-2b8c-484c-872b-f082101cee35.jpg?1783913812",
+    "normal": "https://cards.scryfall.io/normal/front/5/2/522aa72b-2b8c-484c-872b-f082101cee35.jpg?1783913812",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/2/522aa72b-2b8c-484c-872b-f082101cee35.jpg?1783913812",
+    "name": "Get Lost"
+  },
+  "Godless Shrine": {
+    "uri": "https://scryfall.com/card/trk/285/godless-shrine?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/8/f/8fbd1ae0-3d4c-492a-a1ea-85a95fa3d7b6.jpg?1784036826",
+    "normal": "https://cards.scryfall.io/normal/front/8/f/8fbd1ae0-3d4c-492a-a1ea-85a95fa3d7b6.jpg?1784036826",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/f/8fbd1ae0-3d4c-492a-a1ea-85a95fa3d7b6.jpg?1784036826",
+    "name": "Godless Shrine"
+  },
+  "Hallowed Fountain": {
+    "uri": "https://scryfall.com/card/trk/286/hallowed-fountain?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/7/b7285986-7e08-4969-86ef-452dc5bfdd9f.jpg?1784036830",
+    "normal": "https://cards.scryfall.io/normal/front/b/7/b7285986-7e08-4969-86ef-452dc5bfdd9f.jpg?1784036830",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/7/b7285986-7e08-4969-86ef-452dc5bfdd9f.jpg?1784036830",
+    "name": "Hallowed Fountain"
+  },
+  "High Noon": {
+    "uri": "https://scryfall.com/card/otj/15/high-noon?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/9/9/9995e0e6-7c9c-4fef-8fd2-8fb1622e6ec8.jpg?1783911857",
+    "normal": "https://cards.scryfall.io/normal/front/9/9/9995e0e6-7c9c-4fef-8fd2-8fb1622e6ec8.jpg?1783911857",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/9/9995e0e6-7c9c-4fef-8fd2-8fb1622e6ec8.jpg?1783911857",
+    "name": "High Noon"
+  },
+  "Hushwood Verge": {
+    "uri": "https://scryfall.com/card/dsk/261/hushwood-verge?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/e/c/ec288d76-c1f5-471b-8a53-504f88469c1b.jpg?1783909428",
+    "normal": "https://cards.scryfall.io/normal/front/e/c/ec288d76-c1f5-471b-8a53-504f88469c1b.jpg?1783909428",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/e/c/ec288d76-c1f5-471b-8a53-504f88469c1b.jpg?1783909428",
+    "name": "Hushwood Verge"
+  },
+  "Ill-Timed Explosion": {
+    "uri": "https://scryfall.com/card/mkm/207/ill-timed-explosion?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/0/b/0b5cdb01-eaa4-4a0a-b42a-332bcf4d6fff.jpg?1783912847",
+    "normal": "https://cards.scryfall.io/normal/front/0/b/0b5cdb01-eaa4-4a0a-b42a-332bcf4d6fff.jpg?1783912847",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/0/b/0b5cdb01-eaa4-4a0a-b42a-332bcf4d6fff.jpg?1783912847",
+    "name": "Ill-Timed Explosion"
+  },
+  "Into the Flood Maw": {
+    "uri": "https://scryfall.com/card/blb/52/into-the-flood-maw?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/5/0/50b9575a-53d9-4df7-b86c-cda021107d3f.jpg?1783910850",
+    "normal": "https://cards.scryfall.io/normal/front/5/0/50b9575a-53d9-4df7-b86c-cda021107d3f.jpg?1783910850",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/0/50b9575a-53d9-4df7-b86c-cda021107d3f.jpg?1783910850",
+    "name": "Into the Flood Maw"
+  },
+  "Island": {
+    "uri": "https://scryfall.com/card/mdd/294/island?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+    "normal": "https://cards.scryfall.io/normal/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/3/1335d293-3dd2-4f13-bd2c-22181f4528ee.jpg?1791578424",
+    "name": "Island"
+  },
+  "Jace's Machinations": {
+    "uri": "https://scryfall.com/card/fra/32/jaces-machinations?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/2/8/282588b9-3656-453b-aa25-2419e078ddc1.jpg?1788878150",
+    "normal": "https://cards.scryfall.io/normal/front/2/8/282588b9-3656-453b-aa25-2419e078ddc1.jpg?1788878150",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/8/282588b9-3656-453b-aa25-2419e078ddc1.jpg?1788878150",
+    "name": "Jace's Machinations"
+  },
+  "Jace, Reality Sculptor": {
+    "uri": "https://scryfall.com/card/fra/216/jace-reality-sculptor?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/7/4/74087795-0b38-4fd2-9841-147583baca41.jpg?1790075861",
+    "normal": "https://cards.scryfall.io/normal/front/7/4/74087795-0b38-4fd2-9841-147583baca41.jpg?1790075861",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/4/74087795-0b38-4fd2-9841-147583baca41.jpg?1790075861",
+    "name": "Jace, Reality Sculptor"
+  },
+  "Jennifer Walters": {
+    "uri": "https://scryfall.com/card/msh/18/jennifer-walters-the-sensational-she-hulk?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/1/61237530-ad49-469c-a952-67c92315708e.jpg?1783902978",
+    "normal": "https://cards.scryfall.io/normal/front/6/1/61237530-ad49-469c-a952-67c92315708e.jpg?1783902978",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/1/61237530-ad49-469c-a952-67c92315708e.jpg?1783902978",
+    "name": "Jennifer Walters // The Sensational She-Hulk"
+  },
+  "Kavaron, Memorial World": {
+    "uri": "https://scryfall.com/card/eoe/255/kavaron-memorial-world?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/0/60f3ca25-9dcc-4781-bf7b-ab6736d8db29.jpg?1783905915",
+    "normal": "https://cards.scryfall.io/normal/front/6/0/60f3ca25-9dcc-4781-bf7b-ab6736d8db29.jpg?1783905915",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/0/60f3ca25-9dcc-4781-bf7b-ab6736d8db29.jpg?1783905915",
+    "name": "Kavaron, Memorial World"
+  },
+  "Kona, Rescue Beastie": {
+    "uri": "https://scryfall.com/card/dsk/187/kona-rescue-beastie?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/f/6f035294-2787-4719-8520-227bf03e84e7.jpg?1783909453",
+    "normal": "https://cards.scryfall.io/normal/front/6/f/6f035294-2787-4719-8520-227bf03e84e7.jpg?1783909453",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/f/6f035294-2787-4719-8520-227bf03e84e7.jpg?1783909453",
+    "name": "Kona, Rescue Beastie"
+  },
+  "Kutzil's Flanker": {
+    "uri": "https://scryfall.com/card/lci/20/kutzils-flanker?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/d/1/d1201811-54ab-4c4e-b6e1-19b0d07e5ede.jpg?1783913810",
+    "normal": "https://cards.scryfall.io/normal/front/d/1/d1201811-54ab-4c4e-b6e1-19b0d07e5ede.jpg?1783913810",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/1/d1201811-54ab-4c4e-b6e1-19b0d07e5ede.jpg?1783913810",
+    "name": "Kutzil's Flanker"
+  },
+  "Lush Portico": {
+    "uri": "https://scryfall.com/card/mkm/263/lush-portico?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/c/1/c17816e8-28b1-4295-a637-efb0e5c18873.jpg?1783912824",
+    "normal": "https://cards.scryfall.io/normal/front/c/1/c17816e8-28b1-4295-a637-efb0e5c18873.jpg?1783912824",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/1/c17816e8-28b1-4295-a637-efb0e5c18873.jpg?1783912824",
+    "name": "Lush Portico"
+  },
+  "Marang River Regent": {
+    "uri": "https://scryfall.com/card/tdm/51/marang-river-regent-coil-and-catch?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/f/8/f890bdc7-32e6-4492-bac7-7cabf54a8bfd.jpg?1783907393",
+    "normal": "https://cards.scryfall.io/normal/front/f/8/f890bdc7-32e6-4492-bac7-7cabf54a8bfd.jpg?1783907393",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/8/f890bdc7-32e6-4492-bac7-7cabf54a8bfd.jpg?1783907393",
+    "name": "Marang River Regent // Coil and Catch"
+  },
+  "Meticulous Archive": {
+    "uri": "https://scryfall.com/card/mkm/264/meticulous-archive?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/5/652236c2-84ef-45e4-b5fc-ed6170bc3d6c.jpg?1783912824",
+    "normal": "https://cards.scryfall.io/normal/front/6/5/652236c2-84ef-45e4-b5fc-ed6170bc3d6c.jpg?1783912824",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/5/652236c2-84ef-45e4-b5fc-ed6170bc3d6c.jpg?1783912824",
+    "name": "Meticulous Archive"
+  },
+  "Mistrise Village": {
+    "uri": "https://scryfall.com/card/tdm/261/mistrise-village?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/d/4/d44bccbf-6fab-46e4-8ddb-6577e27ec6e8.jpg?1783907277",
+    "normal": "https://cards.scryfall.io/normal/front/d/4/d44bccbf-6fab-46e4-8ddb-6577e27ec6e8.jpg?1783907277",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/4/d44bccbf-6fab-46e4-8ddb-6577e27ec6e8.jpg?1783907277",
+    "name": "Mistrise Village"
+  },
+  "Mountain": {
+    "uri": "https://scryfall.com/card/mdd/298/mountain?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/8/5/85177bd7-6c50-48da-b692-ae5fe7bd357c.jpg?1791578439",
+    "normal": "https://cards.scryfall.io/normal/front/8/5/85177bd7-6c50-48da-b692-ae5fe7bd357c.jpg?1791578439",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/5/85177bd7-6c50-48da-b692-ae5fe7bd357c.jpg?1791578439",
+    "name": "Mountain"
+  },
+  "Multiversal Passage": {
+    "uri": "https://scryfall.com/card/spm/180/multiversal-passage?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/f/5/f5fb426a-5618-4dd4-9c51-0cc847be8c1d.jpg?1783905299",
+    "normal": "https://cards.scryfall.io/normal/front/f/5/f5fb426a-5618-4dd4-9c51-0cc847be8c1d.jpg?1783905299",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/5/f5fb426a-5618-4dd4-9c51-0cc847be8c1d.jpg?1783905299",
+    "name": "Multiversal Passage"
+  },
+  "No More Lies": {
+    "uri": "https://scryfall.com/card/mkm/221/no-more-lies?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/e/1e0c695d-62f9-4805-9e2f-7032e8464136.jpg?1783912840",
+    "normal": "https://cards.scryfall.io/normal/front/1/e/1e0c695d-62f9-4805-9e2f-7032e8464136.jpg?1783912840",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/e/1e0c695d-62f9-4805-9e2f-7032e8464136.jpg?1783912840",
+    "name": "No More Lies"
+  },
+  "North Wind Avatar": {
+    "uri": "https://scryfall.com/card/tmt/162/north-wind-avatar?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/4/1/41439cfe-bb3e-42f3-9d81-de9db537ce68.jpg?1783904072",
+    "normal": "https://cards.scryfall.io/normal/front/4/1/41439cfe-bb3e-42f3-9d81-de9db537ce68.jpg?1783904072",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/4/1/41439cfe-bb3e-42f3-9d81-de9db537ce68.jpg?1783904072",
+    "name": "North Wind Avatar"
+  },
+  "Omniscience": {
+    "uri": "https://scryfall.com/card/fdn/161/omniscience?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/d/3/d33d91d0-1506-45e4-9def-975bf901815e.jpg?1783909079",
+    "normal": "https://cards.scryfall.io/normal/front/d/3/d33d91d0-1506-45e4-9def-975bf901815e.jpg?1783909079",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/3/d33d91d0-1506-45e4-9def-975bf901815e.jpg?1783909079",
+    "name": "Omniscience"
+  },
+  "Overgrown Farmland": {
+    "uri": "https://scryfall.com/card/fra/185/overgrown-farmland?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/7/178e61e4-472f-42cd-9d3b-4880c2acc527.jpg?1788878246",
+    "normal": "https://cards.scryfall.io/normal/front/1/7/178e61e4-472f-42cd-9d3b-4880c2acc527.jpg?1788878246",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/7/178e61e4-472f-42cd-9d3b-4880c2acc527.jpg?1788878246",
+    "name": "Overgrown Farmland"
+  },
+  "Overgrown Tomb": {
+    "uri": "https://scryfall.com/card/trk/289/overgrown-tomb?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/a/d/ad7e18e2-c033-4b6c-86e8-d0e5cc824cfd.jpg?1793894789",
+    "normal": "https://cards.scryfall.io/normal/front/a/d/ad7e18e2-c033-4b6c-86e8-d0e5cc824cfd.jpg?1793894789",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/d/ad7e18e2-c033-4b6c-86e8-d0e5cc824cfd.jpg?1793894789",
+    "name": "Overgrown Tomb"
+  },
+  "Pinnacle Starcage": {
+    "uri": "https://scryfall.com/card/eoe/27/pinnacle-starcage?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/1/b1f40c4c-a955-4d9c-8225-251fa4159124.jpg?1783905992",
+    "normal": "https://cards.scryfall.io/normal/front/b/1/b1f40c4c-a955-4d9c-8225-251fa4159124.jpg?1783905992",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/1/b1f40c4c-a955-4d9c-8225-251fa4159124.jpg?1783905992",
+    "name": "Pinnacle Starcage"
+  },
+  "Plains": {
+    "uri": "https://scryfall.com/card/mdd/292/plains?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/0/9/09ac862f-0a51-44dd-b86f-9412b8218b13.jpg?1791578423",
+    "normal": "https://cards.scryfall.io/normal/front/0/9/09ac862f-0a51-44dd-b86f-9412b8218b13.jpg?1791578423",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/0/9/09ac862f-0a51-44dd-b86f-9412b8218b13.jpg?1791578423",
+    "name": "Plains"
+  },
+  "Professor Dellian Fel": {
+    "uri": "https://scryfall.com/card/sos/214/professor-dellian-fel?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/f/6ff3b4d8-1271-4c5d-8834-7662244f173d.jpg?1783903636",
+    "normal": "https://cards.scryfall.io/normal/front/6/f/6ff3b4d8-1271-4c5d-8834-7662244f173d.jpg?1783903636",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/f/6ff3b4d8-1271-4c5d-8834-7662244f173d.jpg?1783903636",
+    "name": "Professor Dellian Fel"
+  },
+  "Rest in Peace": {
+    "uri": "https://scryfall.com/card/big/4/rest-in-peace?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/d/1/d108c2b1-236e-4b8d-8445-d9749ccc4fea.jpg?1783912003",
+    "normal": "https://cards.scryfall.io/normal/front/d/1/d108c2b1-236e-4b8d-8445-d9749ccc4fea.jpg?1783912003",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/1/d108c2b1-236e-4b8d-8445-d9749ccc4fea.jpg?1783912003",
+    "name": "Rest in Peace"
+  },
+  "Restless Anchorage": {
+    "uri": "https://scryfall.com/card/frc/81/restless-anchorage?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/0/109900a9-6dcb-4f89-b84c-0ce0a0175e8f.jpg?1789599913",
+    "normal": "https://cards.scryfall.io/normal/front/1/0/109900a9-6dcb-4f89-b84c-0ce0a0175e8f.jpg?1789599913",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/0/109900a9-6dcb-4f89-b84c-0ce0a0175e8f.jpg?1789599913",
+    "name": "Restless Anchorage"
+  },
+  "Seam Rip": {
+    "uri": "https://scryfall.com/card/eoe/34/seam-rip?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/9/d/9d298847-2d02-4593-b4d3-c5b722edac1e.jpg?1783905989",
+    "normal": "https://cards.scryfall.io/normal/front/9/d/9d298847-2d02-4593-b4d3-c5b722edac1e.jpg?1783905989",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/d/9d298847-2d02-4593-b4d3-c5b722edac1e.jpg?1783905989",
+    "name": "Seam Rip"
+  },
+  "Shadowy Backstreet": {
+    "uri": "https://scryfall.com/card/mkm/268/shadowy-backstreet?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/9/69c1b656-1d67-499c-bf0f-417682a86c7d.jpg?1783912827",
+    "normal": "https://cards.scryfall.io/normal/front/6/9/69c1b656-1d67-499c-bf0f-417682a86c7d.jpg?1783912827",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/9/69c1b656-1d67-499c-bf0f-417682a86c7d.jpg?1783912827",
+    "name": "Shadowy Backstreet"
+  },
+  "Shattered Sanctum": {
+    "uri": "https://scryfall.com/card/sos/260/shattered-sanctum?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/5/a/5aa0c810-3b7d-4661-979e-e84fb327742d.jpg?1783903618",
+    "normal": "https://cards.scryfall.io/normal/front/5/a/5aa0c810-3b7d-4661-979e-e84fb327742d.jpg?1783903618",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/a/5aa0c810-3b7d-4661-979e-e84fb327742d.jpg?1783903618",
+    "name": "Shattered Sanctum"
+  },
+  "Spell Pierce": {
+    "uri": "https://scryfall.com/card/dft/64/spell-pierce?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/8/d/8dd4374f-0301-4b2e-bc99-2cd19568cb3b.jpg?1783907902",
+    "normal": "https://cards.scryfall.io/normal/front/8/d/8dd4374f-0301-4b2e-bc99-2cd19568cb3b.jpg?1783907902",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/d/8dd4374f-0301-4b2e-bc99-2cd19568cb3b.jpg?1783907902",
+    "name": "Spell Pierce"
+  },
+  "Spell Snare": {
+    "uri": "https://scryfall.com/card/ecl/71/spell-snare?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/7/b7551b61-656e-4f37-b9da-73174db983b7.jpg?1783904479",
+    "normal": "https://cards.scryfall.io/normal/front/b/7/b7551b61-656e-4f37-b9da-73174db983b7.jpg?1783904479",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/7/b7551b61-656e-4f37-b9da-73174db983b7.jpg?1783904479",
+    "name": "Spell Snare"
+  },
+  "Starting Town": {
+    "uri": "https://scryfall.com/card/fin/289/starting-town?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/f/c/fc7d1912-7e27-49ef-bd98-375d975a42b0.jpg?1783906546",
+    "normal": "https://cards.scryfall.io/normal/front/f/c/fc7d1912-7e27-49ef-bd98-375d975a42b0.jpg?1783906546",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/c/fc7d1912-7e27-49ef-bd98-375d975a42b0.jpg?1783906546",
+    "name": "Starting Town"
+  },
+  "Steam Vents": {
+    "uri": "https://scryfall.com/card/trk/298/steam-vents?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/a/8/a83903c7-fd51-4526-aed2-359e946fea36.jpg?1784036844",
+    "normal": "https://cards.scryfall.io/normal/front/a/8/a83903c7-fd51-4526-aed2-359e946fea36.jpg?1784036844",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/8/a83903c7-fd51-4526-aed2-359e946fea36.jpg?1784036844",
+    "name": "Steam Vents"
+  },
+  "Stock Up": {
+    "uri": "https://scryfall.com/card/dft/67/stock-up?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/0/a/0a786855-6eb4-42c0-a528-4842db46809d.jpg?1783907902",
+    "normal": "https://cards.scryfall.io/normal/front/0/a/0a786855-6eb4-42c0-a528-4842db46809d.jpg?1783907902",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/0/a/0a786855-6eb4-42c0-a528-4842db46809d.jpg?1783907902",
+    "name": "Stock Up"
+  },
+  "Stomping Ground": {
+    "uri": "https://scryfall.com/card/trk/299/stomping-ground?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/e/1ee8255a-44f6-4faa-9843-15432bf751ea.jpg?1784065855",
+    "normal": "https://cards.scryfall.io/normal/front/1/e/1ee8255a-44f6-4faa-9843-15432bf751ea.jpg?1784065855",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/e/1ee8255a-44f6-4faa-9843-15432bf751ea.jpg?1784065855",
+    "name": "Stomping Ground"
+  },
+  "Stormcarved Coast": {
+    "uri": "https://scryfall.com/card/sos/263/stormcarved-coast?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/d/bd3ae4fa-4c97-410a-8c0a-bd203342595d.jpg?1783903618",
+    "normal": "https://cards.scryfall.io/normal/front/b/d/bd3ae4fa-4c97-410a-8c0a-bd203342595d.jpg?1783903618",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/d/bd3ae4fa-4c97-410a-8c0a-bd203342595d.jpg?1783903618",
+    "name": "Stormcarved Coast"
+  },
+  "Swamp": {
+    "uri": "https://scryfall.com/card/mdd/296/swamp?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/2/b233b117-9369-45c1-80c5-cc857386b6be.jpg?1791578437",
+    "normal": "https://cards.scryfall.io/normal/front/b/2/b233b117-9369-45c1-80c5-cc857386b6be.jpg?1791578437",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/2/b233b117-9369-45c1-80c5-cc857386b6be.jpg?1791578437",
+    "name": "Swamp"
+  },
+  "Temple Garden": {
+    "uri": "https://scryfall.com/card/trk/301/temple-garden?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/b/9/b9b0589d-f327-46a7-8bac-06b7654c547a.jpg?1784036854",
+    "normal": "https://cards.scryfall.io/normal/front/b/9/b9b0589d-f327-46a7-8bac-06b7654c547a.jpg?1784036854",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/9/b9b0589d-f327-46a7-8bac-06b7654c547a.jpg?1784036854",
+    "name": "Temple Garden"
+  },
+  "The Theorist, Jace Beleren": {
+    "uri": "https://scryfall.com/card/fra/43/the-theorist-jace-beleren?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/2/0/20bb8c55-4b0b-425f-8201-b54fa2fdde86.jpg?1788329228",
+    "normal": "https://cards.scryfall.io/normal/front/2/0/20bb8c55-4b0b-425f-8201-b54fa2fdde86.jpg?1788329228",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/0/20bb8c55-4b0b-425f-8201-b54fa2fdde86.jpg?1788329228",
+    "name": "The Theorist, Jace Beleren"
+  },
+  "Theorist's Sanctum": {
+    "uri": "https://scryfall.com/card/fra/191/theorists-sanctum?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/2/2/22db5bba-46c9-4a26-821d-303ddb386ea4.jpg?1788878256",
+    "normal": "https://cards.scryfall.io/normal/front/2/2/22db5bba-46c9-4a26-821d-303ddb386ea4.jpg?1788878256",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/2/22db5bba-46c9-4a26-821d-303ddb386ea4.jpg?1788878256",
+    "name": "Theorist's Sanctum"
+  },
+  "Three Steps Ahead": {
+    "uri": "https://scryfall.com/card/otj/75/three-steps-ahead?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/8/f/8fffd839-2337-4a14-9312-cee085a17f4b.jpg?1783911837",
+    "normal": "https://cards.scryfall.io/normal/front/8/f/8fffd839-2337-4a14-9312-cee085a17f4b.jpg?1783911837",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/f/8fffd839-2337-4a14-9312-cee085a17f4b.jpg?1783911837",
+    "name": "Three Steps Ahead"
+  },
+  "Underground Mortuary": {
+    "uri": "https://scryfall.com/card/mkm/271/underground-mortuary?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/f/6/f6ca59cd-8779-4a84-a54b-e863b79c61f0.jpg?1783912822",
+    "normal": "https://cards.scryfall.io/normal/front/f/6/f6ca59cd-8779-4a84-a54b-e863b79c61f0.jpg?1783912822",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/6/f6ca59cd-8779-4a84-a54b-e863b79c61f0.jpg?1783912822",
+    "name": "Underground Mortuary"
+  },
+  "United Battlefront": {
+    "uri": "https://scryfall.com/card/tdm/32/united-battlefront?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/d/f/dff398be-4ba4-4976-9acc-be99d2e07a61.jpg?1783907400",
+    "normal": "https://cards.scryfall.io/normal/front/d/f/dff398be-4ba4-4976-9acc-be99d2e07a61.jpg?1783907400",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/f/dff398be-4ba4-4976-9acc-be99d2e07a61.jpg?1783907400",
+    "name": "United Battlefront"
+  },
+  "Uthros, Titanic Godcore": {
+    "uri": "https://scryfall.com/card/eoe/260/uthros-titanic-godcore?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/1/11da39d6-cfa6-498d-91b1-11454cc7e5a3.jpg?1783905913",
+    "normal": "https://cards.scryfall.io/normal/front/1/1/11da39d6-cfa6-498d-91b1-11454cc7e5a3.jpg?1783905913",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/1/11da39d6-cfa6-498d-91b1-11454cc7e5a3.jpg?1783905913",
+    "name": "Uthros, Titanic Godcore"
+  },
+  "Vivien Reid": {
+    "uri": "https://scryfall.com/card/fdn/234/vivien-reid?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/3/8/38769247-42a1-4571-9071-6d59fe28650a.jpg?1783909055",
+    "normal": "https://cards.scryfall.io/normal/front/3/8/38769247-42a1-4571-9071-6d59fe28650a.jpg?1783909055",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/3/8/38769247-42a1-4571-9071-6d59fe28650a.jpg?1783909055",
+    "name": "Vivien Reid"
+  },
+  "Wastewood Verge": {
+    "uri": "https://scryfall.com/card/dft/268/wastewood-verge?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/5/c/5ceacc7d-d407-4f82-af58-9bdf8426924e.jpg?1783907837",
+    "normal": "https://cards.scryfall.io/normal/front/5/c/5ceacc7d-d407-4f82-af58-9bdf8426924e.jpg?1783907837",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/c/5ceacc7d-d407-4f82-af58-9bdf8426924e.jpg?1783907837",
+    "name": "Wastewood Verge"
+  },
+  "Way of the Mentor": {
+    "uri": "https://scryfall.com/card/fra/208/way-of-the-mentor?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/1/a/1a59d5b1-12d6-486b-bd29-ca371359addd.jpg?1789729554",
+    "normal": "https://cards.scryfall.io/normal/front/1/a/1a59d5b1-12d6-486b-bd29-ca371359addd.jpg?1789729554",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/a/1a59d5b1-12d6-486b-bd29-ca371359addd.jpg?1789729554",
+    "name": "Way of the Mentor"
+  },
+  "Way of the Paradox": {
+    "uri": "https://scryfall.com/card/fra/267/way-of-the-paradox?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/9/8/98dc5470-507a-4364-8480-42607255e56c.jpg?1789729606",
+    "normal": "https://cards.scryfall.io/normal/front/9/8/98dc5470-507a-4364-8480-42607255e56c.jpg?1789729606",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/8/98dc5470-507a-4364-8480-42607255e56c.jpg?1789729606",
+    "name": "Way of the Paradox"
+  },
+  "Winternight Stories": {
+    "uri": "https://scryfall.com/card/tdm/67/winternight-stories?utm_source=api",
+    "small": "https://cards.scryfall.io/small/front/6/4/64d9367c-f50c-4568-aa63-6760c44ecaeb.jpg?1783907385",
+    "normal": "https://cards.scryfall.io/normal/front/6/4/64d9367c-f50c-4568-aa63-6760c44ecaeb.jpg?1783907385",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/4/64d9367c-f50c-4568-aa63-6760c44ecaeb.jpg?1783907385",
+    "name": "Winternight Stories"
+  }
+}

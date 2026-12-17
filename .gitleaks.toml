@@ -1,0 +1,11 @@
+# False-positive allowlist for mtg-guides.
+# Guide pages use data-storage-key for localStorage namespacing — not secrets.
+
+title = "mtg-guides"
+
+[[allowlists]]
+description = "localStorage partition ids mistaken for generic-api-key"
+regexTarget = "match"
+regexes = [
+  '''(?i)std-offbeat-\d{4}-\d{2}-\d{2}''',
+]

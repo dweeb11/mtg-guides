@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T08:12:00Z",
+  "set": {
+    "code": "FRA",
+    "name": "Reality Fracture",
+    "slug": "reality-fracture",
+    "released_at": "2026-10-02",
+    "scryfall_uri": "https://scryfall.com/sets/fra",
+    "card_count_scryfall": 461,
+    "unique_cards_fetched": 285
+  },
+  "format": "PremierDraft",
+  "window": {
+    "start_date": null,
+    "end_date": null,
+    "note": "Omitting start/end uses 17Lands default window for the expansion."
+  },
+  "baseline": {
+    "win_rate": 0.5447350316877919,
+    "wins": 522597,
+    "games": 959360,
+    "explanation": "17Lands users win more than 50%; compare cards and pairs to this baseline, not coin-flip. A card at baseline is average."
+  },
+  "grading": {
+    "metric_primary": "ever_drawn_win_rate",
+    "metric_fallback": "win_rate",
+    "metric_label": "GIH win rate when published; else deck win rate",
+    "min_games": 500,
+    "tiers": {
+      "S": ">= baseline + 3.5pp",
+      "A": ">= baseline + 1.5pp",
+      "B": ">= baseline - 0.5pp",
+      "C": "< baseline - 0.5pp",
+      "unrated": "< 500 games on the chosen metric, or null rate"
+    }
+  },
+  "sources": {
+    "scryfall": {
+      "set_api": "https://api.scryfall.com/sets/fra",
+      "cards_query": "e:fra unique:cards",
+      "docs": "https://scryfall.com/docs/api"
+    },
+    "seventeenlands": {
+      "card_ratings": "https://www.17lands.com/card_ratings/data",
+      "color_ratings": "https://www.17lands.com/color_ratings/data",
+      "site": "https://www.17lands.com/",
+      "attribution": "Win-rate data © 17Lands. Not affiliated with 17Lands."
+    }
+  },
+  "counts": {
+    "cards": 295,
+    "graded": 0,
+    "provisional_or_unrated": 295
+  },
+  "draft_support": {
+    "schema": "mtg-guides.draft_support.v0",
+    "status": "reserved",
+    "notes": "Later phase: attach 17Lands/Arena draft-log pick sequences and coaching summaries here. Do not invent fields in CI.",
+    "pick_log_refs": []
+  },
+  "as_of_label": "2026-12-17"
+}

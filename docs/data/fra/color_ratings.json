@@ -1,0 +1,326 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "generated_at": "2026-12-17T08:12:00Z",
+    "set": {
+      "code": "FRA",
+      "name": "Reality Fracture",
+      "slug": "reality-fracture",
+      "released_at": "2026-10-02",
+      "scryfall_uri": "https://scryfall.com/sets/fra",
+      "card_count_scryfall": 461,
+      "unique_cards_fetched": 285
+    },
+    "format": "PremierDraft",
+    "window": {
+      "start_date": null,
+      "end_date": null,
+      "note": "Omitting start/end uses 17Lands default window for the expansion."
+    },
+    "baseline": {
+      "win_rate": 0.5447350316877919,
+      "wins": 522597,
+      "games": 959360,
+      "explanation": "17Lands users win more than 50%; compare cards and pairs to this baseline, not coin-flip. A card at baseline is average."
+    },
+    "grading": {
+      "metric_primary": "ever_drawn_win_rate",
+      "metric_fallback": "win_rate",
+      "metric_label": "GIH win rate when published; else deck win rate",
+      "min_games": 500,
+      "tiers": {
+        "S": ">= baseline + 3.5pp",
+        "A": ">= baseline + 1.5pp",
+        "B": ">= baseline - 0.5pp",
+        "C": "< baseline - 0.5pp",
+        "unrated": "< 500 games on the chosen metric, or null rate"
+      }
+    },
+    "sources": {
+      "scryfall": {
+        "set_api": "https://api.scryfall.com/sets/fra",
+        "cards_query": "e:fra unique:cards",
+        "docs": "https://scryfall.com/docs/api"
+      },
+      "seventeenlands": {
+        "card_ratings": "https://www.17lands.com/card_ratings/data",
+        "color_ratings": "https://www.17lands.com/color_ratings/data",
+        "site": "https://www.17lands.com/",
+        "attribution": "Win-rate data © 17Lands. Not affiliated with 17Lands."
+      }
+    },
+    "counts": {
+      "cards": 295,
+      "graded": 0,
+      "provisional_or_unrated": 295
+    },
+    "draft_support": {
+      "schema": "mtg-guides.draft_support.v0",
+      "status": "reserved",
+      "notes": "Later phase: attach 17Lands/Arena draft-log pick sequences and coaching summaries here. Do not invent fields in CI.",
+      "pick_log_refs": []
+    },
+    "as_of_label": "2026-12-17"
+  },
+  "rows": [
+    {
+      "is_summary": true,
+      "color_name": "Mono-color",
+      "short_name": 1,
+      "wins": 7840,
+      "games": 14294
+    },
+    {
+      "is_summary": false,
+      "color_name": "Mono-White",
+      "short_name": "W",
+      "wins": 1755,
+      "games": 3040
+    },
+    {
+      "is_summary": false,
+      "color_name": "Mono-Blue",
+      "short_name": "U",
+      "wins": 2852,
+      "games": 5214
+    },
+    {
+      "is_summary": false,
+      "color_name": "Mono-Black",
+      "short_name": "B",
+      "wins": 502,
+      "games": 984
+    },
+    {
+      "is_summary": false,
+      "color_name": "Mono-Red",
+      "short_name": "R",
+      "wins": 1349,
+      "games": 2406
+    },
+    {
+      "is_summary": false,
+      "color_name": "Mono-Green",
+      "short_name": "G",
+      "wins": 1382,
+      "games": 2650
+    },
+    {
+      "is_summary": true,
+      "color_name": "Two-color",
+      "short_name": 2,
+      "wins": 393770,
+      "games": 718552
+    },
+    {
+      "is_summary": false,
+      "color_name": "Azorius (WU)",
+      "short_name": "WU",
+      "wins": 67242,
+      "games": 119347
+    },
+    {
+      "is_summary": false,
+      "color_name": "Dimir (UB)",
+      "short_name": "UB",
+      "wins": 73621,
+      "games": 133165
+    },
+    {
+      "is_summary": false,
+      "color_name": "Rakdos (BR)",
+      "short_name": "BR",
+      "wins": 33238,
+      "games": 61535
+    },
+    {
+      "is_summary": false,
+      "color_name": "Gruul (RG)",
+      "short_name": "RG",
+      "wins": 46375,
+      "games": 84092
+    },
+    {
+      "is_summary": false,
+      "color_name": "Selesnya (GW)",
+      "short_name": "WG",
+      "wins": 43381,
+      "games": 80453
+    },
+    {
+      "is_summary": false,
+      "color_name": "Orzhov (WB)",
+      "short_name": "WB",
+      "wins": 18112,
+      "games": 33773
+    },
+    {
+      "is_summary": false,
+      "color_name": "Golgari (BG)",
+      "short_name": "BG",
+      "wins": 32786,
+      "games": 59709
+    },
+    {
+      "is_summary": false,
+      "color_name": "Simic (GU)",
+      "short_name": "UG",
+      "wins": 20122,
+      "games": 38447
+    },
+    {
+      "is_summary": false,
+      "color_name": "Izzet (UR)",
+      "short_name": "UR",
+      "wins": 41147,
+      "games": 74664
+    },
+    {
+      "is_summary": false,
+      "color_name": "Boros (RW)",
+      "short_name": "WR",
+      "wins": 17746,
+      "games": 33367
+    },
+    {
+      "is_summary": true,
+      "color_name": "Three-color",
+      "short_name": 3,
+      "wins": 116229,
+      "games": 217234
+    },
+    {
+      "is_summary": false,
+      "color_name": "Jeskai (WUR)",
+      "short_name": "WUR",
+      "wins": 9239,
+      "games": 17692
+    },
+    {
+      "is_summary": false,
+      "color_name": "Sultai (UBG)",
+      "short_name": "UBG",
+      "wins": 22929,
+      "games": 41963
+    },
+    {
+      "is_summary": false,
+      "color_name": "Mardu (BRW)",
+      "short_name": "WBR",
+      "wins": 2432,
+      "games": 5092
+    },
+    {
+      "is_summary": false,
+      "color_name": "Temur (RGU)",
+      "short_name": "URG",
+      "wins": 13269,
+      "games": 24356
+    },
+    {
+      "is_summary": false,
+      "color_name": "Abzan (GWB)",
+      "short_name": "WBG",
+      "wins": 8078,
+      "games": 15483
+    },
+    {
+      "is_summary": false,
+      "color_name": "Esper (WUB)",
+      "short_name": "WUB",
+      "wins": 16000,
+      "games": 29610
+    },
+    {
+      "is_summary": false,
+      "color_name": "Grixis (UBR)",
+      "short_name": "UBR",
+      "wins": 12558,
+      "games": 23154
+    },
+    {
+      "is_summary": false,
+      "color_name": "Jund (BRG)",
+      "short_name": "BRG",
+      "wins": 16018,
+      "games": 29136
+    },
+    {
+      "is_summary": false,
+      "color_name": "Naya (RGW)",
+      "short_name": "WRG",
+      "wins": 8775,
+      "games": 17016
+    },
+    {
+      "is_summary": false,
+      "color_name": "Bant (GWU)",
+      "short_name": "WUG",
+      "wins": 6931,
+      "games": 13732
+    },
+    {
+      "is_summary": true,
+      "color_name": "Four-color",
+      "short_name": 4,
+      "wins": 4639,
+      "games": 8999
+    },
+    {
+      "is_summary": false,
+      "color_name": "Not-Green (WUBR)",
+      "short_name": "WUBR",
+      "wins": 419,
+      "games": 895
+    },
+    {
+      "is_summary": false,
+      "color_name": "Not-White (UBRG)",
+      "short_name": "UBRG",
+      "wins": 2174,
+      "games": 4002
+    },
+    {
+      "is_summary": false,
+      "color_name": "Not-Blue (BRGW)",
+      "short_name": "WBRG",
+      "wins": 481,
+      "games": 997
+    },
+    {
+      "is_summary": false,
+      "color_name": "Not-Black (RGWU)",
+      "short_name": "WURG",
+      "wins": 622,
+      "games": 1254
+    },
+    {
+      "is_summary": false,
+      "color_name": "Not-Red (GWUB)",
+      "short_name": "WUBG",
+      "wins": 943,
+      "games": 1851
+    },
+    {
+      "is_summary": true,
+      "color_name": "Five-color",
+      "short_name": 5,
+      "wins": 119,
+      "games": 281
+    },
+    {
+      "is_summary": false,
+      "color_name": "All Colors (WUBRG)",
+      "short_name": "WUBRG",
+      "wins": 119,
+      "games": 281
+    },
+    {
+      "is_summary": true,
+      "color_name": "All Decks",
+      "short_name": "All",
+      "wins": 522597,
+      "games": 959360
+    }
+  ]
+}
