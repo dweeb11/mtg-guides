@@ -1,72 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-storage-key="std-bo1-20261007">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MTG Arena Standard Best-of-One — Oct 7 2026 meta report (after Reality Fracture)</title>
-<meta name="description" content="Standard best-of-one on MTG Arena eight days after Reality Fracture: tier list from ladder win rates, 24 Arena-importable decklists, matchup and mulligan notes."/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>:root{--fra-midnight:#0B1024;--fra-tower:#17171D;--fra-jace:#173F78;--fra-cyan:#22B9D1;--fra-violet:#6A55A5;--fra-silver:#CAD7DB;--fra-shard:#F4F7F2;--bg:var(--fra-midnight);--panel:color-mix(in srgb,var(--fra-jace) 24%,var(--fra-midnight));--parchment:var(--fra-silver);--gold:var(--fra-cyan);--gold2:var(--fra-shard);--ink:var(--fra-midnight);--dim:color-mix(in srgb,var(--fra-silver) 68%,var(--fra-midnight));--faint:color-mix(in srgb,var(--fra-silver) 46%,var(--fra-midnight));--cyargb:34,185,209;--violargb:106,85,165;--shadow:0 12px 40px rgba(0,0,0,.55)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--parchment);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-::selection{background:rgba(var(--cyargb),.35)}a{color:var(--gold)}
-.topbar{position:sticky;top:0;z-index:50;background:rgba(11,16,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--cyargb),.3)}
-.topbar-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--parchment)}
-.rune{width:40px;height:40px;background:linear-gradient(145deg,var(--fra-jace),var(--fra-tower));display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--fra-shard);clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%)}
-.brand h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;line-height:1}
-.brand h1 span{display:block;font-size:10px;letter-spacing:.18em;color:var(--gold);margin-top:3px}
-.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-.nav a{border:1px solid rgba(var(--cyargb),.3);background:rgba(var(--cyargb),.06);color:var(--parchment);padding:6px 10px;border-radius:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;text-decoration:none}
-.nav a:hover{background:var(--gold);color:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding:16px}
-.hero{padding:26px 20px;border:1px solid rgba(var(--cyargb),.3);border-radius:14px;margin-bottom:14px;background:radial-gradient(520px 300px at 85% -10%,rgba(var(--violargb),.35),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--fra-jace) 50%,var(--fra-midnight)),var(--fra-midnight))}
-.hero .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:700}
-.hero h2{font-family:'Space Grotesk',sans-serif;font-size:30px;line-height:1.15;margin:8px 0 8px;color:var(--fra-shard)}
-.hero h2 span{color:var(--gold)}
-.hero p{max-width:68ch;margin:0;color:var(--parchment);font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:24px}}
-.kpi{background:rgba(11,16,36,.55);border:1px solid rgba(var(--cyargb),.2);border-radius:10px;padding:10px 12px}
-.kpi b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fra-shard)}
-.kpi span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.card{background:var(--panel);border:1px solid rgba(var(--cyargb),.2);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
-.card-head{padding:12px 16px 10px;border-bottom:1px solid rgba(var(--cyargb),.15);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card-head h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:16px;color:var(--fra-shard)}
-.card-head .stat{margin-left:auto;font-size:11px;color:var(--dim);letter-spacing:.04em}
-.card-body{padding:14px 16px}
-.badge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:5px 8px;border-radius:4px;background:rgba(var(--cyargb),.14);color:var(--gold2);border:1px solid rgba(var(--cyargb),.3);white-space:nowrap}
-.prose{font-size:13.5px;line-height:1.65}.prose p{margin:0 0 8px}.prose ul,.prose ol{margin:6px 0;padding-left:20px}.prose li{margin:4px 0}
-.prose b{color:var(--fra-shard)}.small{font-size:12px;color:var(--dim)}
-.grid2{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
-.callout{border-left:3px solid var(--gold);background:rgba(var(--cyargb),.08);padding:9px 11px;border-radius:8px;margin:10px 0;font-size:13px;color:var(--fra-shard)}
-.callout.viol{border-left-color:var(--fra-violet);background:rgba(var(--violargb),.16)}
-.tier{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:800;font-size:11px;font-family:'Space Grotesk',sans-serif}
-.tier.S{background:#22B9D1;color:#0B1024}.tier.A{background:#6A55A5;color:#F4F7F2}.tier.B{background:#CAD7DB;color:#0B1024}.tier.C{background:transparent;color:var(--dim);border:1px solid var(--faint)}
-.table-wrap{overflow:auto;border:1px solid rgba(var(--cyargb),.16);border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
-th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(var(--cyargb),.1);padding:8px 10px}
-td{padding:8px 10px;border-top:1px solid rgba(var(--cyargb),.12);vertical-align:top}td a{text-decoration:none}td a:hover{text-decoration:underline}
-.deckbox{background:rgba(5,8,20,.7);border:1px solid rgba(var(--cyargb),.22);border-radius:10px;overflow:hidden}
-.deckbar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(var(--cyargb),.15);background:rgba(var(--cyargb),.06)}
-.deckbar b{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:auto}
-.srcline{font-size:11px;color:var(--dim);padding:6px 10px;border-bottom:1px solid rgba(var(--cyargb),.1)}
-.deckbox pre{margin:0;padding:10px;max-height:380px;overflow:auto;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;color:var(--fra-shard)}
-.btn{appearance:none;border:0;background:var(--gold);color:var(--ink);padding:5px 12px;border-radius:6px;font-weight:800;font-size:11px;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--fra-shard)}.src{font-size:11px}
-details.detail,details.alt{border:1px solid rgba(var(--cyargb),.18);border-radius:10px;padding:0 12px;margin:8px 0;background:rgba(11,16,36,.4)}
-details summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--fra-shard);font-size:13px}
-details[open]{padding-bottom:12px}details .deckbox{max-width:420px;margin-top:8px}
-.foot{max-width:1180px;margin:0 auto;padding:16px;color:var(--faint);font-size:11px;text-align:center;border-top:1px solid rgba(var(--cyargb),.15)}
-@media print{.topbar,.btn{display:none!important}body{background:#fff;color:#111}.card,.hero,.deckbox,.callout,.kpi,details{background:#fff!important;color:#111!important;border-color:#999!important;box-shadow:none!important}.prose b,.card-head h2,.hero h2,.hero h2 span,.deckbox pre,td,th,.kpi b,details summary,.callout{color:#111!important}.deckbox pre{max-height:none}a{color:#111}}</style>
-<link rel="stylesheet" href="../assets/themes/archive.css"/>
+<title>Standard BO1 — Oct 7, 2026 archive | mtg-guides</title>
+<meta name="description" content="Archived Standard BO1 snapshot (Oct 7, 2026) in the notebook."/>
+<link rel="stylesheet" href="../assets/notebook.css"/>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.legacy-wrap { font-size: 14px; }
+.legacy-wrap .card, .legacy-wrap .hero-card, .legacy-wrap .deckbox, .legacy-wrap .deck {
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--page) 92%, black);
+  margin: 0 0 14px;
+  padding: 12px 14px;
+}
+.legacy-wrap .card-head, .legacy-wrap .deck-head {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline;
+  margin: 0 0 8px; padding: 0 0 8px; border-bottom: 1px solid var(--rule);
+}
+.legacy-wrap h2, .legacy-wrap h3 { color: var(--ink); font-family: var(--display); }
+.legacy-wrap .prose, .legacy-wrap p, .legacy-wrap li { color: var(--mute); }
+.legacy-wrap .badge, .legacy-wrap .pill, .legacy-wrap .wr-pill {
+  font-size: 11px; border: 1px solid var(--rule); padding: 2px 6px; color: var(--set-1);
+}
+.legacy-wrap .toc { display: none; }
+.legacy-wrap .shell { display: block; }
+.legacy-wrap .grid2, .legacy-wrap .primer-grid, .legacy-wrap .kpis {
+  display: grid; gap: 10px;
+}
+@media (min-width: 720px) {
+  .legacy-wrap .grid2, .legacy-wrap .primer-grid { grid-template-columns: 1fr 1fr; }
+  .legacy-wrap .kpis { grid-template-columns: repeat(3, 1fr); }
+}
+.legacy-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.legacy-wrap th, .legacy-wrap td { border-bottom: 1px solid var(--rule); padding: 6px 4px; text-align: left; color: var(--mute); }
+.legacy-wrap .hero, .legacy-wrap .hero-media { margin: 0 0 14px; }
+.legacy-wrap .topbar, .legacy-wrap .towerbar { display: none !important; }
+.legacy-wrap pre, .legacy-wrap .decklist-box pre {
+  white-space: pre-wrap; font-family: var(--mono); font-size: 12px;
+  background: color-mix(in srgb, var(--page) 80%, black); padding: 10px; border: 1px solid var(--rule);
+}
+.legacy-wrap .btn, .legacy-wrap button.copy-btn, .legacy-wrap .ghost-btn {
+  appearance: none; border: 1px solid var(--rule); background: color-mix(in srgb, var(--page) 88%, black);
+  color: var(--mute); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 8px; cursor: pointer;
+}
+</style>
+<div class="notebook">
+  <div class="notebook-spread">
+    <div class="facing-edge" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="notebook-inner">
+    <div class="bookmark" aria-hidden="true"></div>
+    <div class="bookmark alt" aria-hidden="true"></div>
+    <div class="washi washi-a" aria-hidden="true"></div>
+    <div class="washi washi-b" aria-hidden="true"></div>
+    <div class="page-pad" id="main">
+
+      <div class="page-tools">
+        <a class="brand" href="../">BO1 · <span>archive</span></a>
+        <nav>
+          <a class="tool" href="../standard-bo1-offbeat/">Offbeat</a>
+          <a class="tool" href="../">Home</a>
+          <a class="tool" href="#" data-page-toggle>cool page</a>
+        </nav>
+      </div>
+
+      <header class="lede reveal">
+        <h1>Standard BO1 · Oct 7</h1>
+        <p class="stand">Archived Best-of-One Standard snapshot from October 2026.</p>
+        <p class="meta">Archive · Oct 7, 2026</p>
+      </header>
+
+      <section class="sheet legacy-wrap">
 <div class="archive-banner">Archive — Standard BO1 (Oct 7, 2026). For the current Limited set see <a href="../star-trek/">Star Trek</a>. For off-meta Standard see <a href="../standard-bo1-offbeat/">Off the beaten path</a>.</div>
 
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="#top"><div class="rune">◈</div><h1>MTG ARENA — STANDARD BEST-OF-ONE<span>META REPORT • RESEARCHED OCT 7 2026 • AFTER REALITY FRACTURE</span></h1></a>
-<div class="nav"><a href="#tiers">Tiers</a><a href="#auras">Decks</a><a href="#bo3">BO3 decks</a><a href="#brews">Brews</a><a href="#legal">Legality</a></div>
-</div></header>
+
 <div class="wrap" id="top">
 
 <div class="hero">
@@ -614,12 +626,24 @@ details[open]{padding-bottom:12px}details .deckbox{max-width:420px;margin-top:8p
 </div></section>
 
 </div>
-<footer class="foot">MTG Arena Standard Best-of-One meta report • Researched Oct 7 2026<br>Unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</footer>
+      </section>
+
+      <footer class="foot">
+        <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
+        <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
+        <p><a href="../">mtg-guides home</a></p>
+      </footer>
+    </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/notebook-theme.js" defer></script>
+<script src="../assets/guide-cards.js" defer></script>
+<script src="../assets/fx.js" defer></script>
 <script>
 function copyDeck(btn){
  const pre=btn.closest('.deckbox').querySelector('pre');
  navigator.clipboard.writeText(pre.textContent).then(()=>{const o=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=o,1200)});
 }
 </script>
-</body>
-</html>
+</body></html>

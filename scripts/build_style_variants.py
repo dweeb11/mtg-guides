@@ -30,8 +30,9 @@ DEPTH = {
     "b": {"css": "../style.css", "js": "../../shared/guide-cards.js", "data": "../../../../data"},
     "c": {"css": "../style.css", "js": "../../shared/guide-cards.js", "data": "../../../../data"},
 }
-# star-trek lives at docs/styles/<x>/star-trek/ → data is ../../../data
-# spotlight at docs/styles/<x>/standard-bo1-offbeat/2026-12-17/ → data is ../../../../data
+# Archive previews live under docs/archive/styles/ (not linked from site nav).
+# star-trek: docs/archive/styles/<x>/star-trek/ → data is ../../../../data
+# spotlight: …/standard-bo1-offbeat/<date>/ → data is ../../../../../data
 
 
 def C(name: str, label: str | None = None) -> str:
@@ -101,7 +102,7 @@ def foot_html(rel_home: str) -> str:
 <footer class="foot">
   <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions © Wizards of the Coast LLC.</p>
   <p>{scryfall_credit(HERO)} · Win-rate data © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
-  <p><a href="{rel_home}">Style picker</a> · <a href="../../../../">mtg-guides home</a></p>
+  <p><a href="{rel_home}">Style archive</a> · <a href="{rel_home}../../">mtg-guides home</a></p>
 </footer>
 """
 
@@ -166,7 +167,7 @@ def build_trk(style: str) -> str:
   <div><h3>{html.escape(title)}</h3><p>{body}</p></div>
 </div>"""
 
-    data = "../../../data"
+    data = "../../../../data"
     storage = f"trk-style-{style}"
     common_head = f"""<!DOCTYPE html>
 <html lang="en" data-storage-key="{storage}" data-cardmap="{data}/trk/cardmap.json" data-summary="{data}/trk/summary.json">
@@ -578,7 +579,7 @@ def deck_section(style: str, d: dict) -> str:
 
 def build_spotlight(style: str) -> str:
     decks = "\n".join(deck_section(style, d) for d in DECKS)
-    data = "../../../../data"
+    data = "../../../../../data"
     storage = f"std-offbeat-edition-{EDITION.replace('-', '')}-{style}"
     hero = (STD_CM.get("Ajani Resolute") or {}).get("art_crop") or ""
     hero_uri = (STD_CM.get("Ajani Resolute") or {}).get("uri") or "#"
@@ -715,7 +716,7 @@ def styles_index() -> str:
 <body>
 <main>
   <h1>Visual directions</h1>
-  <p class="lede">Same Star Trek tutor and BO1 offbeat spotlight. A–C kept for reference. D–F are bold black set-launch skins. <strong>G</strong> is the notebook concept (most polished) — try both page colors.</p>
+  <p class="lede">Archived visual directions — not linked from the live site nav. The live site uses the notebook (charcoal default, cool toggle). <strong>D · Cinematic</strong> is kept as a reference for future sites. A–C and E–G remain as working previews.</p>
 
   <h2 class="group">New — bold on black</h2>
   <div class="grid four">
@@ -769,7 +770,7 @@ def styles_index() -> str:
       <a href="c/star-trek/">Star Trek</a>
     </article>
   </div>
-  <p class="back"><a href="../">← mtg-guides home</a></p>
+  <p class="back"><a href="../../">← mtg-guides home</a> · unlisted archive</p>
 </main>
 </body>
 </html>
@@ -777,13 +778,14 @@ def styles_index() -> str:
 
 
 def main() -> None:
+    base = ROOT / "docs" / "archive" / "styles"
     for style in ("a", "b", "c"):
-        write(ROOT / "docs" / "styles" / style / "star-trek" / "index.html", build_trk(style))
+        write(base / style / "star-trek" / "index.html", build_trk(style))
         write(
-            ROOT / "docs" / "styles" / style / "standard-bo1-offbeat" / EDITION / "index.html",
+            base / style / "standard-bo1-offbeat" / EDITION / "index.html",
             build_spotlight(style),
         )
-    write(ROOT / "docs" / "styles" / "index.html", styles_index())
+    write(base / "index.html", styles_index())
 
 
 if __name__ == "__main__":
