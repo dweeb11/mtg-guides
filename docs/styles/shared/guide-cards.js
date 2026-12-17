@@ -210,11 +210,15 @@
   }
 
   function enhanceCards() {
-    $$("a.c, a.card-face, a.fan-card").forEach(wireCard);
+    $$("a.c, a.card-face, a.fan-card, a.sleeved").forEach(wireCard);
   }
 
   document.addEventListener("click", (e) => {
-    if (tapOpen && !prev.contains(e.target) && !e.target.closest("a.c, a.card-face, a.fan-card")) {
+    if (
+      tapOpen &&
+      !prev.contains(e.target) &&
+      !e.target.closest("a.c, a.card-face, a.fan-card, a.sleeved")
+    ) {
       hidePrev();
     }
   });

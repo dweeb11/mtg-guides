@@ -695,42 +695,78 @@ def styles_index() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Visual directions — mtg-guides</title>
 <style>
-  :root { font-family: Georgia, serif; }
-  body { margin: 0; background: #f2efe8; color: #1c1915; }
-  main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 8px; }
-  .lede { color: #5a5348; margin: 0 0 28px; max-width: 40em; }
-  .grid { display: grid; gap: 16px; }
+  body { margin: 0; background: #000; color: #e8eef5; font-family: system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 8px; }
+  .lede { color: #8a9bb0; margin: 0 0 28px; max-width: 42em; }
+  h2.group { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #4fd0e0; margin: 28px 0 12px; }
+  .grid { display: grid; gap: 12px; }
   @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  article { background: #fff; border: 1px solid #d2c9b8; padding: 16px; }
-  article h2 { margin: 0 0 6px; font-size: 1.15rem; }
-  article p { margin: 0 0 12px; font-size: 0.95rem; color: #5a5348; }
-  article a { display: block; margin: 4px 0; color: #1f4b6e; }
+  @media (min-width: 900px) { .grid.four { grid-template-columns: repeat(2, 1fr); } }
+  article { background: #0a0c10; border: 1px solid #1c2430; padding: 14px; }
+  article.hot { border-color: #4fd0e0; }
+  article h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  article p { margin: 0 0 10px; font-size: 0.9rem; color: #8a9bb0; }
+  article a { display: inline-block; margin: 3px 10px 3px 0; color: #4fd0e0; }
   .back { margin-top: 28px; font-size: 0.9rem; }
+  .back a { color: #8a9bb0; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Choose a visual direction</h1>
-  <p class="lede">Same Star Trek tutor and Standard BO1 offbeat spotlight, three genuinely different layouts — all using real Scryfall card images (art_crop for banners, normal for faces).</p>
+  <h1>Visual directions</h1>
+  <p class="lede">Same Star Trek tutor and BO1 offbeat spotlight. A–C kept for reference. D–F are bold black set-launch skins. <strong>G</strong> is the notebook concept (most polished) — try both page colors.</p>
+
+  <h2 class="group">New — bold on black</h2>
+  <div class="grid four">
+    <article class="hot">
+      <h3>G · Notebook (cool page)</h3>
+      <p>Moleskine frame, cool off-white dot grid, sleeved cards with jotted notes. Set theme via sleeve / bookmark / washi.</p>
+      <a href="g/star-trek/">Star Trek</a>
+      <a href="g/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+    <article class="hot">
+      <h3>G · Notebook (charcoal)</h3>
+      <p>Same notebook concept, dark charcoal page with light dots.</p>
+      <a href="g-charcoal/star-trek/">Star Trek</a>
+      <a href="g-charcoal/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+    <article>
+      <h3>D · Cinematic</h3>
+      <p>Huge art, scroll storytelling, sparse text, Trek command type.</p>
+      <a href="d/star-trek/">Star Trek</a>
+      <a href="d/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+    <article>
+      <h3>E · Arcade HUD</h3>
+      <p>Neon cyan/gold mission-select UI, chunky panels.</p>
+      <a href="e/star-trek/">Star Trek</a>
+      <a href="e/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+    <article>
+      <h3>F · Gallery wall</h3>
+      <p>Masonry faces, bold color-blocked sections.</p>
+      <a href="f/star-trek/">Star Trek</a>
+      <a href="f/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+    </article>
+  </div>
+
+  <h2 class="group">Earlier round (kept)</h2>
   <div class="grid">
     <article>
-      <h2>A · Magazine</h2>
-      <p>Editorial feature: big set art, serif reading layout, figure-inset cards.</p>
-      <a href="a/star-trek/">Star Trek Limited</a>
-      <a href="a/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+      <h3>A · Magazine</h3>
+      <p>Editorial serif feature.</p>
+      <a href="a/star-trek/">Star Trek</a>
     </article>
     <article>
-      <h2>B · Binder</h2>
-      <p>Card-forward gallery: pocket pages, dense faces, short annotations.</p>
-      <a href="b/star-trek/">Star Trek Limited</a>
-      <a href="b/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+      <h3>B · Binder</h3>
+      <p>Pocket-page gallery.</p>
+      <a href="b/star-trek/">Star Trek</a>
     </article>
     <article>
-      <h2>C · Field guide</h2>
-      <p>Planeswalker almanac: parchment, specimen plates, stamped entries.</p>
-      <a href="c/star-trek/">Star Trek Limited</a>
-      <a href="c/standard-bo1-offbeat/2026-12-17/">BO1 Offbeat</a>
+      <h3>C · Field guide</h3>
+      <p>Parchment almanac.</p>
+      <a href="c/star-trek/">Star Trek</a>
     </article>
   </div>
   <p class="back"><a href="../">← mtg-guides home</a></p>
