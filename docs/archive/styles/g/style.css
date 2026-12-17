@@ -1,6 +1,5 @@
-/* G — Opening a notebook (charcoal page = default).
-   Hard black cover. Single right-hand page. Spine at the far left only —
-   never a vertical band through art/text/cards. Cool off-white is the toggle. */
+/* G - Opening a notebook (charcoal page = default).
+   Hard black cover. Single right-hand page. Spine at the far left only - never a vertical band through art/text/cards. Cool off-white is the toggle. */
 
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@500;600;700&display=swap");
 @import url("../shared/fx.css");
@@ -46,8 +45,7 @@ a:hover { color: var(--set-2); }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 8px; z-index: 80; background: var(--set-1); color: #fff; padding: 6px 10px; }
 
-/* —— Cover → facing-page peek → spine → single right-hand page ——
-   No vertical rules through the page content. */
+/* -  - Cover → facing-page peek → spine → single right-hand page -  - No vertical rules through the page content. */
 .notebook {
   min-height: 100svh;
   padding: var(--frame);
@@ -71,7 +69,7 @@ a:hover { color: var(--set-2); }
   box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.35);
   align-self: stretch;
 }
-/* Binding / spine — far left of the right page, not through content */
+/* Binding / spine - far left of the right page, not through content */
 .spine {
   flex: 0 0 var(--spine);
   background:
@@ -95,7 +93,7 @@ a:hover { color: var(--set-2); }
     0 18px 50px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
-/* Soft page lip next to spine only — stays in the margin, not over content */
+/* Soft page lip next to spine only - stays in the margin, not over content */
 .notebook-inner::before {
   content: "";
   position: absolute;
@@ -106,7 +104,7 @@ a:hover { color: var(--set-2); }
   z-index: 1;
 }
 .notebook-inner::after { display: none; content: none; }
-/* Bookmark ribbons — top-right page corner only; never over nav */
+/* Bookmark ribbons - top-right page corner only; never over nav */
 .bookmark {
   position: absolute;
   top: 0;
@@ -121,7 +119,7 @@ a:hover { color: var(--set-2); }
 }
 .bookmark.alt { right: 30px; background: var(--set-2); height: 40px; opacity: 0.9; }
 
-/* Washi tape — set-themed, sparse */
+/* Washi tape - set-themed, sparse */
 .washi {
   position: absolute;
   z-index: 4;
@@ -155,7 +153,7 @@ a:hover { color: var(--set-2); }
   padding: 20px clamp(16px, 3vw, 28px) 40px clamp(14px, 2.5vw, 22px);
 }
 
-/* Top toolbar on the page — pad right so nav clears the ribbon cluster */
+/* Top toolbar on the page - pad right so nav clears the ribbon cluster */
 .page-tools {
   position: relative;
   z-index: 8;
@@ -282,7 +280,7 @@ a:hover { color: var(--set-2); }
   font-size: 0.92rem;
 }
 
-/* Scannable cheat sheet — numbered blocks */
+/* Scannable cheat sheet - numbered blocks */
 .cheat-punch {
   display: grid;
   gap: 10px;
@@ -343,7 +341,7 @@ a:hover { color: var(--set-2); }
   line-height: 1;
 }
 
-/* —— Sleeved cards on the page —— */
+/* -  - Sleeved cards on the page -  - */
 .sleeve-row {
   display: flex;
   flex-wrap: wrap;
@@ -527,7 +525,7 @@ a:hover { color: var(--set-2); }
 
 .face-row { display: none; } /* unused in G; sleeves instead */
 
-/* Live commons gallery — restyle as mini sleeved cards on the page */
+/* Live commons gallery - restyle as mini sleeved cards on the page */
 #live-color-tops .card-gallery,
 #live-color-tops .page-grid,
 #live-color-tops .specimen-grid {

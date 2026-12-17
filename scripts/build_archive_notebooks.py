@@ -3,7 +3,7 @@
 
 Limited set folders listed in docs/data/limited-archives.json are frozen:
 weekly refresh must not rewrite them. This script is a manual/explicit rebuild
-only — do not call it from the scheduled data refresh.
+only; do not call it from the scheduled data refresh.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from lib_notebook import (  # noqa: E402
 ARCHIVES = [
     {
         "path": ROOT / "docs" / "fracture" / "index.html",
-        "title": "Reality Fracture — Limited archive | mtg-guides",
+        "title": "Reality Fracture: Limited archive | mtg-guides",
         "description": "Archived Reality Fracture (FRA) Limited guide in the notebook.",
         "section": "Limited",
         "heading": "Reality Fracture notes",
@@ -37,18 +37,18 @@ ARCHIVES = [
     },
     {
         "path": ROOT / "docs" / "hobbit" / "index.html",
-        "title": "The Hobbit — Limited archive | mtg-guides",
+        "title": "The Hobbit: Limited archive | mtg-guides",
         "description": "Archived The Hobbit (HOB) Limited guide in the notebook.",
         "section": "Limited",
         "heading": "The Hobbit notes",
-        "stand": "Archived Limited tutor for The Hobbit — Pick-Two draft, five companies, curve-first sealed.",
+        "stand": "Archived Limited tutor for The Hobbit: Pick-Two draft, five companies, curve-first sealed.",
         "meta": "Archive · Aug 12, 2026",
         "storage": "hob-archive",
         "depth": 1,
     },
     {
         "path": ROOT / "docs" / "standard-bo1-2026-10-07" / "index.html",
-        "title": "Standard BO1 — Oct 7, 2026 archive | mtg-guides",
+        "title": "Standard BO1: Oct 7, 2026 archive | mtg-guides",
         "description": "Archived Standard BO1 snapshot (Oct 7, 2026) in the notebook.",
         "section": None,
         "heading": "Standard BO1 · Oct 7",
@@ -59,7 +59,7 @@ ARCHIVES = [
     },
     {
         "path": ROOT / "docs" / "standard-bo1-2026-08-13" / "index.html",
-        "title": "Standard BO1 — Aug 13, 2026 archive | mtg-guides",
+        "title": "Standard BO1: Aug 13, 2026 archive | mtg-guides",
         "description": "Archived Standard BO1 snapshot (Aug 13, 2026) in the notebook.",
         "section": None,
         "heading": "Standard BO1 · Aug 13",
@@ -87,7 +87,7 @@ def extract_main(html: str) -> tuple[str, str]:
     # Drop sticky topbars / nav chrome that conflict with notebook tools
     body = re.sub(r"<header class=\"topbar\"[\s\S]*?</header>", "", body, count=1)
     body = re.sub(r"<div class=\"topbar\"[\s\S]*?</div>\s*", "", body, count=1)
-    # Drop scripts — notebook close re-adds shared ones; keep inline only if copy helpers needed
+    # Drop scripts - notebook close re-adds shared ones; keep inline only if copy helpers needed
     scripts = re.findall(r"<script[\s\S]*?</script>", body, flags=re.I)
     body = re.sub(r"<script[\s\S]*?</script>", "", body, flags=re.I)
     # Prefer <main> if present

@@ -130,7 +130,7 @@
     saveProg({});
   };
 
-  /* —— Scryfall normal-face hover / tap preview (never crop the face) —— */
+  /* -  - Scryfall normal-face hover / tap preview (never crop the face) -  - */
   let cardmap = {};
   const prev = document.createElement("div");
   prev.id = "prev";

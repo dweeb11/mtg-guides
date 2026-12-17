@@ -46,7 +46,7 @@ ARCHETYPES = [
     ("mid", "WB", "Borg Artifacts", "Artifact creatures go wide; sacrifice for the Collective.", "Locutus, the One Who Speaks", "Zero, Incorporeal Sensate", "artifacts"),
     ("mid", "WU", "Spacecraft & Artificers", "Station big fliers and protect them.", "Hemmer, Fixing What Is Broken", "Constable Odo", "2–3 ships max"),
     ("mid aggro", "WG", "Doctors & Counters", "Stack +1/+1 counters and turn sideways.", "Phlox, Unorthodox Doctor", "The Doctor, EMH", "counters"),
-    ("control", "UB", "Dilemma Control", "Modal spells plus dilemma payoffs — only when payoffs are real.", "Seven of Nine", "Lore, Positronic Provocateur", "don't force"),
+    ("control", "UB", "Dilemma Control", "Modal spells plus dilemma payoffs - only when payoffs are real.", "Seven of Nine", "Lore, Positronic Provocateur", "don't force"),
 ]
 
 REMOVAL = [
@@ -123,7 +123,7 @@ def art_bg(name: str) -> str:
 def sources_block() -> str:
     return """
 <ul>
-  <li>Gavin Verhey — <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
+  <li>Gavin Verhey - <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
   <li><a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a> public ratings · <a href="https://scryfall.com/sets/trk" target="_blank" rel="noopener">Scryfall TRK</a>.</li>
   <li>NerdSnack / MTG Arena Zone archetype guides (summarize + link).</li>
   <li>Community: <a href="https://www.reddit.com/r/lrcast/" target="_blank" rel="noopener">r/lrcast</a>, <a href="https://www.reddit.com/r/magicTCG/" target="_blank" rel="noopener">r/magicTCG</a>.</li>
@@ -135,7 +135,7 @@ def foot(rel_styles: str) -> str:
     return f"""
 <footer class="foot">
   <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
-  <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
+  <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces - never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
   <p><a href="{rel_styles}">Style archive</a> · <a href="{rel_styles}../../">mtg-guides home</a></p>
 </footer>
 """
@@ -229,7 +229,7 @@ def head(style: str, title: str, storage: str, data_prefix: str) -> str:
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{html.escape(title)}</title>
-<meta name="description" content="Star Trek Limited tutor — style {style.upper()} ({LABELS[style]}). Hard black, set-themed, Scryfall card images."/>
+<meta name="description" content="Star Trek Limited tutor - style {style.upper()} ({LABELS[style]}). Hard black, set-themed, Scryfall card images."/>
 <link rel="stylesheet" href="../style.css"/>
 </head>
 <body>
@@ -441,7 +441,7 @@ def build_trk_f() -> str:
 </figure>
 <section class="block cyan" id="main">
   <h1 class="reveal">Star Trek Limited</h1>
-  <p class="line reveal">A wall of the cards that matter — then the pairs, then the traps.</p>
+  <p class="line reveal">A wall of the cards that matter - then the pairs, then the traps.</p>
 </section>
 <section class="block gold" id="primer">
   <h2 class="reveal">Cheat sheet</h2>
@@ -508,7 +508,7 @@ def notebook_traps() -> str:
 
 
 def build_trk_notebook(style: str) -> str:
-    """Polished Moleskine notebook — style is 'g' (charcoal default) or 'g-cool'."""
+    """Polished Moleskine notebook - style is 'g' (charcoal default) or 'g-cool'."""
     arches = "\n".join(arch_panel(style, *a) for a in ARCHETYPES)
     label = LABELS[style]
     other = "g-cool" if style == "g" else "g"
@@ -520,7 +520,7 @@ def build_trk_notebook(style: str) -> str:
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Star Trek · Notebook ({html.escape(label)}) | mtg-guides</title>
-<meta name="description" content="Star Trek Limited tutor as a player's notebook — sleeved cards on a dotted page. {html.escape(label)}."/>
+<meta name="description" content="Star Trek Limited tutor as a player's notebook - sleeved cards on a dotted page. {html.escape(label)}."/>
 <link rel="stylesheet" href="../style.css"/>
 </head>
 <body>
@@ -554,14 +554,14 @@ def build_trk_notebook(style: str) -> str:
 
       <header class="lede reveal">
         <h1>Star Trek Limited notes</h1>
-        <p class="stand">What a strong player would scribble before sitting down — keepers sleeved on the page, arrows where it matters.</p>
+        <p class="stand">What a strong player would scribble before sitting down - keepers sleeved on the page, arrows where it matters.</p>
         <p class="meta">{GAMES:,} games · baseline {BASELINE:.1f}% · data {GENERATED} · Premier Draft through Feb 2, 2027</p>
       </header>
 
       <section class="sheet" id="primer">
         <h2>Cheat sheet</h2>
         <p class="deck">Read once. Then draft.</p>
-        <p class="note note-pin">red first — trust the lanes</p>
+        <p class="note note-pin">red first - trust the lanes</p>
         {cheat_hits()}
         <p class="arrow-note"><span class="arr">↘</span> interaction I'd actually take</p>
         {sleeve_row(REMOVAL)}
@@ -589,7 +589,7 @@ def build_trk_notebook(style: str) -> str:
 
       <section class="sheet" id="cards">
         <h2>Commons by color</h2>
-        <p class="deck">Live tops — tap a face to preview.</p>
+        <p class="deck">Live tops - tap a face to preview.</p>
         <div id="live-color-tops" data-gallery="gallery"></div>
       </section>
 
@@ -653,7 +653,7 @@ DECKS = [
         "slug": "temur-kona",
         "title": "Temur Kona Omniscience",
         "colors": "URG",
-        "why": "Kona cheats Omniscience into play — unfair, and it posts finishes.",
+        "why": "Kona cheats Omniscience into play - unfair, and it posts finishes.",
         "plan": "Kona → Omniscience → free spells.",
         "evidence": '<a href="https://magicmeta.net/formats/standard/archetypes/temur-kona/decks/mindartis-2026-12-03-2" target="_blank" rel="noopener">Mindartis 6–2</a>',
         "keys": ["Kona, Rescue Beastie", "Omniscience", "Formidable Speaker", "Stock Up"],
@@ -664,7 +664,7 @@ DECKS = [
         "slug": "azorius-theorist",
         "title": "Azorius Theorist Control",
         "colors": "WU",
-        "why": "Jace-theoretic control — Countersculpt and The Theorist, not white aggro.",
+        "why": "Jace-theoretic control - Countersculpt and The Theorist, not white aggro.",
         "plan": "Cheap answers → Theorist value → wraths.",
         "evidence": '<a href="https://aetherhub.com/Metagame/Standard-BO1/Deck/azorius-1442485/" target="_blank" rel="noopener">AetherHub</a>',
         "keys": ["The Theorist, Jace Beleren", "Countersculpt", "Jace's Machinations", "No More Lies", "Day of Judgment"],
@@ -717,7 +717,7 @@ def spotlight_shell(style: str, body_inner: str) -> str:
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>BO1 Offbeat · Style {style.upper()} | mtg-guides</title>
-<meta name="description" content="Standard BO1 offbeat spotlight — style {style.upper()} ({LABELS[style]})."/>
+<meta name="description" content="Standard BO1 offbeat spotlight - style {style.upper()} ({LABELS[style]})."/>
 <link rel="stylesheet" href="../../style.css"/>
 </head>
 <body>

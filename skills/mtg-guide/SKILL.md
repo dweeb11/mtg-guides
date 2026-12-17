@@ -1,7 +1,7 @@
 ---
 name: mtg-guide
-description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering — Limited set tutors and weekly Standard BO1 off-meta spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
-version: 1.1.0
+description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering. Limited set tutors and weekly Standard BO1 off-meta spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
+version: 1.2.0
 author: dweeb11
 license: MIT
 metadata:
@@ -16,17 +16,39 @@ metadata:
 
 ## Product angle
 
-- **Limited:** the ten-minute version of what a strong player would tell you before a draft/sealed — not a 17Lands clone or KPI dashboard.
-- **Standard BO1 spotlight:** weekly “off the beaten path” — 3–4 oddball decks that still hold up (control / superfriends especially welcome).
-- **Visual:** the live site is the **notebook** (`docs/assets/notebook.css`) — charcoal page by default, cool off-white toggle. Real Scryfall card images throughout. Archived A–G previews (including cinematic D) live under `docs/archive/styles/` and are not linked from nav. Avoid AI-dashboard tells: no KPI stat tiles, gradient headlines, glowing cards, all-caps eyebrows on every section, or pill clusters.
+- **Limited:** a short set tutor for draft and sealed: not a 17Lands clone or KPI dashboard.
+- **Standard BO1 spotlight:** weekly off-meta decks that still hold up (control / superfriends especially welcome).
+- **Visual:** the live site is the **notebook** (`docs/assets/notebook.css`): charcoal page by default, cool off-white toggle. Real Scryfall card images throughout. Archived A–G previews (including cinematic D) live under `docs/archive/styles/` and are not linked from nav. Avoid AI-dashboard tells: no KPI stat tiles, gradient headlines, glowing cards, all-caps eyebrows on every section, or pill clusters.
 - Later phase (not yet): draft coaching from uploaded 17Lands/Arena pick logs. Keep `draft_support` in `meta.json` reserved; do not build coaching UI yet.
+
+## Writing style (hard rules)
+
+Encode these on every Limited and spotlight page. They come from the Star Trek Limited review (Linear MTG-2).
+
+1. **Say plainly what a page is.** No faux-poetic metaphor taglines or forced Magic-prop metaphors ("scribble before sitting down", "sleeved on the page", "someone else's sleeve"). Prefer factual stands like: "Strategies for draft and sealed based on research."
+2. **No punchy filler mottos or imperatives.** Do not ship lines like "Read once. Then draft."
+3. **Handwritten callouts stay direct and matter-of-fact.** No cutesy zingers ("trust the lanes"). Example: "red is dominant here."
+4. **No fake first-person player voice.** Prefer "Strong interactions" over "interaction I'd actually take".
+5. **Never invent coined format labels or cryptic shorthand.** Do not write "Build-up Limited." or "Live tops". Use normal Magic terms players actually say ("Top cards by win rate").
+6. **Never use em dashes anywhere** in copy, headings, titles, footers, or generator strings (Unicode U+2014, the HTML named mdash entity, or decimal entity 8212). Use periods, colons, commas, parentheses, or a spaced hyphen (` - `) instead. Verify with a search for those three forms on site pages/copy before shipping.
+7. **Leave trap/pass copy plain.** Prefer "Leave these for someone else." over sleeve metaphors.
+
+## Layout rules (hard rules)
+
+1. **Color-pair performance is a scatter chart**, not a raw table: win rate (%) on Y, games played on X, dashed horizontal baseline at the format average, labeled guild dots (BR, BG, …) with hover/tap tooltips (full name, WR%, games). Phone-width must stay readable. Implement in `docs/assets/guide-cards.js` (`renderPairs`) and style in `notebook.css`.
+2. **Never mix page-level filter buttons into the top site navigation.** Site nav is only destinations such as `Limited` and `Bo1 Off-Meta`. Put `All / Aggro / Mid / Control` (and similar) directly beside the section they filter, with a clear label (e.g. "Filter archetypes:").
+3. **Limited hub vs Draft vs Sealed.** Keep shared card rankings, color-pair chart, top cards, traps, and format overview on the Limited hub (`<set>/`). Give **Draft** and **Sealed** their own dedicated pages with real format-specific strategy. Never bolt a tiny Sealed checklist into the middle of Draft content. In-guide format tabs link hub / draft / sealed; they are not global site nav. Keep existing hub URLs working (`star-trek/` stays the Limited entry).
+4. **Card tiles:** Scryfall faces sit on the page background with clean rounded corners. Do not wrap the face or the title/grade caption in a black sleeve rectangle that bleeds outside the card radius. Caption (name + grade/win rate) lives cleanly below the image in both Dark and Light themes.
 
 ## Repo map
 
 ```
 docs/assets/notebook.css     # live notebook skin (charcoal + cool toggle)
+docs/assets/guide-cards.js   # path/search/checklist, scatter chart, live tops
 docs/archive/styles/         # A–G visual previews (unlisted; D cinematic kept)
-docs/star-trek/              # current Limited tutor (notebook)
+docs/star-trek/              # Limited hub (shared rankings + overview)
+docs/star-trek/draft/        # Draft strategy + archetype filters
+docs/star-trek/sealed/       # Sealed pool-building strategy
 docs/standard-bo1-offbeat/   # weekly editions (notebook)
 docs/data/limited-archives.json  # frozen Limited guides (homepage Archives)
 docs/data/<set>/             # refresh_data.py output (committed); never rewrite archived sets
@@ -35,7 +57,7 @@ scripts/refresh_data.py
 scripts/validate_decklist.py
 scripts/lib_notebook.py
 scripts/build_home.py
-scripts/build_star_trek_guide.py
+scripts/build_star_trek_guide.py   # hub + draft + sealed
 scripts/build_standard_spotlight.py
 scripts/build_archive_notebooks.py
 scripts/build_style_variants.py   # rebuilds archive A–C
@@ -45,7 +67,6 @@ scripts/build_bold_styles.py      # rebuilds archive D–G
 Landing page and guides share the notebook chrome. Weekly refreshes rebuild via `build_star_trek_guide.py` / `build_standard_spotlight.py`.
 
 ---
-
 
 **Archives:** past Limited guides are listed in `docs/data/limited-archives.json` and frozen. `refresh_data.py` refuses archived set codes; rotating to a new `--set` appends the outgoing guide to that registry with a freeze date.
 
@@ -67,7 +88,7 @@ Writes under `docs/data/<set>/`:
 | `color_ratings.json` | raw 17Lands pair rows |
 | `cardmap.json` | name → Scryfall URI / `small` / `normal` / `art_crop` / tier |
 
-**Grading:** prefer `ever_drawn_win_rate` (GIH) when `n ≥ 500`; else fall back to deck `win_rate` with `grade_metric` labeled. Baseline is 17Lands “All Decks” WR (usually ~55%), not 50%.
+**Grading:** prefer `ever_drawn_win_rate` (GIH) when `n ≥ 500`; else fall back to deck `win_rate` with `grade_metric` labeled. Baseline is 17Lands "All Decks" WR (usually ~55%), not 50%.
 
 **CI:** `.github/workflows/refresh-data.yml` runs weekly (Monday) and on `workflow_dispatch`. Commits JSON if changed. No API keys. No LLM. No X API from CI.
 
@@ -81,29 +102,30 @@ Writes under `docs/data/<set>/`:
 
 ### B) Agent-authored (every Limited guide)
 
-1. **Resolve the set** — current Premier Draft set as of today (research; don’t assume).
-2. **Deep research** — see **Research sources** below. Keep raw notes in ignored `.private/<slug>/`.
-3. **Visual identity** — live pages use the notebook (`lib_notebook.py` + `docs/assets/notebook.css`). Do not reintroduce the style switcher on user-facing pages.
-4. **Write the guide** with card faces in archetypes, best commons, and traps:
-   - Primer / pre-draft cheat sheet (first)
-   - Overview, mechanics, archetype sections with signpost **card images** + live pair WRs
-   - Top commons/uncommons by color (from `summary.json`, rendered as faces)
-   - Draft / Sealed path toggle
-   - Traps with a representative card face
-   - Sources with dates and links
+1. **Resolve the set:** current Premier Draft set as of today (research; don't assume).
+2. **Deep research:** see **Research sources** below. Keep raw notes in ignored `.private/<slug>/`.
+3. **Visual identity:** live pages use the notebook (`lib_notebook.py` + `docs/assets/notebook.css`). Do not reintroduce the style switcher on user-facing pages.
+4. **Write the guide** with card faces and the hub / Draft / Sealed split:
+   - **Limited hub:** primer / cheat sheet, set overview, color-pair scatter, top commons/uncommons by color, traps, sources, prominent links/tabs to Draft and Sealed
+   - **Draft page:** pick order, reading open lanes, signaling, pack-1 priorities, archetype sections with signpost faces + live pair WRs, archetype speed filter beside that section
+   - **Sealed page:** substantive pool-building (bombs/removal density, Planet dual fixing, slower pacing, Spacecraft cap, practical checks). No Draft-only signaling
+   - Reuse shared rankings from the hub; do not duplicate conflicting advice
 5. **Build:** `python3 scripts/build_star_trek_guide.py` (and `build_home.py` / `build_standard_spotlight.py` as needed)
-6. **Public copy** — “researched \<date\>"; absolute dates; Fan Content Policy footer; no job IDs or local paths in `docs/`.
+6. **Public copy:** "researched \<date\>"; absolute dates; Fan Content Policy footer; no job IDs or local paths in `docs/`. Follow **Writing style** and **Layout rules** above.
 
 ### C) Weekly re-grade (agent + fresh JSON)
 
 1. Run `refresh_data.py` (or wait for the Action) and commit JSON.
 2. Diff `summary.json` / tier lists vs last week.
 3. Update prose only where numbers overturn advice.
-4. Rebuild style variants; bump on-page data stamp (live from JSON when wired).
+4. Rebuild; bump on-page data stamp (live from JSON when wired).
 
 ### Limited sections checklist
 
-Primer · Overview · Mechanics · Archetypes (with faces) · Top cards (faces) · Draft · Sealed · Traps (faces) · Sources. Phone-first (~390px) and print CSS required. localStorage keys namespaced per set **and** style (avoid date strings that trip secret scanners — prefer `std-offbeat-edition-YYYYMMDD`).
+Hub: Primer · Overview · Color-pair scatter · Top cards · Traps · Sources · Draft/Sealed tabs.  
+Draft: Draft route · Archetypes (filter beside section) · link to hub rankings.  
+Sealed: Pool building · Pool checks · link to hub rankings.  
+Phone-first (~390px) and print CSS required. localStorage keys namespaced per set **and** page (avoid date strings that trip secret scanners; prefer `std-offbeat-edition-YYYYMMDD`).
 
 ---
 
@@ -111,7 +133,7 @@ Primer · Overview · Mechanics · Archetypes (with faces) · Top cards (faces) 
 
 ### Cadence
 
-One dated edition per week under `docs/styles/<dir>/standard-bo1-offbeat/<YYYY-MM-DD>/` (and mirrored data under `docs/data/standard/<date>/`). Index at `docs/standard-bo1-offbeat/`. Prior editions remain as archives.
+One dated edition per week under `docs/standard-bo1-offbeat/<YYYY-MM-DD>/` (and mirrored data under `docs/data/standard/<date>/`). Index at `docs/standard-bo1-offbeat/`. Prior editions remain as archives.
 
 ### Automated / deterministic
 
@@ -132,9 +154,9 @@ Requires: Arena import format, **60** maindeck cards (or format minimum), every 
 | Key cards | 3–5 **shown as Scryfall faces** (fan / stack) |
 | Arena list | full maindeck + one-tap **Copy** button |
 
-Prefer off-meta: control, superfriends, combo — not the #1 meta share. Rebuild manabases if a source list uses rotated lands; re-validate.
+Prefer off-meta: control, superfriends, combo (not the #1 meta share). Rebuild manabases if a source list uses rotated lands; re-validate. Follow the same writing-style rules (plain stands, no em dashes, no prop metaphors).
 
-Build with `scripts/build_style_variants.py`.
+Build with `scripts/build_standard_spotlight.py`.
 
 ---
 
@@ -176,14 +198,14 @@ Use video descriptions and linked decklists. Summarize the plan in your own word
 
 ### Wizards + podcasts
 
-Wizards mechanics / release / design articles. Limited Resources, Lords of Limited, etc.: summarize + link the episode — never republish transcripts.
+Wizards mechanics / release / design articles. Limited Resources, Lords of Limited, etc.: summarize + link the episode; never republish transcripts.
 
 ---
 
 ## Design system rules
 
-- Three directions live under `docs/styles/{a,b,c}/` — different layout/typography/metaphor, not color swaps.
-- Shared behavior: `docs/styles/shared/guide-cards.js` (path toggle, search, checklist, Scryfall hover/tap, live tops, Arena copy).
+- Live pages use the notebook chrome only.
+- Shared behavior: `docs/assets/guide-cards.js` (search, checklist, Scryfall hover/tap, live tops, color-pair scatter).
 - Phone-first; verify ~390px width; print-friendly.
 - No heavy framework unless clearly justified.
 - Avoid generic AI aesthetics (purple glow, cream+terracotta broadsheet default, Inter-only, emoji spam, KPI tiles).
@@ -202,8 +224,12 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 - [ ] Current Limited set researched (not assumed)
 - [ ] `refresh_data.py` run; JSON committed; `generated_at` visible
 - [ ] Guides show Scryfall `art_crop` heroes and `normal` faces; Scryfall credited
-- [ ] Style variants built; phone + desktop screenshots attached to the PR when UI changes
+- [ ] Hub / Draft / Sealed pages present; hub URL still works
+- [ ] Color pairs render as scatter (not table); archetype filters sit in-section
+- [ ] Card tiles have no black sleeve bleed; captions clean in Dark + Light
+- [ ] Zero em dashes in site pages/copy (search for U+2014 and HTML mdash entities)
+- [ ] Phone + desktop screenshots attached to the PR when UI changes
 - [ ] Fan Content Policy footer present
 - [ ] Spotlight lists validate 60 + Standard-legal
 - [ ] README + this skill match the pipeline
-- [ ] Draft-coaching fields reserved only — not implemented
+- [ ] Draft-coaching fields reserved only (not implemented)

@@ -139,7 +139,11 @@ def last_updated_label() -> str:
 
 
 def site_nav_links(*, depth: int, extra_html: str = "") -> str:
-    """Sitewide nav labels: Limited + Bo1 Off-Meta (plus optional page-local controls)."""
+    """Sitewide nav: Limited + Bo1 Off-Meta only.
+
+    Do not put page-level filters (Both/Draft/Sealed, archetype speed, etc.) in
+    this bar. Pass extra_html only for other site destinations (e.g. Editions).
+    """
     limited = limited_guide_href(depth)
     offbeat = latest_offbeat_href(depth)
     extra = (extra_html.strip() + "\n") if extra_html.strip() else ""
@@ -202,10 +206,10 @@ def site_footer(*, depth: int) -> str:
       <footer class="foot" id="agentic">
         <h2 class="foot-title">Agentic built guides</h2>
         <p>This site is 100% AI generated and maintained. Want to borrow the process? <a href="{RECIPE_URL}">Read the recipe</a>.</p>
-        <p class="note note-pin">AI-assisted, not AI-certified — every page lists its sources</p>
+        <p class="note note-pin">AI-assisted, not AI-certified: every page lists its sources</p>
         <p class="foot-sources">Sources: Wizards announcements · 17Lands · Scryfall · MTGGoldfish · Untapped.gg · MTGAZone · Aetherhub · Limited podcasts (e.g. Lords of Limited) · YouTube creators · X posts · Reddit</p>
         <p>Unofficial Fan Content under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Wizards Fan Content Policy</a>. Not approved/endorsed by Wizards. © Wizards of the Coast LLC.</p>
-        <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces — never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
+        <p>Card images © Wizards · served via <a href="https://scryfall.com/docs/api" target="_blank" rel="noopener">Scryfall</a> (<code>art_crop</code> heroes, <code>normal</code> faces; never crop the credit line). Win rates © <a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a>.</p>
         <p><a href="{home}">mtg-guides home</a></p>
       </footer>
 """

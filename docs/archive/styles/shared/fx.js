@@ -3,7 +3,7 @@
   "use strict";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* —— Scroll reveal —— */
+  /* -  - Scroll reveal -  - */
   if (!reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -21,7 +21,7 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
   }
 
-  /* —— Tilt + foil —— */
+  /* -  - Tilt + foil -  - */
   if (reduce) return;
 
   function wireTilt(el) {

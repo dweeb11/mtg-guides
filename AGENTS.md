@@ -1,4 +1,4 @@
-# AGENTS.md — mtg-guides
+# AGENTS.md - mtg-guides
 
 Before starting, read ~/projects/dev-home/standards.md (rules for every project). Library devlog for this project: devlog/mtg-guides/.
 

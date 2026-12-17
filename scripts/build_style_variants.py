@@ -145,12 +145,12 @@ def arch_block(style: str, tags: str, colors: str, title: str, plan: str, a: str
 def shared_sources() -> str:
     return """
 <ul>
-  <li>Gavin Verhey — <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
-  <li>Wizards — <a href="https://magic.wizards.com/en/news/mtg-arena/star-trek-event-schedule" target="_blank" rel="noopener">Star Trek Arena event schedule</a>.</li>
+  <li>Gavin Verhey - <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
+  <li>Wizards - <a href="https://magic.wizards.com/en/news/mtg-arena/star-trek-event-schedule" target="_blank" rel="noopener">Star Trek Arena event schedule</a>.</li>
   <li><a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a> public ratings (not affiliated).</li>
-  <li><a href="https://scryfall.com/sets/trk" target="_blank" rel="noopener">Scryfall TRK</a> — card data &amp; images.</li>
-  <li>NerdSnack — <a href="https://nerdsnack.com/mtg-star-trek-draft-guide/" target="_blank" rel="noopener">Star Trek draft guide</a> (Nov 29, 2026).</li>
-  <li>MTG Arena Zone — <a href="https://mtgazone.com/star-trek-trk-limited-archetypes-guide-and-example-decks/" target="_blank" rel="noopener">Archetypes &amp; example decks</a>.</li>
+  <li><a href="https://scryfall.com/sets/trk" target="_blank" rel="noopener">Scryfall TRK</a> - card data &amp; images.</li>
+  <li>NerdSnack - <a href="https://nerdsnack.com/mtg-star-trek-draft-guide/" target="_blank" rel="noopener">Star Trek draft guide</a> (Nov 29, 2026).</li>
+  <li>MTG Arena Zone - <a href="https://mtgazone.com/star-trek-trk-limited-archetypes-guide-and-example-decks/" target="_blank" rel="noopener">Archetypes &amp; example decks</a>.</li>
   <li>Community threads (summarize only): <a href="https://www.reddit.com/r/lrcast/" target="_blank" rel="noopener">r/lrcast</a>, <a href="https://www.reddit.com/r/magicTCG/" target="_blank" rel="noopener">r/magicTCG</a>.</li>
 </ul>
 """
@@ -174,7 +174,7 @@ def build_trk(style: str) -> str:
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Star Trek Limited — Style {style.upper()} | mtg-guides</title>
+<title>Star Trek Limited - Style {style.upper()} | mtg-guides</title>
 <meta name="description" content="Star Trek (TRK) Limited tutor with real Scryfall card images. Visual direction {style.upper()}."/>
 <link rel="stylesheet" href="../style.css"/>
 </head>
@@ -239,10 +239,10 @@ def build_trk(style: str) -> str:
       <h2>Overview</h2>
       <p class="deck">Build-up Limited with classic aggro still supported.</p>
       <div class="prose">
-        <p><strong>Magic: The Gathering | Star Trek (TRK)</strong> drafts on Arena since <strong>Nov 10, 2026</strong> (tabletop Nov 13). Premier Draft through <strong>Feb 2, 2027</strong>. Design lead Gavin Verhey aimed at games that escalate — with red pairs still punishing hesitation.</p>
+        <p><strong>Magic: The Gathering | Star Trek (TRK)</strong> drafts on Arena since <strong>Nov 10, 2026</strong> (tabletop Nov 13). Premier Draft through <strong>Feb 2, 2027</strong>. Design lead Gavin Verhey aimed at games that escalate - with red pairs still punishing hesitation.</p>
         <p class="pull">Speed sits mid-to-slow if both players station ships, but BR Klingons will not wait for your museum.</p>
         <ul>
-          <li>Boosters: Play Boosters — Draft 3, Sealed 6.</li>
+          <li>Boosters: Play Boosters - Draft 3, Sealed 6.</li>
           <li>Skeleton: 40 cards, ~23 spells / 17 lands.</li>
           <li>Fixing: Planet duals + {C("Class-F Shuttlecraft")}.</li>
         </ul>
@@ -252,7 +252,7 @@ def build_trk(style: str) -> str:
       <h2>Mechanics</h2>
       <p class="deck">Limited translation of the official design notes.</p>
       <div class="prose">
-        <p><strong>Station</strong> — tap creatures to charge Spacecraft; over-stationing loses races. <strong>Face a dilemma</strong> — modal engines for UB; cards must be good alone ({C("Seven of Nine")} is a payoff, not an excuse). <strong>Strange new worlds</strong> — differently named lands; Planet duals and Anomalies matter ({C("The Traveler")}).</p>
+        <p><strong>Station</strong> - tap creatures to charge Spacecraft; over-stationing loses races. <strong>Face a dilemma</strong> - modal engines for UB; cards must be good alone ({C("Seven of Nine")} is a payoff, not an excuse). <strong>Strange new worlds</strong> - differently named lands; Planet duals and Anomalies matter ({C("The Traveler")}).</p>
       </div>
     </section>
     <section class="chapter" id="archetypes">
@@ -270,7 +270,7 @@ def build_trk(style: str) -> str:
     </section>
     <section class="chapter" id="cards">
       <h2>Top commons &amp; uncommons</h2>
-      <p class="deck">Graded from 17Lands (GIH preferred). Faces are Scryfall <code>normal</code> — tap or hover to enlarge.</p>
+      <p class="deck">Graded from 17Lands (GIH preferred). Faces are Scryfall <code>normal</code> - tap or hover to enlarge.</p>
       <div id="live-color-tops" data-gallery="gallery"></div>
     </section>
     <section class="chapter" id="draft" data-path="draft">
@@ -462,7 +462,7 @@ def build_trk(style: str) -> str:
 
   <section class="chapter" id="cards">
     <h2>Commons cabinet</h2>
-    <p class="deck">Best C/U by color — tap a specimen to preview the full face.</p>
+    <p class="deck">Best C/U by color - tap a specimen to preview the full face.</p>
     <div id="live-color-tops" data-gallery="specimen"></div>
   </section>
 
@@ -513,7 +513,7 @@ DECKS = [
         "slug": "abzan-superfriends",
         "title": "Abzan Lifegain Superfriends",
         "colors": "WBG · off-meta",
-        "why": "Creatureless planeswalker pile that loops loyalty into life — the oddball control deck that makes people scoop.",
+        "why": "Creatureless planeswalker pile that loops loyalty into life - the oddball control deck that makes people scoop.",
         "plan": "Stall with Authority / High Noon / Starcage, grow walkers via Way of the Mentor + Way of the Paradox, then bury them under tokens or ultimates.",
         "evidence": '<a href="https://www.youtube.com/watch?v=FOyyAtjdDmY" target="_blank" rel="noopener">Adriano ~16–11</a> · <a href="https://www.youtube.com/watch?v=VwUAyYGHi7U" target="_blank" rel="noopener">PowrDragn Dec 15</a>',
         "keys": ["Way of the Mentor", "Way of the Paradox", "Ajani Resolute", "United Battlefront", "Pinnacle Starcage"],
@@ -524,7 +524,7 @@ DECKS = [
         "slug": "temur-kona",
         "title": "Temur Kona Omniscience",
         "colors": "URG · combo",
-        "why": "Kona cheats Omniscience into play. Unfair by design — and it still posts Challenge finishes.",
+        "why": "Kona cheats Omniscience into play. Unfair by design - and it still posts Challenge finishes.",
         "plan": "Land Kona, put Omniscience onto the battlefield from hand, then bury them in free spells.",
         "evidence": '<a href="https://magicmeta.net/formats/standard/archetypes/temur-kona/decks/mindartis-2026-12-03-2" target="_blank" rel="noopener">Mindartis 6–2 Challenge</a> (Dec 3, 2026)',
         "keys": ["Kona, Rescue Beastie", "Omniscience", "Formidable Speaker", "Stock Up"],
@@ -535,7 +535,7 @@ DECKS = [
         "slug": "azorius-theorist",
         "title": "Azorius Theorist Control",
         "colors": "WU · quirky control",
-        "why": "Jace-theoretic control with Countersculpt and The Theorist — oddball answers, not white aggro.",
+        "why": "Jace-theoretic control with Countersculpt and The Theorist - oddball answers, not white aggro.",
         "plan": "Answer cheaply, sculpt the stack, bury midrange under Theorist value and wraths.",
         "evidence": '<a href="https://aetherhub.com/Metagame/Standard-BO1/Deck/azorius-1442485/" target="_blank" rel="noopener">AetherHub Azorius sample</a>',
         "keys": ["The Theorist, Jace Beleren", "Countersculpt", "Jace's Machinations", "No More Lies", "Day of Judgment"],
@@ -588,7 +588,7 @@ def build_spotlight(style: str) -> str:
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Standard BO1 Offbeat — {EDITION} · Style {style.upper()} | mtg-guides</title>
+<title>Standard BO1 Offbeat - {EDITION} · Style {style.upper()} | mtg-guides</title>
 <meta name="description" content="Weekly Standard Best-of-One offbeat spotlight with Arena lists and Scryfall card images."/>
 <link rel="stylesheet" href="../../style.css"/>
 </head>
@@ -622,7 +622,7 @@ def build_spotlight(style: str) -> str:
   <section class="chapter sources" id="sources">
     <h2>Sources</h2>
     <ul>
-      <li>YouTube brewers (linked per deck) — use descriptions/lists; summarize takes.</li>
+      <li>YouTube brewers (linked per deck) - use descriptions/lists; summarize takes.</li>
       <li>Public meta: <a href="https://aetherhub.com/" target="_blank" rel="noopener">AetherHub</a>, MTGGoldfish / Untapped public pages, MTG Arena Zone.</li>
       <li>Community: <a href="https://www.reddit.com/r/spikes/" target="_blank" rel="noopener">r/spikes</a>, <a href="https://www.reddit.com/r/MagicArena/" target="_blank" rel="noopener">r/MagicArena</a>.</li>
     </ul>
@@ -694,7 +694,7 @@ def styles_index() -> str:
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Visual directions — mtg-guides</title>
+<title>Visual directions - mtg-guides</title>
 <style>
   body { margin: 0; background: #000; color: #e8eef5; font-family: system-ui, sans-serif; }
   main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
@@ -716,9 +716,9 @@ def styles_index() -> str:
 <body>
 <main>
   <h1>Visual directions</h1>
-  <p class="lede">Archived visual directions — not linked from the live site nav. The live site uses the notebook (charcoal default, cool toggle). <strong>D · Cinematic</strong> is kept as a reference for future sites. A–C and E–G remain as working previews.</p>
+  <p class="lede">Archived visual directions - not linked from the live site nav. The live site uses the notebook (charcoal default, cool toggle). <strong>D · Cinematic</strong> is kept as a reference for future sites. A–C and E–G remain as working previews.</p>
 
-  <h2 class="group">New — bold on black</h2>
+  <h2 class="group">New - bold on black</h2>
   <div class="grid four">
     <article class="hot">
       <h3>G · Notebook (charcoal · default)</h3>

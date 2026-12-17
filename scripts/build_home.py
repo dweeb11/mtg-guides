@@ -104,7 +104,7 @@ def build() -> str:
         (
             f'          <li><a href="{row.get("href") or ("./" + row.get("guide_slug", "") + "/")}">'
             f'{row.get("title") or row.get("set_code")}</a>'
-            f' · frozen {format_long_date(row["freeze_date"]) if row.get("freeze_date") else "—"}</li>'
+            f' · frozen {format_long_date(row["freeze_date"]) if row.get("freeze_date") else "n/a"}</li>'
         )
         for row in load_limited_archives()
     )
@@ -140,12 +140,12 @@ def build() -> str:
           <a class="home-link" href="{guide_href}">
             <span class="kicker">Limited · current</span>
             <strong>{set_name} · Draft &amp; Sealed</strong>
-            <span class="desc">Archetypes, sleeved keepers, and a cheat sheet graded from 17Lands.</span>
+            <span class="desc">Draft and Sealed strategy, color-pair chart, and a cheat sheet graded from 17Lands.</span>
           </a>
           <a class="home-link" href="{offbeat_href}">
             <span class="kicker">Standard BO1 · week of {edition}</span>
             <strong>Bo1 Off-Meta</strong>
-            <span class="desc">Abzan Superfriends · Temur Kona · Azorius Theorist — Arena lists included.</span>
+            <span class="desc">Abzan Superfriends · Temur Kona · Azorius Theorist. Arena lists included.</span>
           </a>
         </div>
       </section>

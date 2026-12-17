@@ -1,5 +1,5 @@
 /* Site notebook skin (charcoal default; cool via html[data-page="cool"]).
-   Hard black cover. Single right-hand page. Spine at the far left only —
+   Hard black cover. Single right-hand page. Spine at the far left only:
    never a vertical band through art/text/cards. Cool off-white is the toggle. */
 
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@500;600;700&display=swap");
@@ -46,7 +46,7 @@ a:hover { color: var(--set-2); }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 8px; z-index: 80; background: var(--set-1); color: #fff; padding: 6px 10px; }
 
-/* —— Cover → facing-page peek → spine → single right-hand page ——
+/* Cover → facing-page peek → spine → single right-hand page.
    No vertical rules through the page content. */
 .notebook {
   min-height: 100svh;
@@ -71,7 +71,7 @@ a:hover { color: var(--set-2); }
   box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.35);
   align-self: stretch;
 }
-/* Binding / spine — far left of the right page, not through content */
+/* Binding / spine: far left of the right page, not through content */
 .spine {
   flex: 0 0 var(--spine);
   background:
@@ -95,7 +95,7 @@ a:hover { color: var(--set-2); }
     0 18px 50px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
-/* Soft page lip next to spine only — stays in the margin, not over content */
+/* Soft page lip next to spine only: stays in the margin, not over content */
 .notebook-inner::before {
   content: "";
   position: absolute;
@@ -106,7 +106,7 @@ a:hover { color: var(--set-2); }
   z-index: 1;
 }
 .notebook-inner::after { display: none; content: none; }
-/* Bookmark ribbons — top-right page corner only; never over nav */
+/* Bookmark ribbons: top-right page corner only; never over nav */
 .bookmark {
   position: absolute;
   top: 0;
@@ -121,7 +121,7 @@ a:hover { color: var(--set-2); }
 }
 .bookmark.alt { right: 30px; background: var(--set-2); height: 40px; opacity: 0.9; }
 
-/* Washi tape — set-themed, sparse */
+/* Washi tape: set-themed, sparse */
 .washi {
   position: absolute;
   z-index: 4;
@@ -155,7 +155,7 @@ a:hover { color: var(--set-2); }
   padding: 20px clamp(16px, 3vw, 28px) 40px clamp(14px, 2.5vw, 22px);
 }
 
-/* Top toolbar on the page — pad right so nav clears the ribbon cluster */
+/* Top toolbar on the page: pad right so nav clears the ribbon cluster */
 .page-tools {
   position: relative;
   z-index: 8;
@@ -235,7 +235,7 @@ a:hover { color: var(--set-2); }
   color: var(--ink);
   background: color-mix(in srgb, var(--set-1) 22%, var(--page));
 }
-/* Dark | Light — under the header rule, small, right-aligned (not a nav button) */
+/* Dark | Light: under the header rule, small, right-aligned (not a nav button) */
 .page-tone {
   display: flex;
   justify-content: flex-end;
@@ -348,7 +348,7 @@ a:hover { color: var(--set-2); }
   font-size: 0.92rem;
 }
 
-/* Scannable cheat sheet — numbered blocks */
+/* Scannable cheat sheet: numbered blocks */
 .cheat-punch {
   display: grid;
   gap: 10px;
@@ -409,7 +409,7 @@ a:hover { color: var(--set-2); }
   line-height: 1;
 }
 
-/* —— Sleeved cards on the page —— */
+/* Card tiles: image sits on the page; caption below (no black sleeve shell) */
 .sleeve-row {
   display: flex;
   flex-wrap: wrap;
@@ -420,19 +420,16 @@ a:hover { color: var(--set-2); }
 }
 .sleeved {
   position: relative;
+  display: block;
   width: min(118px, 28vw);
   text-decoration: none;
   color: inherit;
-  /* sleeve shell */
-  background: var(--sleeve);
-  padding: 5px 5px 7px;
-  border-radius: 7px;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.12) inset,
-    0 8px 16px rgba(20, 30, 45, 0.22),
-    0 2px 4px rgba(0,0,0,0.18);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
   transform: rotate(var(--rot, -1.5deg));
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
   z-index: 1;
 }
 .sleeved:nth-child(2n) { --rot: 1.8deg; }
@@ -442,50 +439,31 @@ a:hover { color: var(--set-2); }
 .sleeved:hover, .sleeved:focus {
   transform: rotate(0deg) translateY(-8px) scale(1.04);
   z-index: 4;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.16) inset,
-    0 14px 28px rgba(20, 30, 45, 0.28);
 }
-/* set-colored sleeve lip */
-.sleeved::before {
-  content: "";
-  position: absolute;
-  left: 4px; right: 4px; top: 3px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--set-1), var(--set-2));
-  opacity: 0.85;
-  z-index: 2;
-}
-/* plastic sheen on sleeve (upper art area only) */
+.sleeved::before,
 .sleeved::after {
-  content: "";
-  position: absolute;
-  left: 5px; right: 5px; top: 8px;
-  height: 55%;
-  border-radius: 3px 3px 40% 40%;
-  background: linear-gradient(
-    125deg,
-    rgba(255,255,255,0.22) 0%,
-    rgba(255,255,255,0.05) 28%,
-    transparent 48%
-  );
-  pointer-events: none;
-  z-index: 3;
+  content: none;
+  display: none;
 }
 .sleeved img {
   width: 100%;
-  border-radius: 3px;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: 6.5% / 4.8%;
   display: block;
-  background: #000;
+  background: transparent;
+  box-shadow:
+    0 8px 16px rgba(20, 30, 45, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.18);
 }
 .sleeved .cap {
   display: block;
-  margin-top: 5px;
-  font-size: 10px;
+  margin-top: 6px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.2;
-  color: #d5dde6;
+  line-height: 1.25;
+  color: var(--ink);
   text-align: center;
   padding: 0 2px;
 }
@@ -517,6 +495,13 @@ a:hover { color: var(--set-2); }
   border: 1px solid var(--rule);
   border-radius: 2px;
 }
+.arch-panel[hidden],
+.arch-feature[hidden],
+.arch-slot[hidden],
+.arch-entry[hidden],
+.arch[hidden] {
+  display: none !important;
+}
 @media (min-width: 700px) {
   .arch-panel {
     grid-template-columns: 150px minmax(0, 1fr);
@@ -534,6 +519,8 @@ a:hover { color: var(--set-2); }
   margin-left: -18px;
 }
 .arch-panel .pops .sleeved:first-child { margin-left: 0; }
+/* Names already appear under Signposts; overlapping face captions collide. */
+.arch-panel .pops .sleeved .cap { display: none; }
 .arch-panel h3 {
   margin: 0 0 2px;
   font-size: 1rem;
@@ -593,32 +580,76 @@ a:hover { color: var(--set-2); }
 
 .face-row { display: none; } /* unused in G; sleeves instead */
 
-/* Live commons gallery — restyle as mini sleeved cards on the page */
+/* Live commons gallery: card image + caption below (no black caption box) */
 #live-color-tops .card-gallery,
 #live-color-tops .page-grid,
 #live-color-tops .specimen-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 10px;
-  align-items: flex-end;
+  gap: 14px 12px;
+  align-items: flex-start;
+}
+.card-tile,
+#live-color-tops .card-tile,
+#live-color-tops .specimen {
+  width: min(110px, 28vw);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transform: rotate(-1deg);
+}
+.card-tile:nth-child(2n),
+#live-color-tops .card-tile:nth-child(2n) {
+  transform: rotate(1.5deg);
 }
 #live-color-tops .card-face,
 #live-color-tops .specimen .card-face {
-  width: min(110px, 28vw);
-  background: var(--sleeve);
-  padding: 5px 5px 6px;
-  border-radius: 7px;
-  box-shadow: 0 8px 16px rgba(20, 30, 45, 0.2);
-  transform: rotate(-1deg);
+  display: block;
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
   text-decoration: none;
+  transform: none;
 }
-#live-color-tops .card-face:nth-child(2n) { transform: rotate(1.5deg); }
-#live-color-tops .card-face img { border-radius: 3px; }
-#live-color-tops .card-face span,
-#live-color-tops .card-face .sub,
-#live-color-tops .card-face .tag {
-  color: #c5d0dc;
+#live-color-tops .card-face img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  border-radius: 6.5% / 4.8%;
+  display: block;
+  background: transparent;
+  box-shadow:
+    0 8px 16px rgba(20, 30, 45, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.18);
+}
+.card-tile .cap,
+#live-color-tops .card-tile .cap,
+#live-color-tops .card-face .cap,
+#live-color-tops .card-tile .sub,
+#live-color-tops .card-tile .tag,
+#live-color-tops .specimen .tag {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  background: transparent;
+  padding: 0 2px;
+}
+.card-tile .sub,
+#live-color-tops .card-tile .sub,
+#live-color-tops .card-tile .tag,
+#live-color-tops .specimen .tag {
+  margin-top: 2px;
+  color: var(--mute);
   font-size: 10px;
+  font-weight: 500;
+  font-family: var(--mono);
 }
 
 .deck-cine {
@@ -680,6 +711,125 @@ th, td {
   border-bottom: 1px solid var(--rule);
 }
 th { font-size: 11px; color: var(--mute); font-weight: 600; }
+
+/* Limited format tabs (Draft / Sealed): in-page, not site nav */
+.format-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+.format-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--page) 88%, black);
+  color: var(--mute);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.format-tab:hover { color: var(--ink); border-color: var(--set-1); }
+.format-tab.active,
+.format-tab[aria-current="page"] {
+  border-color: var(--set-1);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--set-1) 14%, var(--page));
+}
+
+.section-head {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.section-head h2 { margin: 0 0 4px; }
+.section-head .deck { margin: 0; }
+.arch-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.arch-filters .filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.arch-filters .controls { margin: 0; }
+
+/* Color-pair win rate vs games scatter */
+.pair-chart-host { margin: 8px 0 4px; }
+.pair-scatter {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+.pair-scatter-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: color-mix(in srgb, var(--page) 92%, black);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.pair-scatter .axis {
+  stroke: var(--rule);
+  stroke-width: 1.25;
+}
+.pair-scatter .baseline {
+  stroke: var(--set-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  opacity: 0.9;
+}
+.pair-scatter .baseline-label,
+.pair-scatter .axis-title,
+.pair-scatter .tick {
+  fill: var(--mute);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.pair-scatter .axis-title { font-size: 14px; }
+.pair-scatter .pair-label {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .pair-scatter .baseline-label,
+  .pair-scatter .axis-title,
+  .pair-scatter .tick {
+    font-size: 15px;
+  }
+  .pair-scatter .axis-title { font-size: 16px; }
+  .pair-scatter .pair-label { font-size: 16px; }
+}
+.pair-scatter .pair-point { cursor: pointer; outline: none; }
+.pair-scatter .pair-point:focus .dot,
+.pair-scatter .pair-point:hover .dot {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.pair-tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 120px;
+  max-width: 200px;
+  padding: 8px 10px;
+  background: color-mix(in srgb, var(--page) 70%, black);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.35;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+.pair-tooltip strong { display: block; margin-bottom: 2px; }
 
 .checklist { display: grid; gap: 6px; }
 .check { display: flex; gap: 8px; color: var(--mute); font-size: 0.92rem; }
@@ -795,7 +945,7 @@ html.path-sealed [data-path="draft"] { display: none !important; }
 }
 
 
-/* —— Cool off-white page (toggle) —— */
+/* Cool off-white page (toggle) */
 html[data-page="cool"] {
   --page: #e4eaf1;
   --page-edge: #c5ced9;
@@ -820,10 +970,13 @@ html[data-page="cool"] .washi { mix-blend-mode: multiply; opacity: 0.85; }
 html[data-page="cool"] .page-tools button,
 html[data-page="cool"] .page-tools a.tool,
 html[data-page="cool"] .controls button,
+html[data-page="cool"] .format-tab,
 html[data-page="cool"] .cheat-punch .hit,
 html[data-page="cool"] .arch-panel,
 html[data-page="cool"] .deck-cine,
-html[data-page="cool"] .home-link {
+html[data-page="cool"] .home-link,
+html[data-page="cool"] .pair-scatter-svg,
+html[data-page="cool"] .pair-tooltip {
   background: color-mix(in srgb, var(--page) 70%, white);
 }
 html[data-page="cool"] .page-tone .tone-sep { color: var(--mute); }
@@ -837,7 +990,10 @@ html[data-page="cool"] .photo-clip .tape { mix-blend-mode: multiply; opacity: 0.
 html[data-page="cool"] .photo-clip .photo {
   box-shadow: 0 6px 18px rgba(20, 30, 45, 0.18);
 }
-html[data-page="cool"] .sleeved .cap { color: #d5dde6; }
+html[data-page="cool"] .sleeved .cap,
+html[data-page="cool"] .card-tile .cap {
+  color: var(--ink);
+}
 html[data-page="cool"] a { color: var(--set-1); }
 html[data-page="cool"] a:hover { color: var(--set-2); }
 

@@ -28,7 +28,7 @@ img { max-width: 100%; display: block; }
 }
 .skip:focus { left: var(--gutter); top: 8px; }
 
-/* —— Topbar —— */
+/* -  - Topbar -  - */
 .topbar {
   position: sticky; top: 0; z-index: 40;
   min-height: var(--topbar-h);
@@ -82,7 +82,7 @@ img { max-width: 100%; display: block; }
 }
 .icon-btn:hover, .ghost-btn:hover { background: var(--bg-soft); }
 
-/* —— Layout —— */
+/* -  - Layout -  - */
 .page { max-width: var(--max); margin: 0 auto; padding: 18px var(--gutter) 64px; min-width: 0; overflow-x: clip; }
 main { min-width: 0; }
 .arch-grid, .mech-grid, .primer-grid, .cheat-grid, .kpi-row { min-width: 0; }
@@ -102,7 +102,7 @@ main { min-width: 0; }
   .toc a { border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; padding: 6px 10px; flex: none; }
 }
 
-/* —— Hero / primer —— */
+/* -  - Hero / primer -  - */
 .hero {
   position: relative;
   padding: clamp(22px, 5vw, 40px) 0 8px;
@@ -172,7 +172,7 @@ main { min-width: 0; }
 }
 .data-banner strong { color: var(--ink); }
 
-/* —— Primer (cheat sheet) —— */
+/* -  - Primer (cheat sheet) -  - */
 .primer {
   margin: 22px 0 8px; padding: 18px;
   border: 1px solid var(--line-strong);
@@ -206,7 +206,7 @@ main { min-width: 0; }
 .primer-block li { margin: 0.3em 0; }
 .primer-block li strong { color: var(--ink); }
 
-/* —— TOC —— */
+/* -  - TOC -  - */
 .toc {
   position: sticky; top: calc(var(--topbar-h) + 12px); align-self: start;
   padding: 10px 0;
@@ -226,7 +226,7 @@ main { min-width: 0; }
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
-/* —— Sections —— */
+/* -  - Sections -  - */
 .section {
   margin-bottom: 22px; padding: 18px 18px 16px;
   border: 1px solid var(--line);
@@ -263,7 +263,7 @@ main { min-width: 0; }
 .callout.warn { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
 .callout.muted { border-left-color: var(--ink-mute); }
 
-/* —— Path / tabs / search —— */
+/* -  - Path / tabs / search -  - */
 .controls {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 6px;
 }
@@ -296,7 +296,7 @@ kbd {
 .pane { display: none; }
 .pane.active { display: block; }
 
-/* —— Mechanics —— */
+/* -  - Mechanics -  - */
 .mech-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
@@ -321,7 +321,7 @@ kbd {
   font-size: 12.5px; font-style: italic;
 }
 
-/* —— Archetype cards —— */
+/* -  - Archetype cards -  - */
 .arch-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
 }
@@ -362,7 +362,7 @@ kbd {
 .mana.R { background: var(--R); }
 .mana.G { background: var(--G); }
 
-/* —— Color top cards —— */
+/* -  - Color top cards -  - */
 .color-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .color-pane { display: none; }
 .color-pane.active { display: block; }
@@ -387,7 +387,7 @@ kbd {
   font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); text-align: right; white-space: nowrap;
 }
 
-/* —— Tables / traps / cheat —— */
+/* -  - Tables / traps / cheat -  - */
 .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
 th {
@@ -464,7 +464,7 @@ a.c:hover { color: #fff; }
 .path-draft [data-path="sealed"],
 .path-sealed [data-path="draft"] { opacity: 0.28; filter: grayscale(0.4); }
 
-/* —— Constructed / spotlight —— */
+/* -  - Constructed / spotlight -  - */
 .deck {
   border: 1px solid var(--line);
   border-radius: var(--radius);

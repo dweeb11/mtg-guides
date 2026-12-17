@@ -76,7 +76,7 @@ DECKS = [
         "slug": "temur-kona",
         "title": "Temur Kona Omniscience",
         "colors": "URG",
-        "why": "Kona cheats Omniscience into play — unfair, and it posts finishes.",
+        "why": "Kona cheats Omniscience into play: unfair, and it posts finishes.",
         "plan": "Kona → Omniscience → free spells.",
         "evidence": (
             '<a href="https://magicmeta.net/formats/standard/archetypes/temur-kona/decks/mindartis-2026-12-03-2" '
@@ -90,7 +90,7 @@ DECKS = [
         "slug": "azorius-theorist",
         "title": "Azorius Theorist Control",
         "colors": "WU",
-        "why": "Jace-theoretic control — Countersculpt and The Theorist, not white aggro.",
+        "why": "Jace-theoretic control: Countersculpt and The Theorist, not white aggro.",
         "plan": "Cheap answers → Theorist value → wraths.",
         "evidence": (
             '<a href="https://aetherhub.com/Metagame/Standard-BO1/Deck/azorius-1442485/" '
@@ -142,7 +142,7 @@ def build_edition() -> str:
 """
     return (
         notebook_head(
-            title=f"Standard BO1 Off-Meta — {EDITION} | mtg-guides",
+            title=f"Standard BO1 Off-Meta: {EDITION} | mtg-guides",
             description="Standard BO1 off-meta spotlight as a player's notebook.",
             depth=2,
             storage_key=f"std-offbeat-edition-{EDITION.replace('-', '')}",
@@ -161,7 +161,7 @@ def build_edition() -> str:
         )
         + lede(
             title="Bo1 Off-Meta",
-            stand="Three off-meta decks that still hold up in Best-of-One. Sleeved keepers with scribbled why-notes.",
+            stand="Three off-meta decks that still hold up in Best-of-One.",
             meta="Week of Dec 17, 2026 · Arena import lists · Scryfall-validated",
         )
         + decks
@@ -169,12 +169,12 @@ def build_edition() -> str:
       <section class="sheet sources" id="sources">
         <h2>Sources</h2>
         <ul>
-          <li>Adriano MTG — Abzan Lifegain Superfriends (Dec 9, 2026)</li>
-          <li>PowrDragn — Abzan Superfriends (Dec 15, 2026)</li>
-          <li>MtGDvd — Naya Superfriends 5–1 (Dec 16, 2026)</li>
-          <li>Mindartis — Temur Kona 6–2, Standard Challenge 16 (Dec 3, 2026)</li>
-          <li>AetherHub — Azorius BO1 metagame sample</li>
-          <li>Scryfall — Standard legality checks</li>
+          <li>Adriano MTG: Abzan Lifegain Superfriends (Dec 9, 2026)</li>
+          <li>PowrDragn: Abzan Superfriends (Dec 15, 2026)</li>
+          <li>MtGDvd: Naya Superfriends 5-1 (Dec 16, 2026)</li>
+          <li>Mindartis: Temur Kona 6-2, Standard Challenge 16 (Dec 3, 2026)</li>
+          <li>AetherHub: Azorius BO1 metagame sample</li>
+          <li>Scryfall: Standard legality checks</li>
         </ul>
       </section>
 """
@@ -185,7 +185,7 @@ def build_edition() -> str:
 def build_index() -> str:
     return (
         notebook_head(
-            title="Standard BO1 Off-Meta — editions | mtg-guides",
+            title="Standard BO1 Off-Meta: editions | mtg-guides",
             description="Weekly Standard Best-of-One off-meta spotlight editions.",
             depth=1,
             storage_key="std-offbeat-index",
@@ -198,13 +198,13 @@ def build_index() -> str:
         )
         + lede(
             title="Bo1 Off-Meta editions",
-            stand="A rotating spotlight of competitive-enough oddballs for Arena Best-of-One — with Arena import lists and sources.",
+            stand="A rotating spotlight of competitive-enough oddballs for Arena Best-of-One, with Arena import lists and sources.",
         )
         + f"""
       <section class="sheet">
         <h2>Editions</h2>
         <ul class="archive-list">
-          <li><a href="./{EDITION}/">Dec 17, 2026 — current</a> · Abzan Superfriends · Temur Kona · Azorius Theorist</li>
+          <li><a href="./{EDITION}/">Dec 17, 2026 (current)</a> · Abzan Superfriends · Temur Kona · Azorius Theorist</li>
         </ul>
       </section>
 """

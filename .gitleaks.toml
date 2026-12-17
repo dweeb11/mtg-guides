@@ -1,5 +1,5 @@
 # False-positive allowlist for mtg-guides.
-# Guide pages use data-storage-key for localStorage namespacing — not secrets.
+# Guide pages use data-storage-key for localStorage namespacing - not secrets.
 
 title = "mtg-guides"
 

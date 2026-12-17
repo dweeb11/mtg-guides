@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build docs/star-trek/index.html as the site notebook (charcoal default, cool toggle)."""
+"""Build Star Trek Limited hub + dedicated Draft and Sealed pages (notebook skin)."""
 
 from __future__ import annotations
 
@@ -21,7 +21,9 @@ from lib_notebook import (  # noqa: E402
     site_nav_links,
 )
 
-OUT = ROOT / "docs" / "star-trek" / "index.html"
+OUT_HUB = ROOT / "docs" / "star-trek" / "index.html"
+OUT_DRAFT = ROOT / "docs" / "star-trek" / "draft" / "index.html"
+OUT_SEALED = ROOT / "docs" / "star-trek" / "sealed" / "index.html"
 SUMMARY = json.loads((ROOT / "docs" / "data" / "trk" / "summary.json").read_text())
 META = SUMMARY["meta"]
 CM = load_cardmap("trk")
@@ -40,9 +42,9 @@ ARCHETYPES = [
     ("mid", "UR", "Scientists & Spells", "Noncreature spells and Spacecraft trigger Scientists.", "Spock, Always Your Friend", "Gray and Adira, Forever Joined", "spell payoffs"),
     ("mid control", "UG", "Strange New Worlds", "Differently named lands scale your payoffs.", "The Traveler", "D'Vana Tendi, Optimistic Ensign", "name your lands"),
     ("mid", "WB", "Borg Artifacts", "Artifact creatures go wide; sacrifice for the Collective.", "Locutus, the One Who Speaks", "Zero, Incorporeal Sensate", "artifacts"),
-    ("mid", "WU", "Spacecraft & Artificers", "Station big fliers and protect them.", "Hemmer, Fixing What Is Broken", "Constable Odo", "2–3 ships max"),
+    ("mid aggro", "WU", "Spacecraft & Artificers", "Station big fliers and protect them.", "Hemmer, Fixing What Is Broken", "Constable Odo", "2-3 ships max"),
     ("mid aggro", "WG", "Doctors & Counters", "Stack +1/+1 counters and turn sideways.", "Phlox, Unorthodox Doctor", "The Doctor, EMH", "counters"),
-    ("control", "UB", "Dilemma Control", "Modal spells plus dilemma payoffs — only when payoffs are real.", "Seven of Nine", "Lore, Positronic Provocateur", "don't force"),
+    ("control", "UB", "Dilemma Control", "Modal spells plus dilemma payoffs (only when payoffs are real).", "Seven of Nine", "Lore, Positronic Provocateur", "don't force"),
 ]
 
 REMOVAL = [
@@ -153,99 +155,37 @@ def traps_html() -> str:
     return "".join(bits)
 
 
-def build() -> str:
-    arches = "\n".join(arch_panel(*a) for a in ARCHETYPES)
-    path_extra = """
-          <button type="button" class="tab path-btn active" data-path="both">Both</button>
-          <button type="button" class="tab path-btn" data-path="draft">Draft</button>
-          <button type="button" class="tab path-btn" data-path="sealed">Sealed</button>
-"""
-    body = (
-        notebook_head(
-            title="Star Trek Limited — Draft & Sealed | mtg-guides",
-            description="Star Trek Limited tutor as a player's notebook — sleeved cards on a dotted page.",
-            depth=1,
-            storage_key="trk",
-            cardmap="../data/trk/cardmap.json",
-            summary="../data/trk/summary.json",
+def format_tabs(*, active: str, depth: int) -> str:
+    """In-guide Draft / Sealed tabs (not site nav). depth: 1 hub, 2 draft/sealed."""
+    if depth == 1:
+        hrefs = {"hub": "./", "draft": "./draft/", "sealed": "./sealed/"}
+    else:
+        hrefs = {"hub": "../", "draft": "../draft/", "sealed": "../sealed/"}
+    items = [
+        ("hub", "Limited", hrefs["hub"]),
+        ("draft", "Draft", hrefs["draft"]),
+        ("sealed", "Sealed", hrefs["sealed"]),
+    ]
+    links = []
+    for key, label, href in items:
+        cls = "format-tab active" if key == active else "format-tab"
+        aria = ' aria-current="page"' if key == active else ""
+        links.append(
+            f'<a class="{cls}" href="{html.escape(href)}"{aria}>{html.escape(label)}</a>'
         )
-        + notebook_open()
-        + page_tools(
-            depth=1,
-            section="Limited",
-            nav_html=site_nav_links(depth=1, extra_html=path_extra),
-        )
-        + photo_clip(
-            src=HERO_ART,
-            alt=f"Art from {HERO}",
-            caption=f"taped-in art_crop · {HERO} · Scryfall",
-        )
-        + lede(
-            title="Star Trek Limited notes",
-            stand="What a strong player would scribble before sitting down — keepers sleeved on the page, arrows where it matters.",
-            meta=f"{GAMES:,} games · baseline {BASELINE:.1f}% · data {GENERATED} · Premier Draft through Feb 2, 2027",
-        )
-        + f"""
-      <section class="sheet" id="primer">
-        <h2>Cheat sheet</h2>
-        <p class="deck">Read once. Then draft.</p>
-        <p class="note note-pin">red first — trust the lanes</p>
-        {cheat_hits()}
-        <p class="arrow-note"><span class="arr">↘</span> interaction I'd actually take</p>
-        {sleeve_row(REMOVAL)}
-        <p class="note note-pin">Planet duals earn their slot every time</p>
-      </section>
+    return (
+        '<nav class="format-tabs" aria-label="Limited format">'
+        + "".join(links)
+        + "</nav>"
+    )
 
-      <section class="sheet" id="overview">
-        <h2>Set read</h2>
-        <p class="deck">Build-up Limited. Red pairs punish hesitation. Cap Spacecraft at 2–3. Planet duals fix and feed Strange New Worlds.</p>
-      </section>
 
-      <section class="sheet" id="archetypes">
-        <h2>Archetype pages</h2>
-        <p class="deck">Two signature keepers per pair. Rates vs {BASELINE:.1f}% baseline.</p>
-        <div class="controls">
-          <button type="button" class="tab active" data-arch="all" onclick="filtArch('all')">All</button>
-          <button type="button" class="tab" data-arch="aggro" onclick="filtArch('aggro')">Aggro</button>
-          <button type="button" class="tab" data-arch="mid" onclick="filtArch('mid')">Mid</button>
-          <button type="button" class="tab" data-arch="control" onclick="filtArch('control')">Control</button>
-          <div class="search"><input id="q" placeholder="Find a pair…" autocomplete="off"/></div>
-        </div>
-        <div class="arch-stack">{arches}</div>
-        <div id="live-pair-wrs" style="margin-top:12px"></div>
-      </section>
-
-      <section class="sheet" id="cards">
-        <h2>Commons by color</h2>
-        <p class="deck">Live tops — tap a face to preview.</p>
-        <div id="live-color-tops" data-gallery="gallery"></div>
-      </section>
-
-      <section class="sheet" id="draft" data-path="draft">
-        <h2>Draft route</h2>
-        <p class="deck">Bombs → removal → efficient threats → fixers → signposts.</p>
-        <p class="note note-pin">cut the opposite lane hard in pack 2</p>
-      </section>
-
-      <section class="sheet" id="sealed" data-path="sealed">
-        <h2>Sealed checklist</h2>
-        <div class="checklist">
-          <label class="check"><input type="checkbox" data-key="s1"/> Removal / bombs counted</label>
-          <label class="check"><input type="checkbox" data-key="s2"/> 23/17 (or 24/16 with cyclers)</label>
-          <label class="check"><input type="checkbox" data-key="s3"/> Ships capped at 2–3</label>
-        </div>
-      </section>
-
-      <section class="sheet" id="traps">
-        <h2>Pass list</h2>
-        <p class="deck">Leave these for someone else's sleeve.</p>
-        {traps_html()}
-      </section>
-
+def sources_block() -> str:
+    return f"""
       <section class="sheet sources" id="sources">
         <h2>Sources</h2>
         <ul>
-          <li>Gavin Verhey — <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
+          <li>Gavin Verhey: <a href="https://magic.wizards.com/en/news/feature/trekking-through-design" target="_blank" rel="noopener">Trekking Through Design</a> (Oct 23, 2026).</li>
           <li><a href="https://www.17lands.com/" target="_blank" rel="noopener">17Lands</a> public ratings · <a href="https://scryfall.com/sets/trk" target="_blank" rel="noopener">Scryfall TRK</a>.</li>
           <li>NerdSnack / MTG Arena Zone archetype guides (summarize + link).</li>
           <li>Community: <a href="https://www.reddit.com/r/lrcast/" target="_blank" rel="noopener">r/lrcast</a>, <a href="https://www.reddit.com/r/magicTCG/" target="_blank" rel="noopener">r/magicTCG</a>.</li>
@@ -253,16 +193,252 @@ def build() -> str:
         <p style="color:var(--mute);font-size:12px">Researched Dec 17, 2026 · data <span id="data-stamp">{GENERATED}</span></p>
       </section>
 """
+
+
+def shared_data_attrs(depth: int) -> dict:
+    prefix = "../" * depth
+    return {
+        "cardmap": f"{prefix}data/trk/cardmap.json",
+        "summary": f"{prefix}data/trk/summary.json",
+    }
+
+
+def build_hub() -> str:
+    data = shared_data_attrs(1)
+    return (
+        notebook_head(
+            title="Star Trek Limited | Draft & Sealed | mtg-guides",
+            description="Star Trek Limited strategies for draft and sealed based on research.",
+            depth=1,
+            storage_key="trk",
+            cardmap=data["cardmap"],
+            summary=data["summary"],
+        )
+        + notebook_open()
+        + page_tools(
+            depth=1,
+            section="Limited",
+            nav_html=site_nav_links(depth=1),
+        )
+        + photo_clip(
+            src=HERO_ART,
+            alt=f"Art from {HERO}",
+            caption=f"taped-in art_crop · {HERO} · Scryfall",
+        )
+        + lede(
+            title="Star Trek Limited",
+            stand="Strategies for draft and sealed based on research.",
+            meta=f"{GAMES:,} games · baseline {BASELINE:.1f}% · data {GENERATED} · Premier Draft through Feb 2, 2027",
+        )
+        + format_tabs(active="hub", depth=1)
+        + f"""
+      <section class="sheet" id="primer">
+        <h2>Cheat sheet</h2>
+        <p class="note note-pin">red is dominant here.</p>
+        {cheat_hits()}
+        <p class="arrow-note"><span class="arr">↘</span> Strong interactions</p>
+        {sleeve_row(REMOVAL)}
+        <p class="note note-pin">Planet duals earn their slot every time</p>
+      </section>
+
+      <section class="sheet" id="overview">
+        <h2>Set read</h2>
+        <p class="deck">Red pairs punish hesitation. Cap Spacecraft at 2-3. Planet duals fix and feed Strange New Worlds.</p>
+        <p class="deck">For pick orders, signaling, and archetype pages, open <a href="./draft/">Draft</a>. For pool building, open <a href="./sealed/">Sealed</a>.</p>
+      </section>
+
+      <section class="sheet" id="pairs">
+        <h2>Color pairs</h2>
+        <p class="deck">Win rate vs. games played. Dashed line is the {BASELINE:.1f}% format baseline.</p>
+        <div id="live-pair-wrs" class="pair-chart-host"></div>
+      </section>
+
+      <section class="sheet" id="cards">
+        <h2>Top cards by color</h2>
+        <p class="deck">Top cards by win rate. Tap a card to preview.</p>
+        <div id="live-color-tops" data-gallery="gallery"></div>
+      </section>
+
+      <section class="sheet" id="traps">
+        <h2>Pass list</h2>
+        <p class="deck">Leave these for someone else.</p>
+        {traps_html()}
+      </section>
+"""
+        + sources_block()
         + notebook_close(depth=1)
     )
-    return body
+
+
+def build_draft() -> str:
+    arches = "\n".join(arch_panel(*a) for a in ARCHETYPES)
+    data = shared_data_attrs(2)
+    return (
+        notebook_head(
+            title="Star Trek Draft | mtg-guides",
+            description="Star Trek draft strategy: pick order, open lanes, signaling, and archetypes.",
+            depth=2,
+            storage_key="trk-draft",
+            cardmap=data["cardmap"],
+            summary=data["summary"],
+        )
+        + notebook_open()
+        + page_tools(
+            depth=2,
+            section="Limited",
+            nav_html=site_nav_links(depth=2),
+        )
+        + lede(
+            title="Star Trek Draft",
+            stand="Pick order, reading open lanes, and the archetype pages for Premier Draft.",
+            meta=f"Shared rankings live on the <a href=\"../\">Limited hub</a> · data {GENERATED}",
+        )
+        + format_tabs(active="draft", depth=2)
+        + f"""
+      <section class="sheet" id="draft">
+        <h2>Draft route</h2>
+        <p class="deck">Bombs → removal → efficient threats → fixers → signposts.</p>
+        <p class="note note-pin">cut the opposite lane hard in pack 2</p>
+        <div class="cheat-punch">
+          <div class="hit reveal">
+            <h3>Pack 1</h3>
+            <ul>
+              <li>Take clean interaction over speculative synergy.</li>
+              <li>Stay open; red is the default priority.</li>
+              <li>Planet duals are always playable.</li>
+            </ul>
+          </div>
+          <div class="hit reveal">
+            <h3>Reading lanes</h3>
+            <ul>
+              <li>BR / BG / RG coming back means stay.</li>
+              <li>If red dries up, pivot early rather than force.</li>
+              <li>UB needs real dilemma payoffs, not filler modals.</li>
+            </ul>
+          </div>
+          <div class="hit reveal">
+            <h3>Signaling</h3>
+            <ul>
+              <li>Passing premium red tells the table your lane.</li>
+              <li>Cut the opposite pair hard in pack 2.</li>
+              <li>Do not station every ship; cap Spacecraft at 2-3.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="deck">Card rankings and the color-pair chart stay on the <a href="../#pairs">Limited hub</a>.</p>
+      </section>
+
+      <section class="sheet" id="archetypes">
+        <div class="section-head">
+          <div>
+            <h2>Archetypes</h2>
+            <p class="deck">Two signature cards per pair. Rates vs {BASELINE:.1f}% baseline.</p>
+          </div>
+          <div class="arch-filters" role="group" aria-label="Filter archetypes">
+            <span class="filter-label">Filter archetypes:</span>
+            <div class="controls">
+              <button type="button" class="tab active" data-arch="all" onclick="filtArch('all')">All</button>
+              <button type="button" class="tab" data-arch="aggro" onclick="filtArch('aggro')">Aggro</button>
+              <button type="button" class="tab" data-arch="mid" onclick="filtArch('mid')">Mid</button>
+              <button type="button" class="tab" data-arch="control" onclick="filtArch('control')">Control</button>
+            </div>
+          </div>
+        </div>
+        <div class="search" style="margin:0 0 12px"><input id="q" placeholder="Find a pair…" autocomplete="off"/></div>
+        <div class="arch-stack">{arches}</div>
+      </section>
+"""
+        + sources_block()
+        + notebook_close(depth=2)
+    )
+
+
+def build_sealed() -> str:
+    data = shared_data_attrs(2)
+    return (
+        notebook_head(
+            title="Star Trek Sealed | mtg-guides",
+            description="Star Trek Sealed pool-building strategy: bombs, removal, fixing, and curve.",
+            depth=2,
+            storage_key="trk-sealed",
+            cardmap=data["cardmap"],
+            summary=data["summary"],
+        )
+        + notebook_open()
+        + page_tools(
+            depth=2,
+            section="Limited",
+            nav_html=site_nav_links(depth=2),
+        )
+        + lede(
+            title="Star Trek Sealed",
+            stand="Pool-building strategy for six-pack Sealed. Slower than Draft, still red-favored.",
+            meta=f"Shared rankings live on the <a href=\"../\">Limited hub</a> · data {GENERATED}",
+        )
+        + format_tabs(active="sealed", depth=2)
+        + f"""
+      <section class="sheet" id="sealed">
+        <h2>Pool building</h2>
+        <p class="deck">Sealed is slower than Draft. You still prefer red pairs, but you build from the pool you open, not from signals.</p>
+        <div class="cheat-punch">
+          <div class="hit reveal">
+            <h3>Evaluate the pool</h3>
+            <ul>
+              <li>Count bombs and clean removal first.</li>
+              <li>Mark Planet duals; they fix and feed Strange New Worlds.</li>
+              <li>Note Spacecraft density before you commit to ships.</li>
+            </ul>
+          </div>
+          <div class="hit reveal">
+            <h3>Pacing vs Draft</h3>
+            <ul>
+              <li>Games go longer; midrange value beats thin aggro more often.</li>
+              <li>Curve still matters: avoid a top-heavy pile of five-drops.</li>
+              <li>Splash only with real duals and single-pip payoffs.</li>
+            </ul>
+          </div>
+          <div class="hit reveal">
+            <h3>Spacecraft &amp; fixing</h3>
+            <ul>
+              <li>Cap Spacecraft at 2-3 playables.</li>
+              <li>Planet duals earn their slot every time.</li>
+              <li>Do not splash double-pips for a mediocre rare.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="checklist">
+        <h2>Pool checks</h2>
+        <p class="deck">Work through these before you lock the 40.</p>
+        <div class="checklist">
+          <label class="check"><input type="checkbox" data-key="s1"/> Removal and bombs counted (aim for enough answers to the bomb density you opened)</label>
+          <label class="check"><input type="checkbox" data-key="s2"/> Manabase set (23/17, or 24/16 with cyclers / dual density)</label>
+          <label class="check"><input type="checkbox" data-key="s3"/> Spacecraft capped at 2-3; rest cut for curve</label>
+          <label class="check"><input type="checkbox" data-key="s4"/> Splashes need Planet duals and mostly single-pip cards</label>
+          <label class="check"><input type="checkbox" data-key="s5"/> Curve checked: enough two- and three-drops for Sealed pace</label>
+        </div>
+        <p class="deck" style="margin-top:14px">Card rankings and the color-pair chart stay on the <a href="../#pairs">Limited hub</a>. Draft lane-reading does not apply here.</p>
+      </section>
+"""
+        + sources_block()
+        + notebook_close(depth=2)
+    )
 
 
 def main() -> None:
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    text = build()
-    OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")
+    OUT_HUB.parent.mkdir(parents=True, exist_ok=True)
+    OUT_DRAFT.parent.mkdir(parents=True, exist_ok=True)
+    OUT_SEALED.parent.mkdir(parents=True, exist_ok=True)
+    hub = build_hub()
+    draft = build_draft()
+    sealed = build_sealed()
+    OUT_HUB.write_text(hub, encoding="utf-8")
+    OUT_DRAFT.write_text(draft, encoding="utf-8")
+    OUT_SEALED.write_text(sealed, encoding="utf-8")
+    print(f"wrote {OUT_HUB.relative_to(ROOT)} ({OUT_HUB.stat().st_size} bytes)")
+    print(f"wrote {OUT_DRAFT.relative_to(ROOT)} ({OUT_DRAFT.stat().st_size} bytes)")
+    print(f"wrote {OUT_SEALED.relative_to(ROOT)} ({OUT_SEALED.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
