@@ -184,6 +184,16 @@ a:hover { color: var(--set-2); }
   text-decoration: none;
 }
 .page-tools .brand:hover { color: var(--set-1); }
+.page-tools .brand-sep {
+  display: inline-block;
+  margin: 0 0.65em;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--mute);
+  text-transform: none;
+  flex: 0 0 auto;
+}
 .page-tools .brand-section {
   font-weight: 600;
   font-size: 12px;
