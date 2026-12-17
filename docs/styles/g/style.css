@@ -106,19 +106,20 @@ a:hover { color: var(--set-2); }
   z-index: 1;
 }
 .notebook-inner::after { display: none; content: none; }
-/* Bookmark ribbon — set color */
+/* Bookmark ribbons — top-right page corner only; never over nav */
 .bookmark {
   position: absolute;
   top: 0;
-  right: 72px;
-  width: 18px;
-  height: 56px;
+  right: 10px;
+  width: 16px;
+  height: 52px;
   background: var(--set-1);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
-  z-index: 7;
+  z-index: 3;
+  pointer-events: none;
   box-shadow: 1px 2px 4px rgba(0,0,0,0.25);
 }
-.bookmark.alt { right: 96px; background: var(--set-2); height: 44px; opacity: 0.9; }
+.bookmark.alt { right: 30px; background: var(--set-2); height: 40px; opacity: 0.9; }
 
 /* Washi tape — set-themed, sparse */
 .washi {
@@ -142,7 +143,8 @@ a:hover { color: var(--set-2); }
   box-shadow: 0 1px 2px rgba(0,0,0,0.25);
 }
 .washi-b {
-  top: 48px; right: 120px; width: 88px;
+  /* Below the tools row so it never sits under nav labels */
+  top: 72px; right: 88px; width: 88px;
   background: color-mix(in srgb, var(--set-2) 50%, white);
   transform: rotate(3deg);
 }
@@ -153,14 +155,16 @@ a:hover { color: var(--set-2); }
   padding: 20px clamp(16px, 3vw, 28px) 40px clamp(14px, 2.5vw, 22px);
 }
 
-/* Top toolbar on the page */
+/* Top toolbar on the page — pad right so nav clears the ribbon cluster */
 .page-tools {
+  position: relative;
+  z-index: 8;
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   margin: 0 0 18px;
-  padding-bottom: 10px;
+  padding: 0 64px 10px 0;
   border-bottom: 1px solid var(--rule);
 }
 .page-tools .brand {
@@ -659,8 +663,9 @@ html.path-sealed [data-path="draft"] { display: none !important; }
   .notebook { padding: 5px; }
   .facing-edge { flex-basis: 5px; }
   .spine { flex-basis: 6px; }
-  .bookmark { right: 28px; width: 14px; height: 40px; }
-  .bookmark.alt { right: 46px; }
+  .bookmark { right: 6px; width: 12px; height: 36px; }
+  .bookmark.alt { right: 22px; height: 30px; }
+  .page-tools { padding-right: 40px; }
   .washi-a, .washi-b { display: none; }
   .page-pad { padding: 14px 12px 28px 12px; }
   .sleeved { width: min(104px, 42vw); }
