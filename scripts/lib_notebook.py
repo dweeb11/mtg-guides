@@ -232,8 +232,11 @@ def site_brand(*, depth: int, section: str | None = None) -> str:
     home = home_href(depth)
     lockup = f'<a class="brand" href="{html.escape(home)}">MTG Guides</a>'
     if section:
+        # Dash + spaces live outside the home link; padded sep so letter-spacing
+        # cannot collapse the air around the hyphen.
         lockup += (
-            f'<span class="brand-section"> - {html.escape(section)}</span>'
+            '<span class="brand-sep" aria-hidden="true">-</span>'
+            f'<span class="brand-section">{html.escape(section)}</span>'
         )
     return f'<span class="brand-lockup">{lockup}</span>'
 
