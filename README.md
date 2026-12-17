@@ -1,6 +1,6 @@
 # mtg-guides
 
-Clickable, printable strategy guides for Magic: The Gathering — a personal set tutor that stays current as public data arrives.
+Clickable, printable strategy guides for Magic: The Gathering - a personal set tutor that stays current as public data arrives.
 
 **→ [dweeb11.github.io/mtg-guides](https://dweeb11.github.io/mtg-guides/)**
 
@@ -14,7 +14,7 @@ Clickable, printable strategy guides for Magic: The Gathering — a personal set
 
 The live site is the **notebook** (charcoal page by default, cool off-white toggle). Older visual directions A–G (including cinematic D) are kept under `docs/archive/styles/` for reference and are not linked from the site nav.
 
-These are **not** a stats dashboard. Each Limited guide is the ten-minute set tutor with real Scryfall card faces. The Standard spotlight chases oddball decks that still hold up in Best-of-One — especially control and superfriends.
+These are **not** a stats dashboard. Each Limited guide is the ten-minute set tutor with real Scryfall card faces. The Standard spotlight chases oddball decks that still hold up in Best-of-One - especially control and superfriends.
 ## What’s automated vs agent-run
 
 | Step | Who | What |
@@ -24,7 +24,7 @@ These are **not** a stats dashboard. Each Limited guide is the ten-minute set tu
 | Strategy prose | Agent | Mechanics, archetypes, traps, cheat sheet, podcast/article summaries (cite only) |
 | Weekly re-grade | Agent + refreshed JSON | Re-read tiers vs new data; update prose where the numbers overturn advice |
 | Off-Meta spotlight picks | Agent | Choose 3–4 off-meta decks, write evidence, write fun/plan notes, commit a dated edition |
-| Design | Notebook skin | `docs/assets/notebook.css` — charcoal default, cool page toggle; archives under `docs/archive/styles/` |
+| Design | Notebook skin | `docs/assets/notebook.css` - charcoal default, cool page toggle; archives under `docs/archive/styles/` |
 
 No secrets in the repo. No LLM or paid API keys required in CI. Optional LLM tooling for agents is documented in the skill only.
 
@@ -55,7 +55,9 @@ docs/
   archive/styles/            # A–G visual previews (unlisted)
   data/trk/                  # versioned Limited JSON (committed)
   data/standard/<date>/      # Arena decklists + cardmap for spotlights
-  star-trek/                 # current Limited tutor
+  star-trek/                 # Limited hub (rankings, scatter, traps)
+  star-trek/draft/           # Draft strategy + archetypes
+  star-trek/sealed/          # Sealed pool-building
   standard-bo1-offbeat/      # weekly edition index + dated editions
   fracture/ hobbit/ …        # archives (notebook chrome)
 scripts/

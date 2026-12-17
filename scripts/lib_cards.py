@@ -36,7 +36,7 @@ def card_face(
     label: str | None = None,
     extra_class: str = "",
 ) -> str:
-    """Full card face (normal) or art_crop for heroes — never crop normal faces in CSS."""
+    """Full card face (normal) or art_crop for heroes - never crop normal faces in CSS."""
     meta = cardmap.get(name) or {}
     uri = meta.get("uri") or f"https://scryfall.com/search?q={html.escape(name)}"
     if size == "art_crop":

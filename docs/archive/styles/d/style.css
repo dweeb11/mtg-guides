@@ -1,4 +1,4 @@
-/* D — Cinematic set-reveal on hard black.
+/* D - Cinematic set-reveal on hard black.
    Huge art, scroll storytelling, sparse text. Trek command type. */
 
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap");
@@ -65,7 +65,7 @@ a:hover { color: var(--gold); }
 }
 .cine-nav button.active { border-color: var(--cyan); color: var(--cyan); }
 
-/* Full-viewport hero — dramatic crop, credit BELOW art never overlaid */
+/* Full-viewport hero - dramatic crop, credit BELOW art never overlaid */
 .cine-hero {
   position: relative;
   min-height: 100svh;

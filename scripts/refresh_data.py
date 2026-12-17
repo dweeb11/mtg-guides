@@ -76,7 +76,7 @@ def http_get_json(url: str, *, retries: int = 4) -> Any:
                 time.sleep(2 ** attempt)
                 continue
             raise
-        except Exception as exc:  # noqa: BLE001 — surface network errors to caller
+        except Exception as exc:  # noqa: BLE001 - surface network errors to caller
             last_err = exc
             if attempt < retries - 1:
                 time.sleep(2 ** attempt)
@@ -181,7 +181,7 @@ def pick_grade_metric(row: dict[str, Any]) -> tuple[float | None, int | None, st
 
     17Lands often publishes ever_drawn_win_rate only for high-sample commons.
     Uncommons/rares still get deck win_rate (win_rate) once game_count clears
-    the threshold — label the metric so guides can show it honestly.
+    the threshold - label the metric so guides can show it honestly.
     """
     gih = row.get("ever_drawn_win_rate")
     gih_n = row.get("ever_drawn_game_count")

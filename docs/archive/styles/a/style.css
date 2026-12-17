@@ -1,4 +1,4 @@
-/* Direction A — Magazine / editorial feature
+/* Direction A - Magazine / editorial feature
    Big set art, strong serif, reading layout. Light paper, not a dashboard. */
 
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap");
@@ -41,7 +41,7 @@ a:hover { color: var(--accent); }
 }
 .skip:focus { left: var(--gutter); top: 8px; z-index: 50; }
 
-/* Masthead — editorial, not app chrome */
+/* Masthead - editorial, not app chrome */
 .masthead {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: 16px; flex-wrap: wrap;
@@ -62,7 +62,7 @@ a:hover { color: var(--accent); }
 .masthead nav a { color: var(--ink-soft); text-decoration: none; }
 .masthead nav a:hover { color: var(--accent); }
 
-/* Full-bleed hero with art_crop — credit line stays below, never overlaid */
+/* Full-bleed hero with art_crop - credit line stays below, never overlaid */
 .feature-hero {
   position: relative;
   margin: 0;
@@ -183,7 +183,7 @@ a:hover { color: var(--accent); }
 .chapter .prose p { margin: 0 0 1em; }
 .chapter .prose ul, .chapter .prose ol { padding-left: 1.2em; margin: 0 0 1em; }
 
-/* Pull-quote style note — not a glowing callout box */
+/* Pull-quote style note - not a glowing callout box */
 .pull {
   margin: 28px 0;
   padding: 0 0 0 18px;
@@ -410,7 +410,7 @@ th { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); font-wei
 }
 .copy-btn.copied { background: var(--accent); border-color: var(--accent); }
 
-/* Hover / tap preview — full normal face, never cropped */
+/* Hover / tap preview - full normal face, never cropped */
 #prev {
   display: none;
   position: fixed;

@@ -49,7 +49,7 @@
   });
 
   window.filtArch = function (tag) {
-    $$(".arch-feature, .arch-slot, .arch-entry, .arch[data-tags]").forEach((el) => {
+    $$(".arch-feature, .arch-slot, .arch-entry, .arch-panel, .arch[data-tags]").forEach((el) => {
       if (tag === "all") {
         el.hidden = false;
         return;
@@ -57,7 +57,7 @@
       const tags = (el.dataset.tags || "").split(/\s+/);
       el.hidden = !tags.includes(tag);
     });
-    $$(".controls .tab[data-arch], .controls button[data-arch]").forEach((b) => {
+    $$(".controls .tab[data-arch], .controls button[data-arch], .arch-filters button[data-arch]").forEach((b) => {
       b.classList.toggle("active", b.dataset.arch === tag);
     });
   };
@@ -130,7 +130,7 @@
     saveProg({});
   };
 
-  /* —— Scryfall normal-face hover / tap preview (never crop the face) —— */
+  /* Scryfall normal-face hover / tap preview (never crop the face) */
   let cardmap = {};
   const prev = document.createElement("div");
   prev.id = "prev";
@@ -283,8 +283,8 @@
         const grid = document.createElement("div");
         grid.className = mode === "specimen" ? "specimen-grid" : "card-gallery page-grid";
         rows.slice(0, 12).forEach((row) => {
-          const wrap = document.createElement(mode === "specimen" ? "div" : "div");
-          if (mode === "specimen") wrap.className = "specimen";
+          const wrap = document.createElement("div");
+          wrap.className = mode === "specimen" ? "specimen card-tile" : "card-tile";
           const a = document.createElement("a");
           a.className = "card-face";
           a.href = row.scryfall_uri || "#";
@@ -301,16 +301,17 @@
           img.decoding = "async";
           img.width = 244;
           img.height = 340;
+          a.appendChild(img);
           const span = document.createElement("span");
+          span.className = "cap";
           span.textContent = row.name;
           const sub = document.createElement("div");
           sub.className = mode === "specimen" ? "tag" : "sub";
           const wr = row.win_rate != null ? row.win_rate : row.ever_drawn_win_rate;
           sub.textContent = `${row.tier || "?"} · ${pct(wr)}`;
-          a.appendChild(img);
-          a.appendChild(span);
-          a.appendChild(sub);
           wrap.appendChild(a);
+          wrap.appendChild(span);
+          wrap.appendChild(sub);
           grid.appendChild(wrap);
         });
         pane.appendChild(grid);
@@ -328,17 +329,251 @@
     enhanceCards();
   }
 
+  const PAIR_COLORS = {
+    WU: "#6ea8d8",
+    UB: "#5b6ea8",
+    BR: "#c45a48",
+    RG: "#c4922e",
+    WG: "#5a9a5a",
+    WB: "#a898b8",
+    UR: "#d07050",
+    BG: "#4a7a58",
+    WR: "#d4a060",
+    RW: "#d4a060",
+    UG: "#4a9aaa",
+    GU: "#4a9aaa",
+    GW: "#5a9a5a",
+  };
+
+  function pairShort(colors) {
+    const raw = String(colors || "").toUpperCase().replace(/[^WUBRG]/g, "");
+    if (raw === "RW") return "WR";
+    if (raw === "GU") return "UG";
+    if (raw === "GW") return "WG";
+    return raw;
+  }
+
   function renderPairs(host, pairs, baseline) {
-    const table = document.createElement("div");
-    table.className = "table-wrap";
-    const rows = pairs
-      .map((p) => {
-        return `<tr><td>${p.colors}</td><td>${p.name || ""}</td><td>${pct(p.win_rate)}</td><td>${Number(p.games).toLocaleString()}</td></tr>`;
-      })
-      .join("");
-    table.innerHTML = `<table><thead><tr><th>Pair</th><th>Theme</th><th>Win rate</th><th>Games</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const usable = (pairs || []).filter((p) => p && p.games > 0 && p.win_rate != null);
     host.innerHTML = "";
-    host.appendChild(table);
+    if (!usable.length) return;
+
+    const games = usable.map((p) => Number(p.games) || 0);
+    const rates = usable.map((p) => Number(p.win_rate) * 100);
+    const minG = Math.min(...games);
+    const maxG = Math.max(...games);
+    const minR = Math.min(...rates);
+    const maxR = Math.max(...rates);
+    const padG = Math.max(800, (maxG - minG) * 0.08);
+    const padR = Math.max(0.6, (maxR - minR) * 0.18);
+    const x0 = Math.max(0, minG - padG);
+    const x1 = maxG + padG;
+    const y0 = minR - padR;
+    const y1 = maxR + padR;
+    const basePct = baseline != null ? Number(baseline) * 100 : null;
+
+    const W = 640;
+    const H = 360;
+    const ml = 48;
+    const mr = 18;
+    const mt = 22;
+    const mb = 42;
+    const iw = W - ml - mr;
+    const ih = H - mt - mb;
+
+    function xScale(g) {
+      return ml + ((g - x0) / (x1 - x0 || 1)) * iw;
+    }
+    function yScale(r) {
+      return mt + ((y1 - r) / (y1 - y0 || 1)) * ih;
+    }
+
+    const points = usable.map((p) => {
+      const short = pairShort(p.colors);
+      const g = Number(p.games) || 0;
+      const r = Number(p.win_rate) * 100;
+      return {
+        short,
+        name: p.name || short,
+        games: g,
+        rate: r,
+        x: xScale(g),
+        y: yScale(r),
+        color: PAIR_COLORS[short] || PAIR_COLORS[String(p.colors || "").toUpperCase()] || "var(--set-1)",
+      };
+    });
+
+    // Nudge labels so they do not sit on top of each other.
+    const labels = points.map((pt) => ({ ...pt, lx: pt.x + 10, ly: pt.y - 8 }));
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < labels.length; i++) {
+        for (let j = i + 1; j < labels.length; j++) {
+          const a = labels[i];
+          const b = labels[j];
+          const dx = a.lx - b.lx;
+          const dy = a.ly - b.ly;
+          if (Math.abs(dx) < 28 && Math.abs(dy) < 14) {
+            const push = dy >= 0 ? 7 : -7;
+            a.ly -= push;
+            b.ly += push;
+          }
+        }
+        labels[i].lx = Math.min(W - 28, Math.max(ml + 8, labels[i].lx));
+        labels[i].ly = Math.min(H - mb + 4, Math.max(mt + 8, labels[i].ly));
+      }
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "pair-scatter";
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute(
+      "aria-label",
+      `Color pair win rate versus games played. Baseline ${basePct != null ? basePct.toFixed(1) + "%" : "n/a"}.`
+    );
+    svg.classList.add("pair-scatter-svg");
+
+    function el(name, attrs, text) {
+      const node = document.createElementNS(svgNS, name);
+      Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    // Axes
+    svg.appendChild(
+      el("line", {
+        x1: ml,
+        y1: mt + ih,
+        x2: ml + iw,
+        y2: mt + ih,
+        class: "axis",
+      })
+    );
+    svg.appendChild(
+      el("line", {
+        x1: ml,
+        y1: mt,
+        x2: ml,
+        y2: mt + ih,
+        class: "axis",
+      })
+    );
+
+    // Baseline
+    if (basePct != null && basePct >= y0 && basePct <= y1) {
+      const by = yScale(basePct);
+      svg.appendChild(
+        el("line", {
+          x1: ml,
+          y1: by,
+          x2: ml + iw,
+          y2: by,
+          class: "baseline",
+        })
+      );
+      svg.appendChild(
+        el(
+          "text",
+          { x: ml + iw - 4, y: by - 6, class: "baseline-label", "text-anchor": "end" },
+          `Baseline ${basePct.toFixed(1)}%`
+        )
+      );
+    }
+
+    // Axis labels
+    svg.appendChild(
+      el("text", { x: ml + iw / 2, y: H - 8, class: "axis-title", "text-anchor": "middle" }, "Games played")
+    );
+    svg.appendChild(
+      el(
+        "text",
+        {
+          x: 14,
+          y: mt + ih / 2,
+          class: "axis-title",
+          "text-anchor": "middle",
+          transform: `rotate(-90 14 ${mt + ih / 2})`,
+        },
+        "Win rate"
+      )
+    );
+
+    // Tick labels (min/max)
+    svg.appendChild(
+      el("text", { x: ml, y: mt + ih + 16, class: "tick", "text-anchor": "start" }, Math.round(x0).toLocaleString())
+    );
+    svg.appendChild(
+      el(
+        "text",
+        { x: ml + iw, y: mt + ih + 16, class: "tick", "text-anchor": "end" },
+        Math.round(x1).toLocaleString()
+      )
+    );
+    svg.appendChild(el("text", { x: ml - 8, y: mt + 4, class: "tick", "text-anchor": "end" }, y1.toFixed(1) + "%"));
+    svg.appendChild(
+      el("text", { x: ml - 8, y: mt + ih, class: "tick", "text-anchor": "end" }, y0.toFixed(1) + "%")
+    );
+
+    const tip = document.createElement("div");
+    tip.className = "pair-tooltip";
+    tip.hidden = true;
+
+    function showTip(pt, evt) {
+      tip.hidden = false;
+      tip.innerHTML =
+        `<strong>${pt.name}</strong><br/>` +
+        `${pt.rate.toFixed(1)}% win rate<br/>` +
+        `${pt.games.toLocaleString()} games`;
+      const rect = wrap.getBoundingClientRect();
+      const tx = (evt.clientX || 0) - rect.left + 12;
+      const ty = (evt.clientY || 0) - rect.top + 12;
+      tip.style.left = Math.min(tx, rect.width - 160) + "px";
+      tip.style.top = Math.min(ty, rect.height - 72) + "px";
+    }
+    function hideTip() {
+      tip.hidden = true;
+    }
+
+    labels.forEach((pt) => {
+      const g = el("g", { class: "pair-point", tabindex: "0", role: "img" });
+      g.setAttribute(
+        "aria-label",
+        `${pt.name}: ${pt.rate.toFixed(1)} percent win rate, ${pt.games.toLocaleString()} games`
+      );
+      const dot = el("circle", {
+        cx: pt.x,
+        cy: pt.y,
+        r: 7,
+        fill: pt.color,
+        class: "dot",
+      });
+      const label = el(
+        "text",
+        { x: pt.lx, y: pt.ly, class: "pair-label", fill: pt.color },
+        pt.short
+      );
+      g.appendChild(dot);
+      g.appendChild(label);
+      g.addEventListener("mouseenter", (e) => showTip(pt, e));
+      g.addEventListener("mousemove", (e) => showTip(pt, e));
+      g.addEventListener("mouseleave", hideTip);
+      g.addEventListener("focus", (e) => {
+        const rect = wrap.getBoundingClientRect();
+        showTip(pt, { clientX: rect.left + pt.x, clientY: rect.top + pt.y });
+      });
+      g.addEventListener("blur", hideTip);
+      g.addEventListener("click", (e) => showTip(pt, e));
+      svg.appendChild(g);
+    });
+
+    wrap.appendChild(svg);
+    wrap.appendChild(tip);
+    wrap.addEventListener("mouseleave", hideTip);
+    host.appendChild(wrap);
   }
 
   if (summaryUrl) {

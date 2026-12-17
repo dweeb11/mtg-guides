@@ -2,7 +2,7 @@ name: Refresh Limited data
 
 on:
   schedule:
-    # Weekly Monday 14:00 UTC — after weekend Arena volume lands.
+    # Weekly Monday 14:00 UTC: after weekend Arena volume lands.
     - cron: "0 14 * * 1"
   workflow_dispatch:
     inputs:
