@@ -55,8 +55,6 @@ def notebook_open() -> str:
     <div class="notebook-inner">
     <div class="bookmark" aria-hidden="true"></div>
     <div class="bookmark alt" aria-hidden="true"></div>
-    <div class="washi washi-a" aria-hidden="true"></div>
-    <div class="washi washi-b" aria-hidden="true"></div>
     <div class="page-pad" id="main">
 """
 
