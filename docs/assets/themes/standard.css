@@ -1,0 +1,29 @@
+/* Standard BO1 offbeat spotlight — cool slate + signal amber (not purple, not cream). */
+
+:root {
+  --bg: #0a0e14;
+  --bg-elev: #121820;
+  --bg-soft: #1a222e;
+  --ink: #e7ecf3;
+  --ink-dim: #a7b3c4;
+  --ink-mute: #6d7a8c;
+  --line: rgba(231, 236, 243, 0.12);
+  --line-strong: rgba(231, 236, 243, 0.22);
+  --accent: #5ec4a8;
+  --accent-2: #e6b35a;
+  --accent-ink: #06110e;
+  --danger: #e87a68;
+  --ok: #7dce8a;
+
+  --font-display: "Syne", "Avenir Next", sans-serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 0% -10%, rgba(94, 196, 168, 0.14), transparent 55%),
+    radial-gradient(700px 400px at 100% 0%, rgba(230, 179, 90, 0.10), transparent 50%),
+    linear-gradient(180deg, #0f141c, #0a0e14 50%);
+  background-attachment: fixed;
+}

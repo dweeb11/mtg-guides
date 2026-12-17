@@ -1,0 +1,50 @@
+/* mtg-guides design tokens — shared across guides.
+   Landing page (docs/index.html) keeps critterhaus-design; guides import this. */
+
+:root {
+  /* Structural (overridden per-set theme) */
+  --bg: #0c1118;
+  --bg-elev: #121a24;
+  --bg-soft: #182231;
+  --ink: #e8eef6;
+  --ink-dim: #a8b4c4;
+  --ink-mute: #6e7c8f;
+  --line: rgba(232, 238, 246, 0.12);
+  --line-strong: rgba(232, 238, 246, 0.22);
+  --accent: #3ecfbf;
+  --accent-2: #f0c75e;
+  --accent-ink: #071014;
+  --danger: #e87461;
+  --ok: #7dce8a;
+
+  --font-display: "Syne", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --max: 1120px;
+  --gutter: clamp(16px, 4vw, 28px);
+  --topbar-h: 56px;
+
+  --W: #f0e6b8;
+  --U: #7fb6d6;
+  --B: #9a8aa0;
+  --R: #e07a5a;
+  --G: #7ab07a;
+
+  --tier-S: #3ecfbf;
+  --tier-A: #f0c75e;
+  --tier-B: #a8b4c4;
+  --tier-C: #6e7c8f;
+  --tier-unrated: #4a5564;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

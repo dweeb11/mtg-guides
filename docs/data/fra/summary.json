@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "generated_at": "2026-12-17T08:12:00Z",
+    "set": {
+      "code": "FRA",
+      "name": "Reality Fracture",
+      "slug": "reality-fracture",
+      "released_at": "2026-10-02",
+      "scryfall_uri": "https://scryfall.com/sets/fra",
+      "card_count_scryfall": 461,
+      "unique_cards_fetched": 285
+    },
+    "format": "PremierDraft",
+    "window": {
+      "start_date": null,
+      "end_date": null,
+      "note": "Omitting start/end uses 17Lands default window for the expansion."
+    },
+    "baseline": {
+      "win_rate": 0.5447350316877919,
+      "wins": 522597,
+      "games": 959360,
+      "explanation": "17Lands users win more than 50%; compare cards and pairs to this baseline, not coin-flip. A card at baseline is average."
+    },
+    "grading": {
+      "metric_primary": "ever_drawn_win_rate",
+      "metric_fallback": "win_rate",
+      "metric_label": "GIH win rate when published; else deck win rate",
+      "min_games": 500,
+      "tiers": {
+        "S": ">= baseline + 3.5pp",
+        "A": ">= baseline + 1.5pp",
+        "B": ">= baseline - 0.5pp",
+        "C": "< baseline - 0.5pp",
+        "unrated": "< 500 games on the chosen metric, or null rate"
+      }
+    },
+    "sources": {
+      "scryfall": {
+        "set_api": "https://api.scryfall.com/sets/fra",
+        "cards_query": "e:fra unique:cards",
+        "docs": "https://scryfall.com/docs/api"
+      },
+      "seventeenlands": {
+        "card_ratings": "https://www.17lands.com/card_ratings/data",
+        "color_ratings": "https://www.17lands.com/color_ratings/data",
+        "site": "https://www.17lands.com/",
+        "attribution": "Win-rate data © 17Lands. Not affiliated with 17Lands."
+      }
+    },
+    "counts": {
+      "cards": 295,
+      "graded": 0,
+      "provisional_or_unrated": 295
+    },
+    "draft_support": {
+      "schema": "mtg-guides.draft_support.v0",
+      "status": "reserved",
+      "notes": "Later phase: attach 17Lands/Arena draft-log pick sequences and coaching summaries here. Do not invent fields in CI.",
+      "pick_log_refs": []
+    },
+    "as_of_label": "2026-12-17"
+  },
+  "generated_at": "2026-12-17T08:12:00Z",
+  "set_code": "FRA",
+  "format": "PremierDraft",
+  "baseline_win_rate": 0.5447350316877919,
+  "baseline_games": 959360,
+  "color_pairs": [
+    {
+      "colors": "WU",
+      "name": "Azorius (WU)",
+      "wins": 67242,
+      "games": 119347,
+      "win_rate": 0.5634159216402591
+    },
+    {
+      "colors": "UB",
+      "name": "Dimir (UB)",
+      "wins": 73621,
+      "games": 133165,
+      "win_rate": 0.552855480043555
+    },
+    {
+      "colors": "RG",
+      "name": "Gruul (RG)",
+      "wins": 46375,
+      "games": 84092,
+      "win_rate": 0.5514793321600152
+    },
+    {
+      "colors": "UR",
+      "name": "Izzet (UR)",
+      "wins": 41147,
+      "games": 74664,
+      "win_rate": 0.5510955748419586
+    },
+    {
+      "colors": "BG",
+      "name": "Golgari (BG)",
+      "wins": 32786,
+      "games": 59709,
+      "win_rate": 0.5490964511212715
+    },
+    {
+      "colors": "BR",
+      "name": "Rakdos (BR)",
+      "wins": 33238,
+      "games": 61535,
+      "win_rate": 0.5401478833184367
+    },
+    {
+      "colors": "WG",
+      "name": "Selesnya (GW)",
+      "wins": 43381,
+      "games": 80453,
+      "win_rate": 0.5392092277478776
+    },
+    {
+      "colors": "WB",
+      "name": "Orzhov (WB)",
+      "wins": 18112,
+      "games": 33773,
+      "win_rate": 0.5362863826133302
+    },
+    {
+      "colors": "WR",
+      "name": "Boros (RW)",
+      "wins": 17746,
+      "games": 33367,
+      "win_rate": 0.5318428387328797
+    },
+    {
+      "colors": "UG",
+      "name": "Simic (GU)",
+      "wins": 20122,
+      "games": 38447,
+      "win_rate": 0.5233698337971754
+    }
+  ],
+  "top_commons_uncommons_by_color": {},
+  "top_overall_cu": [],
+  "tier_lists": {
+    "S": [],
+    "A": [],
+    "B": [],
+    "C": []
+  }
+}

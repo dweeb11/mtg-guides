@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-17",
+  "title": "Standard BO1 Off the beaten path",
+  "generated_at": "2026-12-17T12:00:00Z",
+  "format": "standard",
+  "event": "Best-of-One ladder / Challenge evidence",
+  "decks": [
+    {
+      "slug": "abzan-superfriends",
+      "name": "Abzan Lifegain Superfriends",
+      "file": "abzan-superfriends.txt",
+      "validated": true,
+      "card_count": 60
+    },
+    {
+      "slug": "temur-kona",
+      "name": "Temur Kona Omniscience",
+      "file": "temur-kona.txt",
+      "validated": true,
+      "card_count": 60
+    },
+    {
+      "slug": "azorius-theorist",
+      "name": "Azorius Theorist Control",
+      "file": "azorius-theorist.txt",
+      "validated": true,
+      "card_count": 60
+    }
+  ],
+  "notes": "Deck picks and prose are agent-authored. Legality checked with scripts/validate_decklist.py against Scryfall."
+}
