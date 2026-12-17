@@ -17,6 +17,7 @@ from lib_notebook import (  # noqa: E402
     notebook_open,
     page_tools,
     photo_clip,
+    site_nav_links,
 )
 
 EDITION = "2026-12-17"
@@ -133,30 +134,33 @@ def deck_block(d: dict) -> str:
 
 def build_edition() -> str:
     decks = "\n".join(deck_block(d) for d in DECKS)
-    nav = f"""
+    deck_extra = """
           <a class="tool" href="../">Editions</a>
           <a class="tool" href="#abzan-superfriends">WBG</a>
           <a class="tool" href="#temur-kona">URG</a>
           <a class="tool" href="#azorius-theorist">WU</a>
-          <a class="tool" href="../../star-trek/">Star Trek</a>
 """
     return (
         notebook_head(
-            title=f"Standard BO1 Offbeat — {EDITION} | mtg-guides",
-            description="Standard BO1 offbeat spotlight as a player's notebook.",
+            title=f"Standard BO1 Off-Meta — {EDITION} | mtg-guides",
+            description="Standard BO1 off-meta spotlight as a player's notebook.",
             depth=2,
             storage_key=f"std-offbeat-edition-{EDITION.replace('-', '')}",
             cardmap=f"../../data/standard/{EDITION}/cardmap.json",
         )
         + notebook_open()
-        + page_tools(brand_href="../../", brand_html='BO1 · <span>notebook</span>', nav_html=nav)
+        + page_tools(
+            brand_href="../../",
+            brand_html='BO1 · <span>notebook</span>',
+            nav_html=site_nav_links(depth=2, extra_html=deck_extra),
+        )
         + photo_clip(
             src=SPOT_ART,
             alt=SPOT_HERO,
             caption=f"art_crop · {SPOT_HERO} · week of Dec 17, 2026",
         )
         + lede(
-            title="Off the beaten path",
+            title="Bo1 Off-Meta",
             stand="Three off-meta decks that still hold up in Best-of-One. Sleeved keepers with scribbled why-notes.",
             meta="Week of Dec 17, 2026 · Arena import lists · Scryfall-validated",
         )
@@ -179,21 +183,21 @@ def build_edition() -> str:
 
 
 def build_index() -> str:
-    nav = """
-          <a class="tool" href="./2026-12-17/">Current</a>
-          <a class="tool" href="../star-trek/">Star Trek</a>
-"""
     return (
         notebook_head(
-            title="Standard BO1 Offbeat — editions | mtg-guides",
-            description="Weekly Standard Best-of-One offbeat spotlight editions.",
+            title="Standard BO1 Off-Meta — editions | mtg-guides",
+            description="Weekly Standard Best-of-One off-meta spotlight editions.",
             depth=1,
             storage_key="std-offbeat-index",
         )
         + notebook_open()
-        + page_tools(brand_href="../", brand_html='BO1 · <span>editions</span>', nav_html=nav)
+        + page_tools(
+            brand_href="../",
+            brand_html='BO1 · <span>editions</span>',
+            nav_html=site_nav_links(depth=1),
+        )
         + lede(
-            title="Off-meta Standard, on purpose",
+            title="Bo1 Off-Meta editions",
             stand="A rotating spotlight of competitive-enough oddballs for Arena Best-of-One — with Arena import lists and sources.",
         )
         + f"""

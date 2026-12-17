@@ -10,43 +10,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib_notebook import (  # noqa: E402
+    format_long_date,
+    last_updated_label,
+    latest_offbeat_edition,
+    latest_offbeat_href,
     lede,
+    limited_guide_href,
+    load_current_set,
+    load_limited_archives,
     notebook_close,
     notebook_head,
     notebook_open,
     page_tools,
     photo_clip,
+    site_nav_links,
 )
 
 OUT = ROOT / "docs" / "index.html"
 DATA = ROOT / "docs" / "data"
-CURRENT_SET = DATA / "current-set.json"
 
 # Owner copy: plain, factual, never personalized.
 HOME_H1 = "Weekly Magic Arena Guides"
 HOME_STAND = (
-    "A Limited set tutor and weekly Standard BO1 offbeat spotlight, "
+    "A Limited set tutor and weekly Standard BO1 off-meta spotlight, "
     "researched from public sources, graded on 17Lands data, with real Scryfall card images."
 )
-
-
-def load_current_set() -> dict:
-    """Active Limited set pointer (written by refresh_data / ensure_current_set)."""
-    if CURRENT_SET.exists():
-        return json.loads(CURRENT_SET.read_text(encoding="utf-8"))
-    # Bootstrap from trk if pointer missing (first run / older checkouts).
-    meta_path = DATA / "trk" / "meta.json"
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    set_info = meta.get("set") or {}
-    pointer = {
-        "set_code": set_info.get("code") or "TRK",
-        "data_dir": "trk",
-        "set_name": set_info.get("name") or "Star Trek",
-        "guide_href": f"./{set_info.get('slug') or 'star-trek'}/",
-        "guide_slug": set_info.get("slug") or "star-trek",
-    }
-    CURRENT_SET.write_text(json.dumps(pointer, indent=2) + "\n", encoding="utf-8")
-    return pointer
 
 
 def pick_hero(cards: list[dict], cardmap: dict) -> tuple[str, str, str]:
@@ -108,22 +96,32 @@ def build() -> str:
 
     set_name = current.get("set_name") or (meta.get("set") or {}).get("name") or current["set_code"]
     as_of = meta.get("as_of_label") or (meta.get("generated_at") or "")[:10]
-    guide_href = current.get("guide_href") or "./star-trek/"
-    offbeat_href = "./standard-bo1-offbeat/2026-12-17/"
+    guide_href = limited_guide_href(0)
+    offbeat_href = latest_offbeat_href(0)
+    edition = latest_offbeat_edition() or as_of
+    updated = last_updated_label()
+    archive_items = "\n".join(
+        (
+            f'          <li><a href="{row.get("href") or ("./" + row.get("guide_slug", "") + "/")}">'
+            f'{row.get("title") or row.get("set_code")}</a>'
+            f' · frozen {format_long_date(row["freeze_date"]) if row.get("freeze_date") else "—"}</li>'
+        )
+        for row in load_limited_archives()
+    )
 
-    nav = f"""
-          <a class="tool" href="{guide_href}">{set_name}</a>
-          <a class="tool" href="{offbeat_href}">Offbeat</a>
-"""
     return (
         notebook_head(
             title="mtg-guides",
-            description="Weekly Magic Arena guides: Limited set tutor and Standard BO1 offbeat spotlight.",
+            description="Weekly Magic Arena guides: Limited set tutor and Standard BO1 off-meta spotlight.",
             depth=0,
             storage_key="mtg-home",
         )
         + notebook_open()
-        + page_tools(brand_href="./", brand_html='mtg · <span>guides</span>', nav_html=nav)
+        + page_tools(
+            brand_href="./",
+            brand_html='mtg · <span>guides</span>',
+            nav_html=site_nav_links(depth=0),
+        )
         + photo_clip(
             src=hero_art,
             alt=f"Art from {hero_name}",
@@ -137,7 +135,8 @@ def build() -> str:
         + f"""
       <section class="sheet" id="now">
         <h2>Open now</h2>
-        <p class="deck">Current set guide and this week’s offbeat spotlight.</p>
+        <p class="deck">Current set guide and this week’s Bo1 off-meta spotlight.</p>
+        <p class="updated"><em>{updated}</em></p>
         <div class="home-links">
           <a class="home-link" href="{guide_href}">
             <span class="kicker">Limited · current</span>
@@ -145,8 +144,8 @@ def build() -> str:
             <span class="desc">Archetypes, sleeved keepers, and a cheat sheet graded from 17Lands.</span>
           </a>
           <a class="home-link" href="{offbeat_href}">
-            <span class="kicker">Standard BO1 · week of Dec 17</span>
-            <strong>Off the beaten path</strong>
+            <span class="kicker">Standard BO1 · week of {edition}</span>
+            <strong>Bo1 Off-Meta</strong>
             <span class="desc">Abzan Superfriends · Temur Kona · Azorius Theorist — Arena lists included.</span>
           </a>
         </div>
@@ -154,13 +153,9 @@ def build() -> str:
 
       <section class="sheet" id="archives">
         <h2>Archives</h2>
-        <p class="deck">Older set tutors and Standard snapshots, same notebook.</p>
+        <p class="deck">Older set tutors, frozen at their last update before the next set.</p>
         <ul class="archive-list">
-          <li><a href="./fracture/">Reality Fracture</a> · Limited archive · Oct 7, 2026</li>
-          <li><a href="./hobbit/">The Hobbit</a> · Limited archive · Aug 12, 2026</li>
-          <li><a href="./standard-bo1-2026-10-07/">Standard BO1 · Oct 7, 2026</a></li>
-          <li><a href="./standard-bo1-2026-08-13/">Standard BO1 · Aug 13, 2026</a></li>
-          <li><a href="./standard-bo1-offbeat/">Offbeat edition index</a></li>
+{archive_items}
         </ul>
       </section>
 

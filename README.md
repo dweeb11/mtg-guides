@@ -7,7 +7,7 @@ Clickable, printable strategy guides for Magic: The Gathering — a personal set
 | Guide | Format | As of |
 |---|---|---|
 | [Star Trek](https://dweeb11.github.io/mtg-guides/star-trek/) | Draft & Sealed | Dec 17, 2026 · notebook · 17Lands grades · Scryfall card images |
-| [Standard BO1 · Off the beaten path](https://dweeb11.github.io/mtg-guides/standard-bo1-offbeat/2026-12-17/) | Constructed (weekly) | Dec 17, 2026 · Superfriends / Kona / Theorist |
+| [Standard BO1 · Bo1 Off-Meta](https://dweeb11.github.io/mtg-guides/standard-bo1-offbeat/2026-12-17/) | Constructed (weekly) | Dec 17, 2026 · Superfriends / Kona / Theorist |
 | [Reality Fracture](https://dweeb11.github.io/mtg-guides/fracture/) | Draft & Sealed | archive · Oct 7, 2026 |
 | [The Hobbit](https://dweeb11.github.io/mtg-guides/hobbit/) | Draft & Sealed | archive · Aug 12, 2026 |
 | [Standard BO1 snapshots](https://dweeb11.github.io/mtg-guides/standard-bo1-2026-10-07/) | Constructed | archive · Oct / Aug 2026 |
@@ -23,7 +23,7 @@ These are **not** a stats dashboard. Each Limited guide is the ten-minute set tu
 | Decklist legality | Script | `scripts/validate_decklist.py` checks Arena lists are 60 and Standard-legal |
 | Strategy prose | Agent | Mechanics, archetypes, traps, cheat sheet, podcast/article summaries (cite only) |
 | Weekly re-grade | Agent + refreshed JSON | Re-read tiers vs new data; update prose where the numbers overturn advice |
-| Offbeat spotlight picks | Agent | Choose 3–4 off-meta decks, write evidence, write fun/plan notes, commit a dated edition |
+| Off-Meta spotlight picks | Agent | Choose 3–4 off-meta decks, write evidence, write fun/plan notes, commit a dated edition |
 | Design | Notebook skin | `docs/assets/notebook.css` — charcoal default, cool page toggle; archives under `docs/archive/styles/` |
 
 No secrets in the repo. No LLM or paid API keys required in CI. Optional LLM tooling for agents is documented in the skill only.

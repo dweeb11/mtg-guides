@@ -61,8 +61,9 @@
       <div class="page-tools">
         <a class="brand" href="../">HOB · <span>archive</span></a>
         <nav>
-          <a class="tool" href="../star-trek/">Star Trek</a>
-          <a class="tool" href="../">Home</a>
+                    <a class="tool" href="../star-trek/">Limited</a>
+          <a class="tool tool-offmeta" href="../standard-bo1-offbeat/2026-12-17/">Bo1 Off-Meta</a>
+
         </nav>
       </div>
       <div class="page-tone" role="group" aria-label="Page tone">
@@ -215,28 +216,5 @@
 <script src="../assets/notebook-theme.js" defer></script>
 <script src="../assets/guide-cards.js" defer></script>
 <script src="../assets/fx.js" defer></script>
-<script>
-function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
-function setPath(p){
-  document.querySelectorAll('[data-path]').forEach(b=>b.classList.toggle('active', b.dataset.path===p));
-  const d=document.getElementById('draft'), s=document.getElementById('sealed');
-  if(p==='sealed'){d.style.opacity=.45;s.style.outline='2px solid var(--gold)';d.style.removeProperty('outline')}
-  else if(p==='draft'){s.style.opacity=.45;d.style.outline='2px solid var(--gold)';s.style.removeProperty('outline')}
-  else{d.style.opacity=1;s.style.opacity=1;d.style.removeProperty('outline');s.style.removeProperty('outline')}
-  localStorage.setItem('hobbit-path',p);
-}
-const sp=localStorage.getItem('hobbit-path'); if(sp) setPath(sp);
-function pane(g,p){document.querySelectorAll('#'+g+' .pane').forEach(e=>e.classList.remove('active'));document.getElementById(g+'-'+p)?.classList.add('active');document.querySelectorAll('#'+g+' .tab').forEach((t,i)=>t.classList.remove('active'));const m={p1:0,p2:1,p3:2,sig:3,s1:0,s2:1,s3:2,s4:3};document.querySelectorAll('#'+g+' .tab')[m[p]]?.classList.add('active')}
-function filterAll(q){q=(q||'').toLowerCase().trim();document.querySelectorAll('.detail').forEach(e=>{const n=(e.dataset.name||e.textContent).toLowerCase();e.style.display=!q||n.includes(q)?'':'none'});document.querySelectorAll('#cardsTable tbody tr').forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none'})}
-function filterMech(q){q=(q||'').toLowerCase();document.querySelectorAll('#mechGrid .detail').forEach(e=>{const n=(e.dataset.name||'').toLowerCase();e.style.display=!q||n.includes(q)||e.textContent.toLowerCase().includes(q)?'':'none'})}
-function filtArch(tag){document.querySelectorAll('#archGrid .detail').forEach(e=>{if(tag==='all')e.style.display='';else e.style.display=(e.dataset.tags||'').includes(tag)?'':'none'})}
-function filterCards(q){q=(q||'').toLowerCase();document.querySelectorAll('#cardsTable tbody tr').forEach(tr=>{tr.style.display=!q||tr.dataset.name.includes(q)||tr.textContent.toLowerCase().includes(q)?'':'none'})}
-function resetProg(){document.querySelectorAll('input[data-prog]').forEach(c=>c.checked=false);localStorage.removeItem('hobbit-prog');}
-document.querySelectorAll('input[data-prog]').forEach(c=>c.addEventListener('change',()=>{const a=[...document.querySelectorAll('input[data-prog]')].map(x=>x.checked);localStorage.setItem('hobbit-prog',JSON.stringify(a))}));
-try{const a=JSON.parse(localStorage.getItem('hobbit-prog')||'null');if(a)document.querySelectorAll('input[data-prog]').forEach((c,i)=>c.checked=!!a[i])}catch(e){}
-const tocLinks=[...document.querySelectorAll('.toc a')], secs=tocLinks.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(l=>l.classList.remove('active'));document.querySelector(`.toc a[data-sec="${e.target.id}"]`)?.classList.add('active')}})},{rootMargin:'-45% 0px -45% 0px'});
-secs.forEach(s=>obs.observe(s));
-document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();document.getElementById('q')?.focus()}});
-</script>
+
 </body></html>

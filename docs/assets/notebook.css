@@ -181,6 +181,8 @@ a:hover { color: var(--set-2); }
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
 }
 .page-tools button, .page-tools a.tool {
   appearance: none;
@@ -188,25 +190,33 @@ a:hover { color: var(--set-2); }
   background: color-mix(in srgb, var(--page) 88%, black);
   color: var(--mute);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 5px 8px;
+  padding: 4px 7px;
   cursor: pointer;
   text-decoration: none;
   border-radius: 2px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+/* Longer label stays the same footprint as sibling tools */
+.page-tools a.tool-offmeta {
+  font-size: 10px;
+  padding: 4px 6px;
+  letter-spacing: 0.01em;
 }
 .page-tools button.active {
   border-color: var(--set-1);
   color: var(--ink);
   background: color-mix(in srgb, var(--set-1) 22%, var(--page));
 }
-/* Dark | Light — under the header rule, top right (not in the nav row) */
+/* Dark | Light — under the header rule, small, right-aligned (not a nav button) */
 .page-tone {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 6px;
-  margin: 6px 64px 14px 0;
+  gap: 5px;
+  margin: 5px 64px 12px 0;
   position: relative;
   z-index: 8;
 }
@@ -216,18 +226,19 @@ a:hover { color: var(--set-2); }
   background: transparent;
   color: var(--mute);
   font: inherit;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 0;
   cursor: pointer;
+  line-height: 1;
 }
 .page-tone button:hover { color: var(--ink); }
 .page-tone button.active { color: var(--set-1); }
 .page-tone .tone-sep {
   color: var(--rule);
-  font-size: 11px;
+  font-size: 10px;
   user-select: none;
 }
 
@@ -695,8 +706,27 @@ html.path-sealed [data-path="draft"] { display: none !important; }
   .spine { flex-basis: 6px; }
   .bookmark { right: 6px; width: 12px; height: 36px; }
   .bookmark.alt { right: 22px; height: 30px; }
-  .page-tools { padding-right: 40px; }
-  .page-tone { margin-right: 40px; }
+  .page-tools {
+    padding-right: 36px;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .page-tools nav {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 3px;
+  }
+  .page-tools button,
+  .page-tools a.tool {
+    font-size: 10px;
+    padding: 4px 5px;
+  }
+  .page-tools a.tool-offmeta {
+    font-size: 9px;
+    padding: 4px 5px;
+  }
+  .page-tone { margin: 4px 36px 10px 0; }
   .washi-a, .washi-b { display: none; }
   .page-pad { padding: 14px 12px 28px 12px; }
   .sleeved { width: min(104px, 42vw); }
@@ -761,6 +791,11 @@ html[data-page="cool"] .sleeved .cap { color: #d5dde6; }
 html[data-page="cool"] a { color: var(--set-1); }
 html[data-page="cool"] a:hover { color: var(--set-2); }
 
+.updated {
+  margin: -6px 0 14px;
+  color: var(--mute);
+  font-size: 13px;
+}
 /* Homepage guide links */
 .home-links {
   display: grid;

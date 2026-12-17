@@ -1,6 +1,6 @@
 ---
 name: mtg-guide
-description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering — Limited set tutors and weekly Standard BO1 offbeat spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
+description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering — Limited set tutors and weekly Standard BO1 off-meta spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
 version: 1.1.0
 author: dweeb11
 license: MIT
@@ -28,7 +28,8 @@ docs/assets/notebook.css     # live notebook skin (charcoal + cool toggle)
 docs/archive/styles/         # A–G visual previews (unlisted; D cinematic kept)
 docs/star-trek/              # current Limited tutor (notebook)
 docs/standard-bo1-offbeat/   # weekly editions (notebook)
-docs/data/<set>/             # refresh_data.py output (committed)
+docs/data/limited-archives.json  # frozen Limited guides (homepage Archives)
+docs/data/<set>/             # refresh_data.py output (committed); never rewrite archived sets
 docs/data/standard/<YYYY-MM-DD>/  # Arena lists + cardmap.json
 scripts/refresh_data.py
 scripts/validate_decklist.py
@@ -44,6 +45,9 @@ scripts/build_bold_styles.py      # rebuilds archive D–G
 Landing page and guides share the notebook chrome. Weekly refreshes rebuild via `build_star_trek_guide.py` / `build_standard_spotlight.py`.
 
 ---
+
+
+**Archives:** past Limited guides are listed in `docs/data/limited-archives.json` and frozen. `refresh_data.py` refuses archived set codes; rotating to a new `--set` appends the outgoing guide to that registry with a freeze date.
 
 ## Limited pipeline
 
