@@ -1,12 +1,8 @@
-/* Charcoal (default) ↔ cool off-white page toggle. */
+/* Dark (charcoal) ↔ Light (cool) page tone. */
 (function () {
   "use strict";
   var KEY = "mtg-notebook-page";
   var root = document.documentElement;
-
-  function labelFor(mode) {
-    return mode === "cool" ? "charcoal page" : "cool page";
-  }
 
   function apply(mode) {
     if (mode !== "cool") mode = "charcoal";
@@ -15,8 +11,10 @@
     try {
       localStorage.setItem(KEY, mode);
     } catch (_) {}
-    document.querySelectorAll("[data-page-toggle]").forEach(function (el) {
-      el.textContent = labelFor(mode);
+    document.querySelectorAll("[data-page-set]").forEach(function (el) {
+      var on = el.getAttribute("data-page-set") === mode;
+      el.classList.toggle("active", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
@@ -26,11 +24,10 @@
   } catch (_) {}
   apply(start);
 
-  document.querySelectorAll("[data-page-toggle]").forEach(function (el) {
+  document.querySelectorAll("[data-page-set]").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault();
-      var cur = root.getAttribute("data-page") === "cool" ? "cool" : "charcoal";
-      apply(cur === "cool" ? "charcoal" : "cool");
+      apply(el.getAttribute("data-page-set") || "charcoal");
     });
   });
 })();
