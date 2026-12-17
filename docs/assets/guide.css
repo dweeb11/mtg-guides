@@ -31,9 +31,9 @@ img { max-width: 100%; display: block; }
 /* —— Topbar —— */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  height: var(--topbar-h);
-  display: flex; align-items: center; gap: 12px;
-  padding: 0 var(--gutter);
+  min-height: var(--topbar-h);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px var(--gutter);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -83,15 +83,23 @@ img { max-width: 100%; display: block; }
 .icon-btn:hover, .ghost-btn:hover { background: var(--bg-soft); }
 
 /* —— Layout —— */
-.page { max-width: var(--max); margin: 0 auto; padding: 18px var(--gutter) 64px; }
+.page { max-width: var(--max); margin: 0 auto; padding: 18px var(--gutter) 64px; min-width: 0; overflow-x: clip; }
+main { min-width: 0; }
+.arch-grid, .mech-grid, .primer-grid, .cheat-grid, .kpi-row { min-width: 0; }
+.arch h3, .arch .plan { overflow-wrap: anywhere; }
 .shell {
   display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 22px; margin-top: 8px;
+  min-width: 0;
 }
 @media (max-width: 900px) {
-  .shell { grid-template-columns: 1fr; }
-  .toc { position: static !important; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .toc {
+    position: static !important; display: flex; gap: 6px;
+    overflow-x: auto; padding-bottom: 4px; max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
   .toc h3 { display: none; }
-  .toc a { border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; padding: 6px 10px; }
+  .toc a { border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; padding: 6px 10px; flex: none; }
 }
 
 /* —— Hero / primer —— */
