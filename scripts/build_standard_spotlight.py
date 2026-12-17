@@ -150,8 +150,8 @@ def build_edition() -> str:
         )
         + notebook_open()
         + page_tools(
-            brand_href="../../",
-            brand_html='BO1 · <span>notebook</span>',
+            depth=2,
+            section="Bo1 Off-Meta",
             nav_html=site_nav_links(depth=2, extra_html=deck_extra),
         )
         + photo_clip(
@@ -192,8 +192,8 @@ def build_index() -> str:
         )
         + notebook_open()
         + page_tools(
-            brand_href="../",
-            brand_html='BO1 · <span>editions</span>',
+            depth=1,
+            section="Bo1 Off-Meta",
             nav_html=site_nav_links(depth=1),
         )
         + lede(

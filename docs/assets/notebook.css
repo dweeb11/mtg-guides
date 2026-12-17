@@ -167,6 +167,14 @@ a:hover { color: var(--set-2); }
   padding: 0 64px 10px 0;
   border-bottom: 1px solid var(--rule);
 }
+.page-tools .brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
 .page-tools .brand {
   font-weight: 700;
   font-size: 13px;
@@ -175,7 +183,14 @@ a:hover { color: var(--set-2); }
   color: var(--ink);
   text-decoration: none;
 }
-.page-tools .brand span { color: var(--set-1); }
+.page-tools .brand:hover { color: var(--set-1); }
+.page-tools .brand-section {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
 .page-tools nav {
   margin-left: auto;
   display: flex;
@@ -728,6 +743,14 @@ html.path-sealed [data-path="draft"] { display: none !important; }
     gap: 6px;
     align-items: flex-start;
   }
+  .page-tools .brand-lockup {
+    flex: 1 1 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .page-tools .brand { font-size: 12px; }
+  .page-tools .brand-section { font-size: 11px; }
   .page-tools nav {
     margin-left: 0;
     width: 100%;
