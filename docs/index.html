@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>mtg-guides</title>
-<meta name="description" content="Magic: The Gathering set guides as a player&#x27;s notebook — Limited tutors and weekly Standard BO1 offbeat spotlights."/>
+<meta name="description" content="Weekly Magic Arena guides: Limited set tutor and Standard BO1 offbeat spotlight."/>
 <link rel="stylesheet" href="assets/notebook.css"/>
 </head>
 <body>
@@ -16,8 +16,6 @@
     <div class="notebook-inner">
     <div class="bookmark" aria-hidden="true"></div>
     <div class="bookmark alt" aria-hidden="true"></div>
-    <div class="washi washi-a" aria-hidden="true"></div>
-    <div class="washi washi-b" aria-hidden="true"></div>
     <div class="page-pad" id="main">
 
       <div class="page-tools">
@@ -27,14 +25,26 @@
           <a class="tool" href="./star-trek/">Star Trek</a>
           <a class="tool" href="./standard-bo1-offbeat/2026-12-17/">Offbeat</a>
 
-          <a class="tool" href="#" data-page-toggle>cool page</a>
         </nav>
+      </div>
+      <div class="page-tone" role="group" aria-label="Page tone">
+        <button type="button" data-page-set="charcoal">Dark</button>
+        <span class="tone-sep" aria-hidden="true">|</span>
+        <button type="button" data-page-set="cool">Light</button>
+      </div>
+
+      <div class="photo-clip reveal" id="top">
+        <span class="tape" aria-hidden="true"></span>
+        <figure class="photo">
+          <img src="https://cards.scryfall.io/art_crop/front/4/0/40a0466d-20bb-4ed5-858d-947fb9144580.jpg?1784036779" alt="Art from Captain James T. Kirk" width="1200" height="520"/>
+          <figcaption>taped-in art_crop · Captain James T. Kirk · Star Trek · Scryfall</figcaption>
+        </figure>
       </div>
 
       <header class="lede reveal">
-        <h1>Know the set before you shuffle</h1>
-        <p class="stand">A personal Limited set tutor and weekly Standard BO1 offbeat spotlight — researched from public sources, graded on 17Lands data, with real Scryfall card images.</p>
-        <p class="meta">Notebook · charcoal default · cool page toggle</p>
+        <h1>Weekly Magic Arena Guides</h1>
+        <p class="stand">A Limited set tutor and weekly Standard BO1 offbeat spotlight, researched from public sources, graded on 17Lands data, with real Scryfall card images.</p>
+        <p class="meta">Current Limited set · Star Trek · data 2026-12-17</p>
       </header>
 
       <section class="sheet" id="now">
@@ -44,7 +54,7 @@
           <a class="home-link" href="./star-trek/">
             <span class="kicker">Limited · current</span>
             <strong>Star Trek · Draft &amp; Sealed</strong>
-            <span class="desc">Ten archetypes, sleeved keepers, cheat sheet graded from 17Lands.</span>
+            <span class="desc">Archetypes, sleeved keepers, and a cheat sheet graded from 17Lands.</span>
           </a>
           <a class="home-link" href="./standard-bo1-offbeat/2026-12-17/">
             <span class="kicker">Standard BO1 · week of Dec 17</span>
@@ -67,9 +77,8 @@
       </section>
 
       <section class="sheet" id="how">
-        <h2>How an agent builds a guide</h2>
+        <h2>How a guide is built</h2>
         <p class="deck prose-block">Refresh public data → research Wizards + community sources → grade with 17Lands → write the notebook → validate Standard lists. The recipe lives in <a href="https://github.com/dweeb11/mtg-guides/blob/main/skills/mtg-guide/SKILL.md">skills/mtg-guide/SKILL.md</a>.</p>
-        <p class="note note-pin">AI-assisted, not AI-certified — every page lists its sources</p>
       </section>
 
       <footer class="foot">

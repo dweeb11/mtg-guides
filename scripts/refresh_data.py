@@ -604,6 +604,21 @@ def main(argv: list[str] | None = None) -> int:
     write_json(out_dir / "cardmap.json", cardmap)
 
     meta = payload["meta"]
+    set_info = meta.get("set") or {}
+    # Pointer for homepage hero + current-guide links (rebuild home after refresh).
+    write_json(
+        DATA_ROOT / "current-set.json",
+        {
+            "set_code": code,
+            "data_dir": out_dir.name,
+            "set_name": set_info.get("name") or code,
+            "guide_slug": set_info.get("slug") or out_dir.name,
+            "guide_href": f"./{set_info.get('slug') or out_dir.name}/",
+            "generated_at": meta.get("generated_at"),
+            "as_of_label": meta.get("as_of_label"),
+        },
+    )
+
     print(
         json.dumps(
             {

@@ -163,7 +163,7 @@ a:hover { color: var(--set-2); }
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin: 0 0 18px;
+  margin: 0;
   padding: 0 64px 10px 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -199,6 +199,36 @@ a:hover { color: var(--set-2); }
   border-color: var(--set-1);
   color: var(--ink);
   background: color-mix(in srgb, var(--set-1) 22%, var(--page));
+}
+/* Dark | Light — under the header rule, top right (not in the nav row) */
+.page-tone {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 64px 14px 0;
+  position: relative;
+  z-index: 8;
+}
+.page-tone button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0;
+  cursor: pointer;
+}
+.page-tone button:hover { color: var(--ink); }
+.page-tone button.active { color: var(--set-1); }
+.page-tone .tone-sep {
+  color: var(--rule);
+  font-size: 11px;
+  user-select: none;
 }
 
 /* Hero art as a taped-in photo / cutting */
@@ -666,6 +696,7 @@ html.path-sealed [data-path="draft"] { display: none !important; }
   .bookmark { right: 6px; width: 12px; height: 36px; }
   .bookmark.alt { right: 22px; height: 30px; }
   .page-tools { padding-right: 40px; }
+  .page-tone { margin-right: 40px; }
   .washi-a, .washi-b { display: none; }
   .page-pad { padding: 14px 12px 28px 12px; }
   .sleeved { width: min(104px, 42vw); }
@@ -715,6 +746,7 @@ html[data-page="cool"] .deck-cine,
 html[data-page="cool"] .home-link {
   background: color-mix(in srgb, var(--page) 70%, white);
 }
+html[data-page="cool"] .page-tone .tone-sep { color: var(--mute); }
 html[data-page="cool"] .cheat-punch .hit {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
 }

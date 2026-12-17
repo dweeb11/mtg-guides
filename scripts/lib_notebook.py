@@ -55,8 +55,6 @@ def notebook_open() -> str:
     <div class="notebook-inner">
     <div class="bookmark" aria-hidden="true"></div>
     <div class="bookmark alt" aria-hidden="true"></div>
-    <div class="washi washi-a" aria-hidden="true"></div>
-    <div class="washi washi-b" aria-hidden="true"></div>
     <div class="page-pad" id="main">
 """
 
@@ -88,8 +86,12 @@ def page_tools(*, brand_href: str, brand_html: str, nav_html: str) -> str:
         <a class="brand" href="{brand_href}">{brand_html}</a>
         <nav>
           {nav_html}
-          <a class="tool" href="#" data-page-toggle>cool page</a>
         </nav>
+      </div>
+      <div class="page-tone" role="group" aria-label="Page tone">
+        <button type="button" data-page-set="charcoal">Dark</button>
+        <span class="tone-sep" aria-hidden="true">|</span>
+        <button type="button" data-page-set="cool">Light</button>
       </div>
 """
 

@@ -69,8 +69,17 @@ ARCHIVES = [
 ]
 
 
-def extract_main(html: str) -> str:
+def extract_main(html: str) -> tuple[str, str]:
     """Pull the primary content block from a legacy guide page."""
+    # If this file was already notebook-wrapped, unwrap to the legacy section only.
+    legacy = re.search(
+        r'<section class="sheet legacy-wrap">([\s\S]*?)</section>\s*<footer class="foot">',
+        html,
+        flags=re.I,
+    )
+    if legacy:
+        return legacy.group(1).strip(), ""
+
     m = re.search(r"<body[^>]*>(.*)</body>", html, flags=re.I | re.S)
     body = m.group(1) if m else html
     # Drop sticky topbars / nav chrome that conflict with notebook tools
