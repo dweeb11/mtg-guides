@@ -1,0 +1,65 @@
+/* G-cool — same notebook, cool off-white dot page (toggle from charcoal default). */
+
+@import url("../g/style.css");
+
+:root {
+  --page: #e4eaf1;
+  --page-edge: #c5ced9;
+  --dot: rgba(40, 55, 75, 0.18);
+  --ink: #15202c;
+  --mute: #4a5b6e;
+  --rule: rgba(30, 45, 65, 0.14);
+  --note: #1f4f8a;
+  --sleeve: #0c1218;
+  --sleeve-lip: #2a3544;
+}
+
+.notebook-inner {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.notebook-inner::before {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.facing-edge {
+  background: linear-gradient(90deg, #0a0c10, #d5dde6);
+}
+
+.washi {
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+
+.page-tools button,
+.page-tools a.tool,
+.controls button,
+.cheat-punch .hit,
+.arch-panel,
+.deck-cine {
+  background: color-mix(in srgb, var(--page) 70%, white);
+}
+
+.cheat-punch .hit {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+
+.page-tools button.active {
+  background: color-mix(in srgb, var(--set-1) 12%, var(--page));
+}
+
+.photo-clip .tape {
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+
+.photo-clip .photo {
+  box-shadow: 0 6px 18px rgba(20, 30, 45, 0.18);
+}
+
+.sleeved .cap { color: #d5dde6; }
+
+a { color: var(--set-1); }
+a:hover { color: var(--set-2); }

@@ -32,8 +32,8 @@ LABELS = {
     "d": "Cinematic",
     "e": "Arcade HUD",
     "f": "Gallery wall",
-    "g": "Notebook (cool page)",
-    "g-charcoal": "Notebook (charcoal page)",
+    "g": "Notebook (charcoal)",
+    "g-cool": "Notebook (cool page)",
 }
 
 ARCHETYPES = [
@@ -181,7 +181,7 @@ def face_row(names: list[str], cm: dict | None = None) -> str:
 def arch_panel(style: str, tags: str, colors: str, title: str, plan: str, a: str, b: str, note: str) -> str:
     search = html.escape(f"{colors} {title}".lower())
     wr_line = wr(colors)
-    if style in ("g", "g-charcoal"):
+    if style in ("g", "g-cool"):
         pops = f'<div class="pops">{sleeved(CM, a)}{sleeved(CM, b)}</div>'
         return f"""
 <article class="arch-panel reveal" data-tags="{tags}" data-search="{search}">
@@ -508,11 +508,11 @@ def notebook_traps() -> str:
 
 
 def build_trk_notebook(style: str) -> str:
-    """Polished Moleskine notebook — style is 'g' or 'g-charcoal'."""
+    """Polished Moleskine notebook — style is 'g' (charcoal default) or 'g-cool'."""
     arches = "\n".join(arch_panel(style, *a) for a in ARCHETYPES)
     label = LABELS[style]
-    other = "g-charcoal" if style == "g" else "g"
-    other_label = "charcoal page" if style == "g" else "cool page"
+    other = "g-cool" if style == "g" else "g"
+    other_label = "cool page" if style == "g" else "charcoal page"
     storage = f"trk-style-{style}"
     return f"""<!DOCTYPE html>
 <html lang="en" data-storage-key="{storage}" data-cardmap="../../../data/trk/cardmap.json" data-summary="../../../data/trk/summary.json">
@@ -526,7 +526,10 @@ def build_trk_notebook(style: str) -> str:
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="notebook">
-  <div class="notebook-inner">
+  <div class="notebook-spread">
+    <div class="facing-edge" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="notebook-inner">
     <div class="bookmark" aria-hidden="true"></div>
     <div class="bookmark alt" aria-hidden="true"></div>
     <div class="washi washi-a" aria-hidden="true"></div>
@@ -621,6 +624,7 @@ def build_trk_notebook(style: str) -> str:
 
       {foot("../../")}
     </div>
+    </div>
   </div>
 </div>
 {scripts()}
@@ -631,8 +635,8 @@ def build_trk_g() -> str:
     return build_trk_notebook("g")
 
 
-def build_trk_g_charcoal() -> str:
-    return build_trk_notebook("g-charcoal")
+def build_trk_g_cool() -> str:
+    return build_trk_notebook("g-cool")
 
 
 DECKS = [
@@ -678,7 +682,7 @@ def load_deck(name: str) -> str:
 
 def deck_block(style: str, d: dict) -> str:
     deck = html.escape(load_deck(d["file"]))
-    if style in ("g", "g-charcoal"):
+    if style in ("g", "g-cool"):
         fan_html = sleeve_cluster(d["keys"], STD_CM)
         note = f'<p class="note note-pin">{html.escape(d["note"])}</p>'
     else:
@@ -798,9 +802,9 @@ def build_spotlight(style: str) -> str:
 </section>
 <section class="block gold">{decks}</section>
 """
-    elif style in ("g", "g-charcoal"):
-        other = "g-charcoal" if style == "g" else "g"
-        other_label = "charcoal page" if style == "g" else "cool page"
+    elif style in ("g", "g-cool"):
+        other = "g-cool" if style == "g" else "g"
+        other_label = "cool page" if style == "g" else "charcoal page"
         storage = f"std-offbeat-edition-{EDITION.replace('-', '')}-{style}"
         return f"""<!DOCTYPE html>
 <html lang="en" data-storage-key="{storage}" data-cardmap="../../../../data/standard/{EDITION}/cardmap.json">
@@ -814,7 +818,10 @@ def build_spotlight(style: str) -> str:
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="notebook">
-  <div class="notebook-inner">
+  <div class="notebook-spread">
+    <div class="facing-edge" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="notebook-inner">
     <div class="bookmark" aria-hidden="true"></div>
     <div class="bookmark alt" aria-hidden="true"></div>
     <div class="washi washi-a" aria-hidden="true"></div>
@@ -842,6 +849,7 @@ def build_spotlight(style: str) -> str:
       {decks}
       {foot("../../../")}
     </div>
+    </div>
   </div>
 </div>
 <script src="../../../shared/guide-cards.js" defer></script>
@@ -857,7 +865,7 @@ BUILDERS = {
     "e": build_trk_e,
     "f": build_trk_f,
     "g": build_trk_g,
-    "g-charcoal": build_trk_g_charcoal,
+    "g-cool": build_trk_g_cool,
 }
 
 
