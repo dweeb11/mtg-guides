@@ -17,7 +17,7 @@ metadata:
 ## Product angle
 
 - **Limited:** a short set tutor for draft and sealed: not a 17Lands clone or KPI dashboard.
-- **Standard BO1 spotlight:** weekly off-meta decks that still hold up (control / superfriends especially welcome).
+- **Standard BO1 spotlight:** weekly off-meta decks that are still competitive (control / superfriends especially welcome).
 - **Formats in scope:** Limited (Draft and Sealed) and Standard Bo1 Off-Meta only.
 - **Visual:** the live site is the **notebook** (`docs/assets/notebook.css`): charcoal page by default, cool off-white toggle. Real Scryfall card images throughout. Archived A–G previews (including cinematic D) live under `docs/archive/styles/` and are not linked from nav. Avoid AI-dashboard tells: no KPI stat tiles, gradient headlines, glowing cards, all-caps eyebrows on every section, or pill clusters.
 - Later phase (not yet): draft coaching from uploaded 17Lands/Arena pick logs. Keep `draft_support` in `meta.json` reserved; do not build coaching UI yet.

@@ -161,7 +161,7 @@ def build_edition() -> str:
         )
         + lede(
             title="Bo1 Off-Meta",
-            stand="Three off-meta decks that still hold up in Best-of-One.",
+            stand="Three off-meta decks that are still competitive in Best-of-One.",
             meta="Week of Dec 17, 2026 · Arena import lists · Scryfall-validated",
         )
         + decks
