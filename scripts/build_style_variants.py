@@ -595,7 +595,7 @@ def build_spotlight(style: str) -> str:
 <body>
 <a class="skip" href="#main">Skip to content</a>
 """
-    blurb = "Three off-meta decks that still hold up in Best-of-One: Abzan Superfriends, Temur Kona, and Azorius Theorist."
+    blurb = "Three off-meta decks that are still competitive in Best-of-One: Abzan Superfriends, Temur Kona, and Azorius Theorist."
 
     if style == "a":
         return common_head + f"""

@@ -732,7 +732,7 @@ def spotlight_shell(style: str, body_inner: str) -> str:
 
 def build_spotlight(style: str) -> str:
     decks = "\n".join(deck_block(style, d) for d in DECKS)
-    blurb = "Three off-meta decks that still hold up in Best-of-One."
+    blurb = "Three off-meta decks that are still competitive in Best-of-One."
 
     if style == "d":
         inner = f"""

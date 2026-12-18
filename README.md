@@ -14,7 +14,7 @@ Clickable, printable strategy guides for Magic: The Gathering - a personal set t
 
 The live site is the **notebook** (charcoal page by default, cool off-white toggle). Older visual directions A–G (including cinematic D) are kept under `docs/archive/styles/` for reference and are not linked from the site nav.
 
-These are **not** a stats dashboard. Each Limited guide is the ten-minute set tutor with real Scryfall card faces. The Standard spotlight chases oddball decks that still hold up in Best-of-One - especially control and superfriends.
+These are **not** a stats dashboard. Each Limited guide is the ten-minute set tutor with real Scryfall card faces. The Standard spotlight chases oddball decks that are still competitive in Best-of-One - especially control and superfriends.
 ## What’s automated vs agent-run
 
 | Step | Who | What |
