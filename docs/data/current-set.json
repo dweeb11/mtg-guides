@@ -1,7 +1,9 @@
 {
+  "schema": "mtg-guides.current-set.v2",
   "set_code": "TRK",
   "data_dir": "trk",
   "set_name": "Star Trek",
+  "guide_slug": "star-trek",
   "guide_href": "./star-trek/",
-  "guide_slug": "star-trek"
+  "start_date": "2026-11-10"
 }

@@ -7,13 +7,21 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: "Set code to refresh (default TRK)"
+        description: "Set code to refresh (blank = all active sets from current-set.json)"
         required: false
-        default: "TRK"
+        default: ""
       format:
         description: "17Lands format (PremierDraft, TraditionalDraft, …)"
         required: false
         default: "PremierDraft"
+      start_date:
+        description: "Override start date YYYY-MM-DD (blank = per-set start_date from current-set.json)"
+        required: false
+        default: ""
+      end_date:
+        description: "Override end date YYYY-MM-DD (blank = today UTC)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,17 +38,80 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh public data
+      - name: Check set status
+        run: python3 scripts/check_set_status.py
+
+      - name: Refresh public data for active set(s)
         env:
-          SET_CODE: ${{ github.event.inputs.set || 'TRK' }}
+          SET_OVERRIDE: ${{ github.event.inputs.set || '' }}
           FORMAT: ${{ github.event.inputs.format || 'PremierDraft' }}
+          START_OVERRIDE: ${{ github.event.inputs.start_date || '' }}
+          END_OVERRIDE: ${{ github.event.inputs.end_date || '' }}
         run: |
-          # Default window: Arena launch of Star Trek → today (UTC).
-          # Override by editing this step or extending workflow_dispatch inputs later.
-          START="2026-11-10"
-          END="$(date -u +%F)"
-          python3 scripts/refresh_data.py --set "$SET_CODE" --format "$FORMAT" \
-            --start-date "$START" --end-date "$END"
+          set -euo pipefail
+          END="${END_OVERRIDE:-$(date -u +%F)}"
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          root = Path(".")
+          pointer = json.loads((root / "docs/data/current-set.json").read_text(encoding="utf-8"))
+          fmt = os.environ.get("FORMAT") or "PremierDraft"
+          end = os.environ.get("END_OVERRIDE") or ""
+          if not end:
+              import datetime as dt
+              end = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+          start_override = (os.environ.get("START_OVERRIDE") or "").strip()
+          set_override = (os.environ.get("SET_OVERRIDE") or "").strip().upper()
+
+          targets = []
+          if set_override:
+              start = start_override or pointer.get("start_date")
+              if pointer.get("dual_active") and isinstance(pointer.get("outgoing_set"), dict):
+                  out = pointer["outgoing_set"]
+                  if str(out.get("set_code") or "").upper() == set_override:
+                      start = start_override or out.get("start_date") or start
+              targets.append({"set_code": set_override, "start_date": start})
+          else:
+              primary = {
+                  "set_code": str(pointer.get("set_code") or "").upper(),
+                  "start_date": start_override or pointer.get("start_date"),
+              }
+              if primary["set_code"]:
+                  targets.append(primary)
+              if pointer.get("dual_active") and isinstance(pointer.get("outgoing_set"), dict):
+                  out = pointer["outgoing_set"]
+                  code = str(out.get("set_code") or "").upper()
+                  if code:
+                      targets.append(
+                          {
+                              "set_code": code,
+                              "start_date": start_override or out.get("start_date"),
+                          }
+                      )
+
+          if not targets:
+              print("error: no active sets found in docs/data/current-set.json", file=sys.stderr)
+              sys.exit(1)
+
+          for row in targets:
+              code = row["set_code"]
+              start = row.get("start_date")
+              cmd = [
+                  "python3",
+                  "scripts/refresh_data.py",
+                  "--set",
+                  code,
+                  "--format",
+                  fmt,
+                  "--end-date",
+                  end,
+              ]
+              if start:
+                  cmd.extend(["--start-date", str(start)])
+              print("+", " ".join(cmd), flush=True)
+              subprocess.check_call(cmd)
+          PY
 
       - name: Commit updated JSON (if changed)
         run: |
@@ -50,6 +121,10 @@ jobs:
           if git diff --staged --quiet; then
             echo "No data changes."
           else
-            git commit -m "data: refresh $(echo "${{ github.event.inputs.set || 'TRK' }}" | tr '[:lower:]' '[:upper:]') Limited ratings"
+            LABEL=$(python3 -c "import json; p=json.load(open('docs/data/current-set.json')); codes=[p.get('set_code') or ''];
+o=p.get('outgoing_set') or {};
+codes += [o.get('set_code')] if p.get('dual_active') and o.get('set_code') else [];
+print('+'.join(c for c in codes if c))")
+            git commit -m "data: refresh ${LABEL} Limited ratings"
             git push
           fi

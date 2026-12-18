@@ -29,8 +29,18 @@ These are **not** a stats dashboard. Each Limited guide is the ten-minute set tu
 No secrets in the repo. No LLM or paid API keys required in CI. Optional LLM tooling for agents is documented in the skill only.
 
 ```bash
-# Refresh Limited data for the current set
+# Check Scryfall set status vs current-set + archives
+python3 scripts/check_set_status.py
+
+# Refresh Limited data for the current set (start_date from docs/data/current-set.json in CI)
 python3 scripts/refresh_data.py --set TRK --start-date 2026-11-10 --end-date 2026-12-17
+
+# Dual-active spoiler → launch (archives outgoing only on finalize)
+# python3 scripts/refresh_data.py --enter-dual-active --incoming CODE --guide-slug slug --start-date YYYY-MM-DD
+# python3 scripts/refresh_data.py --finalize-launch --freeze-date YYYY-MM-DD
+
+# Dry-run set lifecycle transitions (does not touch live Star Trek state)
+python3 scripts/test_set_lifecycle.py
 
 # Rebuild the live notebook site
 python3 scripts/build_home.py
@@ -62,6 +72,9 @@ docs/
   fracture/ hobbit/ …        # archives (notebook chrome)
 scripts/
   refresh_data.py
+  check_set_status.py
+  lib_set_state.py
+  test_set_lifecycle.py
   validate_decklist.py
   build_home.py
   build_star_trek_guide.py

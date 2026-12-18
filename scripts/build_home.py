@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import sys
 from pathlib import Path
@@ -10,12 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib_notebook import (  # noqa: E402
+    active_limited_sets,
     format_long_date,
     last_updated_label,
     latest_offbeat_edition,
     latest_offbeat_href,
     lede,
-    limited_guide_href,
     load_current_set,
     load_limited_archives,
     notebook_close,
@@ -85,18 +86,73 @@ def pick_hero(cards: list[dict], cardmap: dict) -> tuple[str, str, str]:
     return name, art, uri
 
 
+def load_set_payload(data_dir: str) -> tuple[dict, list[dict], dict]:
+    """Return (meta, cards, cardmap) for a data_dir under docs/data/."""
+    path = DATA / data_dir
+    cards_payload = json.loads((path / "cards.json").read_text(encoding="utf-8"))
+    cardmap = json.loads((path / "cardmap.json").read_text(encoding="utf-8"))
+    meta = cards_payload.get("meta") or json.loads((path / "meta.json").read_text(encoding="utf-8"))
+    cards = cards_payload.get("cards") or []
+    return meta, cards, cardmap
+
+
+def limited_home_links(current: dict, depth: int = 0) -> str:
+    """One or two Limited home-link tiles (single-active or dual-active)."""
+    rows = active_limited_sets()
+    dual = bool(current.get("dual_active")) and len(rows) >= 2
+    blocks: list[str] = []
+    for row in rows:
+        slug = row.get("guide_slug") or "star-trek"
+        href = f"./{slug}/" if depth == 0 else f"{'../' * depth}{slug}/"
+        name = html.escape(str(row.get("set_name") or row.get("set_code") or "Limited"))
+        role = row.get("role") or "primary"
+        if dual and role == "primary":
+            kicker = "Limited · incoming (default)"
+            desc = (
+                "New set tutor for Draft and Sealed. Default Limited landing while "
+                "spoilers finish and Arena launches."
+            )
+        elif dual and role == "outgoing":
+            kicker = "Limited · still on Arena"
+            desc = (
+                "Outgoing set remains active until the new Premier Draft launches. "
+                "Draft and Sealed strategy with 17Lands grades."
+            )
+        else:
+            kicker = "Limited · current"
+            desc = (
+                "Draft and Sealed strategy, color-pair chart, and a cheat sheet "
+                "graded from 17Lands."
+            )
+        blocks.append(
+            f"""          <a class="home-link" href="{html.escape(href)}">
+            <span class="kicker">{html.escape(kicker)}</span>
+            <strong>{name} · Draft &amp; Sealed</strong>
+            <span class="desc">{html.escape(desc)}</span>
+          </a>"""
+        )
+    return "\n".join(blocks)
+
+
 def build() -> str:
     current = load_current_set()
-    data_dir = DATA / current["data_dir"]
-    cards_payload = json.loads((data_dir / "cards.json").read_text(encoding="utf-8"))
-    cardmap = json.loads((data_dir / "cardmap.json").read_text(encoding="utf-8"))
-    meta = cards_payload.get("meta") or json.loads((data_dir / "meta.json").read_text(encoding="utf-8"))
-    cards = cards_payload.get("cards") or []
-    hero_name, hero_art, _hero_uri = pick_hero(cards, cardmap)
+    data_dir = str(current.get("data_dir") or "trk")
+    meta, cards, cardmap = load_set_payload(data_dir)
+    # If the primary (incoming) set has no art yet, fall back to outgoing for the hero.
+    try:
+        hero_name, hero_art, _hero_uri = pick_hero(cards, cardmap)
+        set_name_for_hero = current.get("set_name") or (meta.get("set") or {}).get("name") or current["set_code"]
+    except SystemExit:
+        outgoing = current.get("outgoing_set") if current.get("dual_active") else None
+        if isinstance(outgoing, dict) and outgoing.get("data_dir"):
+            meta_out, cards_out, cardmap_out = load_set_payload(str(outgoing["data_dir"]))
+            hero_name, hero_art, _hero_uri = pick_hero(cards_out, cardmap_out)
+            set_name_for_hero = outgoing.get("set_name") or (meta_out.get("set") or {}).get("name") or outgoing.get("set_code")
+        else:
+            raise
 
     set_name = current.get("set_name") or (meta.get("set") or {}).get("name") or current["set_code"]
     as_of = meta.get("as_of_label") or (meta.get("generated_at") or "")[:10]
-    guide_href = limited_guide_href(0)
     offbeat_href = latest_offbeat_href(0)
     edition = latest_offbeat_edition() or as_of
     updated = last_updated_label()
@@ -108,6 +164,21 @@ def build() -> str:
         )
         for row in load_limited_archives()
     )
+
+    dual = bool(current.get("dual_active"))
+    if dual:
+        outgoing = current.get("outgoing_set") or {}
+        meta_line = (
+            f"Dual-active Limited · default {set_name} · "
+            f"still on Arena {outgoing.get('set_name') or outgoing.get('set_code')} · "
+            f"data {as_of}"
+        )
+        open_deck = "Incoming default set, outgoing Arena set, and this week’s Bo1 off-meta spotlight."
+    else:
+        meta_line = f"Current Limited set · {set_name} · data {as_of}"
+        open_deck = "Current set guide and this week’s Bo1 off-meta spotlight."
+
+    limited_links = limited_home_links(current, depth=0)
 
     return (
         notebook_head(
@@ -124,24 +195,20 @@ def build() -> str:
         + photo_clip(
             src=hero_art,
             alt=f"Art from {hero_name}",
-            caption=f"taped-in art_crop · {hero_name} · {set_name} · Scryfall",
+            caption=f"taped-in art_crop · {hero_name} · {set_name_for_hero} · Scryfall",
         )
         + lede(
             title=HOME_H1,
             stand=HOME_STAND,
-            meta=f"Current Limited set · {set_name} · data {as_of}",
+            meta=meta_line,
         )
         + f"""
       <section class="sheet" id="now">
         <h2>Open now</h2>
-        <p class="deck">Current set guide and this week’s Bo1 off-meta spotlight.</p>
+        <p class="deck">{open_deck}</p>
         <p class="updated"><em>{updated}</em></p>
         <div class="home-links">
-          <a class="home-link" href="{guide_href}">
-            <span class="kicker">Limited · current</span>
-            <strong>{set_name} · Draft &amp; Sealed</strong>
-            <span class="desc">Draft and Sealed strategy, color-pair chart, and a cheat sheet graded from 17Lands.</span>
-          </a>
+{limited_links}
           <a class="home-link" href="{offbeat_href}">
             <span class="kicker">Standard BO1 · week of {edition}</span>
             <strong>Bo1 Off-Meta</strong>
