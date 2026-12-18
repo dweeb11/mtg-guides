@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from lib_cards import card_anchor, load_cardmap  # noqa: E402
 from lib_notebook import (  # noqa: E402
+    dual_active_cross_link,
     lede,
     notebook_close,
     notebook_head,
@@ -230,6 +231,7 @@ def build_hub() -> str:
             stand="Strategies for draft and sealed based on research.",
             meta=f"{GAMES:,} games · baseline {BASELINE:.1f}% · data {GENERATED} · Premier Draft through Feb 2, 2027",
         )
+        + dual_active_cross_link(depth=1, current_slug="star-trek")
         + format_tabs(active="hub", depth=1)
         + f"""
       <section class="sheet" id="primer">

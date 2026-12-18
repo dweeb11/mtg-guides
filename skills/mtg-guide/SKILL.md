@@ -1,7 +1,7 @@
 ---
 name: mtg-guide
 description: Build and maintain verified, clickable HTML strategy guides for Magic: The Gathering. Limited set tutors and weekly Standard BO1 off-meta spotlights. Uses Scryfall card images, versioned Scryfall/17Lands JSON, and agent-authored prose. Use when the user asks for an MTG draft/sealed guide, set tutor refresh, Standard offbeat spotlight, or names a set.
-version: 1.2.0
+version: 1.3.0
 author: dweeb11
 license: MIT
 metadata:
@@ -18,8 +18,21 @@ metadata:
 
 - **Limited:** a short set tutor for draft and sealed: not a 17Lands clone or KPI dashboard.
 - **Standard BO1 spotlight:** weekly off-meta decks that still hold up (control / superfriends especially welcome).
+- **Formats in scope:** Limited (Draft and Sealed) and Standard Bo1 Off-Meta only.
 - **Visual:** the live site is the **notebook** (`docs/assets/notebook.css`): charcoal page by default, cool off-white toggle. Real Scryfall card images throughout. Archived A–G previews (including cinematic D) live under `docs/archive/styles/` and are not linked from nav. Avoid AI-dashboard tells: no KPI stat tiles, gradient headlines, glowing cards, all-caps eyebrows on every section, or pill clusters.
 - Later phase (not yet): draft coaching from uploaded 17Lands/Arena pick logs. Keep `draft_support` in `meta.json` reserved; do not build coaching UI yet.
+
+## Weekly update criteria
+
+Check weekly across Scryfall, 17Lands, and the wider research sources (Reddit, X, MTGGoldfish, Untapped, MTGAZone, AetherHub, YouTube, Wizards, Limited podcasts). **Only rebuild or rewrite guide prose when new information shifts strategies or decks.** Fresh JSON alone is not a reason to rewrite teaching copy.
+
+Practical bar for a Limited or Bo1 Off-Meta rewrite:
+
+1. Tier lists / pair win rates overturn prior advice, or
+2. A new off-meta deck earns a spotlight slot, or an existing pick drops out, or
+3. Set rotation / dual-active status changes the landing page or archives.
+
+Otherwise: refresh data JSON if needed, leave prose alone, keep the on-page data stamp honest.
 
 ## Writing style (hard rules)
 
@@ -50,10 +63,14 @@ docs/star-trek/              # Limited hub (shared rankings + overview)
 docs/star-trek/draft/        # Draft strategy + archetype filters
 docs/star-trek/sealed/       # Sealed pool-building strategy
 docs/standard-bo1-offbeat/   # weekly editions (notebook)
+docs/data/current-set.json   # active Limited set(s); optional dual-active outgoing_set
 docs/data/limited-archives.json  # frozen Limited guides (homepage Archives)
 docs/data/<set>/             # refresh_data.py output (committed); never rewrite archived sets
 docs/data/standard/<YYYY-MM-DD>/  # Arena lists + cardmap.json
 scripts/refresh_data.py
+scripts/check_set_status.py      # Scryfall set status vs current + archives
+scripts/lib_set_state.py         # current-set / dual-active / archive helpers
+scripts/test_set_lifecycle.py    # dry-run single / dual / launch transitions
 scripts/validate_decklist.py
 scripts/lib_notebook.py
 scripts/build_home.py
@@ -64,17 +81,46 @@ scripts/build_style_variants.py   # rebuilds archive A–C
 scripts/build_bold_styles.py      # rebuilds archive D–G
 ```
 
-Landing page and guides share the notebook chrome. Weekly refreshes rebuild via `build_star_trek_guide.py` / `build_standard_spotlight.py`.
+Landing page and guides share the notebook chrome. Weekly refreshes rebuild via `build_star_trek_guide.py` / `build_standard_spotlight.py` only when strategies or decks shift (see **Weekly update criteria**).
 
 ---
 
-**Archives:** past Limited guides are listed in `docs/data/limited-archives.json` and frozen. `refresh_data.py` refuses archived set codes; rotating to a new `--set` appends the outgoing guide to that registry with a freeze date.
+**Archives:** past Limited guides are listed in `docs/data/limited-archives.json` and frozen. `refresh_data.py` refuses archived set codes and never rewrites frozen rows. Use `--finalize-launch` (not a plain `--set` refresh) to archive the outgoing set.
+
+## Limited set lifecycle (spoiler → dual-active → launch)
+
+`docs/data/current-set.json` holds the active Limited pointer:
+
+- **Single-active (today):** top-level fields for Star Trek (`TRK`) plus `start_date` (Arena window start). No `outgoing_set`.
+- **Dual-active:** top-level fields are the **incoming** spoiled set (default Limited landing). `dual_active: true` and `outgoing_set` keep the still-playable Arena set active until launch.
+
+Flow:
+
+1. **Detect fully spoiled incoming set.** Run `python3 scripts/check_set_status.py` (also logged by the Monday workflow). It queries Scryfall `/sets`, compares against `current-set.json` and `limited-archives.json`, and reports upcoming expansions that look fully spoiled plus whether launch-day archive is due.
+2. **Enter dual-active.** New set pages become the default Limited landing; outgoing set stays active and linked from the homepage / Limited hub.
+   ```bash
+   python3 scripts/refresh_data.py --enter-dual-active --incoming CODE \
+     --guide-slug your-slug --start-date YYYY-MM-DD
+   ```
+   Pre-launch: Scryfall cards/images are written even when 17Lands has no Premier Draft data yet (grades stay unrated; refresh does not fail).
+3. **Keep both active until launch.** Weekly CI refreshes every active set from `current-set.json` (primary + outgoing). Homepage shows incoming as default and outgoing as still on Arena.
+4. **Finalize launch.** Freeze the outgoing set into `docs/data/limited-archives.json` with `freeze_date` (same shape as Reality Fracture / The Hobbit). Leave only the launched set active.
+   ```bash
+   python3 scripts/refresh_data.py --finalize-launch --freeze-date YYYY-MM-DD
+   ```
+
+Dry-run transitions without touching live Star Trek state:
+
+```bash
+python3 scripts/test_set_lifecycle.py
+```
 
 ## Limited pipeline
 
 ### A) Automated (no agent required)
 
 ```bash
+python3 scripts/check_set_status.py
 python3 scripts/refresh_data.py --set TRK --start-date YYYY-MM-DD --end-date YYYY-MM-DD
 ```
 
@@ -90,7 +136,7 @@ Writes under `docs/data/<set>/`:
 
 **Grading:** prefer `ever_drawn_win_rate` (GIH) when `n ≥ 500`; else fall back to deck `win_rate` with `grade_metric` labeled. Baseline is 17Lands "All Decks" WR (usually ~55%), not 50%.
 
-**CI:** `.github/workflows/refresh-data.yml` runs weekly (Monday) and on `workflow_dispatch`. Commits JSON if changed. No API keys. No LLM. No X API from CI.
+**CI:** `.github/workflows/refresh-data.yml` runs weekly (Monday) and on `workflow_dispatch`. Reads active set(s) and `start_date` from `docs/data/current-set.json` (no hardcoded TRK). Logs `check_set_status.py`. Commits JSON if changed. No API keys. No LLM. No X API from CI. `workflow_dispatch` can still override `set`, `format`, `start_date`, and `end_date`.
 
 **Scryfall image rules (required):**
 
@@ -115,10 +161,11 @@ Writes under `docs/data/<set>/`:
 
 ### C) Weekly re-grade (agent + fresh JSON)
 
-1. Run `refresh_data.py` (or wait for the Action) and commit JSON.
-2. Diff `summary.json` / tier lists vs last week.
-3. Update prose only where numbers overturn advice.
-4. Rebuild; bump on-page data stamp (live from JSON when wired).
+1. Run `check_set_status.py` and `refresh_data.py` (or wait for the Action) and commit JSON.
+2. Diff `summary.json` / tier lists vs last week; skim wider sources (see **Research sources**).
+3. Update prose **only** where new information shifts strategies or decks (see **Weekly update criteria**).
+4. If status recommends dual-active or finalize-launch, follow **Limited set lifecycle** above before rewriting set pages.
+5. Rebuild only when prose or landing links change; keep on-page data stamps honest.
 
 ### Limited sections checklist
 
@@ -221,8 +268,10 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 
 ## Verification
 
-- [ ] Current Limited set researched (not assumed)
+- [ ] Current Limited set researched (not assumed); `check_set_status.py` reviewed
 - [ ] `refresh_data.py` run; JSON committed; `generated_at` visible
+- [ ] Prose rebuilt only when strategies or decks shifted
+- [ ] Dual-active / finalize-launch used for set rotation (never rewrite frozen archives)
 - [ ] Guides show Scryfall `art_crop` heroes and `normal` faces; Scryfall credited
 - [ ] Hub / Draft / Sealed pages present; hub URL still works
 - [ ] Color pairs render as scatter (not table); archetype filters sit in-section
@@ -232,4 +281,5 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 - [ ] Fan Content Policy footer present
 - [ ] Spotlight lists validate 60 + Standard-legal
 - [ ] README + this skill match the pipeline
+- [ ] `python3 scripts/test_set_lifecycle.py` passes
 - [ ] Draft-coaching fields reserved only (not implemented)

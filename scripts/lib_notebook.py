@@ -4,9 +4,21 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib_set_state import (  # noqa: E402
+    active_set_rows as _active_set_rows,
+    archived_codes as _archived_codes,
+    archived_data_dirs as _archived_data_dirs,
+    archived_guide_slugs as _archived_guide_slugs,
+    load_current_set as _load_current_set,
+    load_limited_archives as _load_limited_archives_doc,
+    normalize_current_set,
+)
+
 DATA = ROOT / "docs" / "data"
 CURRENT_SET = DATA / "current-set.json"
 LIMITED_ARCHIVES = DATA / "limited-archives.json"
@@ -26,28 +38,65 @@ def depth_prefix(depth: int) -> str:
 
 
 def load_current_set() -> dict:
-    """Active Limited set pointer (written by refresh_data)."""
+    """Active Limited set pointer (written by refresh_data / set lifecycle CLI)."""
     if CURRENT_SET.exists():
-        return json.loads(CURRENT_SET.read_text(encoding="utf-8"))
+        return _load_current_set(CURRENT_SET)
     meta_path = DATA / "trk" / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     set_info = meta.get("set") or {}
-    pointer = {
-        "set_code": set_info.get("code") or "TRK",
-        "data_dir": "trk",
-        "set_name": set_info.get("name") or "Star Trek",
-        "guide_href": f"./{set_info.get('slug') or 'star-trek'}/",
-        "guide_slug": set_info.get("slug") or "star-trek",
-    }
+    pointer = normalize_current_set(
+        {
+            "set_code": set_info.get("code") or "TRK",
+            "data_dir": "trk",
+            "set_name": set_info.get("name") or "Star Trek",
+            "guide_href": f"./{set_info.get('slug') or 'star-trek'}/",
+            "guide_slug": set_info.get("slug") or "star-trek",
+            "start_date": "2026-11-10",
+        }
+    )
     CURRENT_SET.write_text(json.dumps(pointer, indent=2) + "\n", encoding="utf-8")
     return pointer
 
 
+def active_limited_sets() -> list[dict]:
+    """Primary (default Limited landing) first; outgoing second when dual-active."""
+    return _active_set_rows(load_current_set())
+
+
 def limited_guide_href(depth: int) -> str:
-    """Relative link to the current Limited guide (follows current-set.json)."""
+    """Relative link to the default Limited guide (primary in current-set.json)."""
     current = load_current_set()
     slug = current.get("guide_slug") or "star-trek"
     return f"{depth_prefix(depth)}{slug}/"
+
+
+def guide_href_for_slug(slug: str, depth: int) -> str:
+    return f"{depth_prefix(depth)}{slug}/"
+
+
+def dual_active_cross_link(*, depth: int, current_slug: str) -> str:
+    """HTML paragraph linking the other active Limited set, or empty when single-active."""
+    current = load_current_set()
+    if not current.get("dual_active"):
+        return ""
+    rows = active_limited_sets()
+    other = next(
+        (row for row in rows if row.get("guide_slug") and row.get("guide_slug") != current_slug),
+        None,
+    )
+    if not other:
+        return ""
+    href = guide_href_for_slug(str(other["guide_slug"]), depth)
+    name = html.escape(str(other.get("set_name") or other.get("set_code") or "other set"))
+    role = other.get("role")
+    if role == "outgoing":
+        label = f"Still on Arena: {name} Limited guide"
+    else:
+        label = f"Incoming Limited set: {name}"
+    return (
+        f'<p class="dual-active-link"><a href="{html.escape(href)}">'
+        f"{html.escape(label)}</a></p>\n"
+    )
 
 
 def latest_offbeat_edition() -> str | None:
@@ -89,27 +138,20 @@ def format_long_date(ymd: str) -> str:
 
 def load_limited_archives() -> list[dict]:
     """Frozen Limited set guides for the homepage Archives list."""
-    if not LIMITED_ARCHIVES.exists():
-        return []
-    payload = json.loads(LIMITED_ARCHIVES.read_text(encoding="utf-8"))
-    rows = payload.get("archives") or []
+    rows = _load_limited_archives_doc(LIMITED_ARCHIVES).get("archives") or []
     return sorted(rows, key=lambda row: row.get("freeze_date") or "", reverse=True)
 
 
 def archived_set_codes() -> set[str]:
-    return {
-        str(row.get("set_code") or "").upper()
-        for row in load_limited_archives()
-        if row.get("set_code")
-    }
+    return _archived_codes(LIMITED_ARCHIVES)
 
 
 def archived_guide_slugs() -> set[str]:
-    return {str(row.get("guide_slug") or "") for row in load_limited_archives() if row.get("guide_slug")}
+    return _archived_guide_slugs(LIMITED_ARCHIVES)
 
 
 def archived_data_dirs() -> set[str]:
-    return {str(row.get("data_dir") or "") for row in load_limited_archives() if row.get("data_dir")}
+    return _archived_data_dirs(LIMITED_ARCHIVES)
 
 
 def last_updated_label() -> str:
@@ -120,15 +162,24 @@ def last_updated_label() -> str:
         parsed = _parse_ymd(current.get(key) if isinstance(current.get(key), str) else None)
         if parsed:
             candidates.append(parsed)
-    data_dir = current.get("data_dir")
-    if data_dir:
-        meta_path = DATA / data_dir / "meta.json"
-        if meta_path.exists():
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
-            for key in ("as_of_label", "generated_at"):
-                parsed = _parse_ymd(meta.get(key) if isinstance(meta.get(key), str) else None)
-                if parsed:
-                    candidates.append(parsed)
+    outgoing = current.get("outgoing_set") if current.get("dual_active") else None
+    if isinstance(outgoing, dict):
+        for key in ("as_of_label", "generated_at"):
+            parsed = _parse_ymd(outgoing.get(key) if isinstance(outgoing.get(key), str) else None)
+            if parsed:
+                candidates.append(parsed)
+    for row in active_limited_sets():
+        data_dir = row.get("data_dir")
+        if not data_dir:
+            continue
+        meta_path = DATA / str(data_dir) / "meta.json"
+        if not meta_path.exists():
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        for key in ("as_of_label", "generated_at"):
+            parsed = _parse_ymd(meta.get(key) if isinstance(meta.get(key), str) else None)
+            if parsed:
+                candidates.append(parsed)
     edition = latest_offbeat_edition()
     if edition:
         candidates.append(edition)
@@ -140,6 +191,9 @@ def last_updated_label() -> str:
 
 def site_nav_links(*, depth: int, extra_html: str = "") -> str:
     """Sitewide nav: Limited + Bo1 Off-Meta only.
+
+    Limited points at the default (primary) landing set. Dual-active siblings are
+    listed on the homepage and cross-linked from each Limited hub.
 
     Do not put page-level filters (Both/Draft/Sealed, archetype speed, etc.) in
     this bar. Pass extra_html only for other site destinations (e.g. Editions).

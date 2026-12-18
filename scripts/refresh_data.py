@@ -7,7 +7,15 @@ under docs/data/<set-code>/. Deterministic, re-runnable, no API keys required.
 Usage:
   python3 scripts/refresh_data.py --set TRK
   python3 scripts/refresh_data.py --set TRK --format PremierDraft
-  python3 scripts/refresh_data.py --set FRA --start-date 2026-09-29 --end-date 2026-10-07
+  python3 scripts/refresh_data.py --set TRK --start-date 2026-11-10 --end-date 2026-12-17
+
+  # Spoiler-to-launch lifecycle (does not freeze archives until finalize):
+  python3 scripts/refresh_data.py --enter-dual-active --incoming NAU \\
+      --guide-slug nauctis --start-date 2027-02-05
+  python3 scripts/refresh_data.py --finalize-launch --freeze-date 2027-02-05
+
+Pre-launch spoiled sets: Scryfall cards/images are still written when 17Lands
+has no Premier Draft data yet (grades stay unrated; refresh does not fail).
 
 Attribution / terms:
   - Scryfall: https://scryfall.com/docs/api (require User-Agent; respect rate limits)
@@ -20,7 +28,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import math
 import sys
 import time
 import urllib.error
@@ -30,10 +37,20 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_ROOT = ROOT / "docs" / "data"
-DOCS_ROOT = ROOT / "docs"
-CURRENT_SET_PATH = DATA_ROOT / "current-set.json"
-LIMITED_ARCHIVES_PATH = DATA_ROOT / "limited-archives.json"
+sys.path.insert(0, str(ROOT / "scripts"))
+from lib_set_state import (  # noqa: E402
+    DATA_ROOT,
+    active_set_rows,
+    archived_codes,
+    archived_data_dirs,
+    enter_dual_active,
+    finalize_launch,
+    load_current_set,
+    set_pointer_fields,
+    update_active_pointer_meta,
+    write_json,
+)
+
 USER_AGENT = "mtg-guides/1.0 (https://github.com/dweeb11/mtg-guides; fan project; contact via GitHub issues)"
 MIN_GAMES_FOR_RATE = 500
 REQUEST_PAUSE_S = 0.12
@@ -106,6 +123,8 @@ def fetch_17lands_card_ratings(
     fmt: str,
     start_date: str | None,
     end_date: str | None,
+    *,
+    optional: bool = False,
 ) -> list[dict[str, Any]]:
     params: dict[str, str] = {"expansion": expansion.upper(), "format": fmt}
     if start_date:
@@ -113,8 +132,23 @@ def fetch_17lands_card_ratings(
     if end_date:
         params["end_date"] = end_date
     url = "https://www.17lands.com/card_ratings/data?" + urllib.parse.urlencode(params)
-    data = http_get_json(url)
+    try:
+        data = http_get_json(url)
+    except Exception as exc:  # noqa: BLE001 - pre-launch sets often have no 17Lands yet
+        if optional:
+            print(
+                f"warning: 17Lands card_ratings unavailable for {expansion}: {exc}",
+                file=sys.stderr,
+            )
+            return []
+        raise
     if not isinstance(data, list):
+        if optional:
+            print(
+                f"warning: unexpected 17Lands card_ratings payload for {expansion}: {type(data)}",
+                file=sys.stderr,
+            )
+            return []
         raise RuntimeError(f"Unexpected 17Lands card_ratings payload: {type(data)}")
     return data
 
@@ -125,6 +159,8 @@ def fetch_17lands_color_ratings(
     start_date: str | None,
     end_date: str | None,
     combine_splash: bool = True,
+    *,
+    optional: bool = False,
 ) -> list[dict[str, Any]]:
     params: dict[str, str] = {
         "expansion": expansion.upper(),
@@ -136,8 +172,23 @@ def fetch_17lands_color_ratings(
     if end_date:
         params["end_date"] = end_date
     url = "https://www.17lands.com/color_ratings/data?" + urllib.parse.urlencode(params)
-    data = http_get_json(url)
+    try:
+        data = http_get_json(url)
+    except Exception as exc:  # noqa: BLE001
+        if optional:
+            print(
+                f"warning: 17Lands color_ratings unavailable for {expansion}: {exc}",
+                file=sys.stderr,
+            )
+            return []
+        raise
     if not isinstance(data, list):
+        if optional:
+            print(
+                f"warning: unexpected 17Lands color_ratings payload for {expansion}: {type(data)}",
+                file=sys.stderr,
+            )
+            return []
         raise RuntimeError(f"Unexpected 17Lands color_ratings payload: {type(data)}")
     return data
 
@@ -322,12 +373,24 @@ def build_payload(
     fmt: str,
     start_date: str | None,
     end_date: str | None,
+    allow_missing_17lands: bool = True,
 ) -> dict[str, Any]:
     code = set_code.upper()
     scry_set = fetch_scryfall_set(code)
     scry_cards = fetch_scryfall_cards(code)
-    ratings = fetch_17lands_card_ratings(code, fmt, start_date, end_date)
-    colors = fetch_17lands_color_ratings(code, fmt, start_date, end_date)
+    ratings = fetch_17lands_card_ratings(
+        code, fmt, start_date, end_date, optional=allow_missing_17lands
+    )
+    colors = fetch_17lands_color_ratings(
+        code, fmt, start_date, end_date, optional=allow_missing_17lands
+    )
+    seventeenlands_available = bool(ratings) or bool(colors)
+    if allow_missing_17lands and not seventeenlands_available:
+        print(
+            f"note: no 17Lands Premier Draft data for {code} yet; "
+            "writing Scryfall cards/images with unrated grades",
+            file=sys.stderr,
+        )
     baseline, baseline_wins, baseline_games = compute_baseline(colors)
     rating_by_name = index_ratings(ratings)
 
@@ -445,11 +508,17 @@ def build_payload(
             "start_date": start_date,
             "end_date": end_date,
             "note": (
-                "Omitting start/end uses 17Lands default window for the expansion."
-                if not start_date and not end_date
-                else "Explicit date window passed to 17Lands."
+                "17Lands data not available yet (pre-launch or empty response); "
+                "Scryfall cards/images only."
+                if not seventeenlands_available
+                else (
+                    "Omitting start/end uses 17Lands default window for the expansion."
+                    if not start_date and not end_date
+                    else "Explicit date window passed to 17Lands."
+                )
             ),
         },
+        "seventeenlands_available": seventeenlands_available,
         "baseline": {
             "win_rate": baseline,
             "wins": baseline_wins,
@@ -547,125 +616,8 @@ def build_payload(
     }
 
 
-def write_json(path: Path, obj: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(obj, indent=2, sort_keys=False, ensure_ascii=False) + "\n"
-    path.write_text(text, encoding="utf-8")
-
-
-def load_limited_archives() -> dict[str, Any]:
-    if not LIMITED_ARCHIVES_PATH.exists():
-        return {
-            "schema": "mtg-guides.limited-archives.v1",
-            "notes": (
-                "Frozen Limited set guides. Weekly refresh must never rewrite these "
-                "guide folders or their data_dir."
-            ),
-            "archives": [],
-        }
-    return json.loads(LIMITED_ARCHIVES_PATH.read_text(encoding="utf-8"))
-
-
-def archived_codes() -> set[str]:
-    return {
-        str(row.get("set_code") or "").upper()
-        for row in (load_limited_archives().get("archives") or [])
-        if row.get("set_code")
-    }
-
-
-def archived_data_dirs() -> set[str]:
-    return {
-        str(row.get("data_dir") or "")
-        for row in (load_limited_archives().get("archives") or [])
-        if row.get("data_dir")
-    }
-
-
-def load_current_set_pointer() -> dict[str, Any] | None:
-    if not CURRENT_SET_PATH.exists():
-        return None
-    return json.loads(CURRENT_SET_PATH.read_text(encoding="utf-8"))
-
-
-def freeze_outgoing_set(outgoing: dict[str, Any], *, freeze_date: str) -> None:
-    """Snapshot the outgoing Limited guide into the archives registry (folders stay put)."""
-    code = str(outgoing.get("set_code") or "").upper()
-    if not code:
-        return
-    payload = load_limited_archives()
-    archives = payload.setdefault("archives", [])
-    if any(str(row.get("set_code") or "").upper() == code for row in archives):
-        return
-    slug = outgoing.get("guide_slug") or outgoing.get("data_dir") or code.lower()
-    archives.append(
-        {
-            "set_code": code,
-            "data_dir": outgoing.get("data_dir"),
-            "guide_slug": slug,
-            "title": outgoing.get("set_name") or code,
-            "freeze_date": freeze_date,
-            "href": f"./{slug}/",
-        }
-    )
-    write_json(LIMITED_ARCHIVES_PATH, payload)
-    guide_dir = DOCS_ROOT / str(slug)
-    if guide_dir.is_dir():
-        print(
-            f"froze Limited archive {code} → {guide_dir.relative_to(ROOT)} "
-            f"(freeze_date {freeze_date})",
-            file=sys.stderr,
-        )
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--set", required=True, help="Set code, e.g. TRK or FRA")
-    parser.add_argument(
-        "--format",
-        default="PremierDraft",
-        help="17Lands format / event_type (default: PremierDraft)",
-    )
-    parser.add_argument("--start-date", default=None, help="YYYY-MM-DD inclusive")
-    parser.add_argument("--end-date", default=None, help="YYYY-MM-DD inclusive")
-    parser.add_argument(
-        "--out-dir",
-        default=None,
-        help="Override output directory (default: docs/data/<set>)",
-    )
-    args = parser.parse_args(argv)
-
-    code = args.set.upper()
-    out_dir = Path(args.out_dir) if args.out_dir else DATA_ROOT / code.lower()
-
-    if code in archived_codes() or out_dir.name in archived_data_dirs():
-        print(
-            f"error: {code} is a frozen Limited archive. "
-            "Weekly refresh must not rewrite archived set data or guide folders. "
-            "See docs/data/limited-archives.json.",
-            file=sys.stderr,
-        )
-        return 2
-
-    current = load_current_set_pointer()
-    rotating = bool(current and str(current.get("set_code") or "").upper() not in ("", code))
-
-    print(f"Refreshing {code} ({args.format}) → {out_dir}", file=sys.stderr)
-    payload = build_payload(
-        set_code=code,
-        fmt=args.format,
-        start_date=args.start_date,
-        end_date=args.end_date,
-    )
-
-    meta = payload["meta"]
-    set_info = meta.get("set") or {}
-    freeze_date = meta.get("as_of_label") or (meta.get("generated_at") or "")[:10]
-
-    # New Premier Draft set: freeze the outgoing guide in place, then point current at the new set.
-    if rotating and current:
-        freeze_outgoing_set(current, freeze_date=freeze_date or iso_now()[:10])
-
+def write_refresh_outputs(out_dir: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    """Write versioned JSON under docs/data/<set>/. Returns cardmap."""
     write_json(out_dir / "meta.json", payload["meta"])
     write_json(out_dir / "cards.json", {"meta": payload["meta"], "cards": payload["cards"]})
     write_json(out_dir / "summary.json", {"meta": payload["meta"], **payload["summary"]})
@@ -673,8 +625,6 @@ def main(argv: list[str] | None = None) -> int:
         out_dir / "color_ratings.json",
         {"meta": payload["meta"], "rows": payload["color_ratings_raw"]},
     )
-
-    # Lightweight card map for Scryfall hover wiring in guides.
     cardmap = {
         c["name"]: {
             "uri": c.get("scryfall_uri"),
@@ -690,20 +640,148 @@ def main(argv: list[str] | None = None) -> int:
         if c.get("name")
     }
     write_json(out_dir / "cardmap.json", cardmap)
+    return cardmap
 
-    # Pointer for homepage hero + current-guide links (rebuild home after refresh).
-    write_json(
-        CURRENT_SET_PATH,
-        {
-            "set_code": code,
-            "data_dir": out_dir.name,
-            "set_name": set_info.get("name") or code,
-            "guide_slug": set_info.get("slug") or out_dir.name,
-            "guide_href": f"./{set_info.get('slug') or out_dir.name}/",
-            "generated_at": meta.get("generated_at"),
-            "as_of_label": meta.get("as_of_label"),
-        },
+
+def cmd_enter_dual_active(args: argparse.Namespace) -> int:
+    incoming_code = args.incoming.upper()
+    if incoming_code in archived_codes():
+        print(
+            f"error: {incoming_code} is a frozen Limited archive.",
+            file=sys.stderr,
+        )
+        return 2
+
+    out_dir = Path(args.out_dir) if args.out_dir else DATA_ROOT / incoming_code.lower()
+    guide_slug = args.guide_slug
+    set_name = args.set_name
+    start_date = args.start_date
+
+    if args.refresh_incoming:
+        print(
+            f"Refreshing incoming {incoming_code} (Scryfall; 17Lands optional) → {out_dir}",
+            file=sys.stderr,
+        )
+        payload = build_payload(
+            set_code=incoming_code,
+            fmt=args.format,
+            start_date=args.start_date,
+            end_date=args.end_date,
+            allow_missing_17lands=True,
+        )
+        write_refresh_outputs(out_dir, payload)
+        set_info = (payload["meta"].get("set") or {})
+        guide_slug = guide_slug or set_info.get("slug") or out_dir.name
+        set_name = set_name or set_info.get("name") or incoming_code
+        start_date = start_date or set_info.get("released_at")
+        generated_at = payload["meta"].get("generated_at")
+        as_of_label = payload["meta"].get("as_of_label")
+    else:
+        # Lightweight Scryfall set lookup for names/dates without full card pull.
+        scry_set = fetch_scryfall_set(incoming_code)
+        guide_slug = guide_slug or (
+            str(scry_set.get("name") or incoming_code).lower().replace(" ", "-").replace(":", "")
+        )
+        set_name = set_name or scry_set.get("name") or incoming_code
+        start_date = start_date or scry_set.get("released_at")
+        generated_at = None
+        as_of_label = None
+        out_dir = Path(args.out_dir) if args.out_dir else DATA_ROOT / incoming_code.lower()
+
+    pointer = enter_dual_active(
+        incoming=set_pointer_fields(
+            set_code=incoming_code,
+            data_dir=out_dir.name,
+            set_name=str(set_name),
+            guide_slug=str(guide_slug),
+            start_date=start_date,
+            generated_at=generated_at,
+            as_of_label=as_of_label,
+        )
     )
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "action": "enter-dual-active",
+                "primary": pointer.get("set_code"),
+                "outgoing": (pointer.get("outgoing_set") or {}).get("set_code"),
+                "dual_active": True,
+                "start_date": pointer.get("start_date"),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_finalize_launch(args: argparse.Namespace) -> int:
+    freeze_date = args.freeze_date or iso_now()[:10]
+    before = load_current_set()
+    outgoing = (before.get("outgoing_set") or {}).get("set_code")
+    pointer = finalize_launch(freeze_date=freeze_date)
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "action": "finalize-launch",
+                "active": pointer.get("set_code"),
+                "archived": outgoing,
+                "freeze_date": freeze_date,
+                "dual_active": False,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_refresh(args: argparse.Namespace) -> int:
+    code = args.set.upper()
+    out_dir = Path(args.out_dir) if args.out_dir else DATA_ROOT / code.lower()
+
+    if code in archived_codes() or out_dir.name in archived_data_dirs():
+        print(
+            f"error: {code} is a frozen Limited archive. "
+            "Weekly refresh must not rewrite archived set data or guide folders. "
+            "See docs/data/limited-archives.json.",
+            file=sys.stderr,
+        )
+        return 2
+
+    print(f"Refreshing {code} ({args.format}) → {out_dir}", file=sys.stderr)
+    payload = build_payload(
+        set_code=code,
+        fmt=args.format,
+        start_date=args.start_date,
+        end_date=args.end_date,
+        allow_missing_17lands=True,
+    )
+
+    meta = payload["meta"]
+    set_info = meta.get("set") or {}
+    write_refresh_outputs(out_dir, payload)
+
+    # Update pointer metadata only when this set is already active (primary or outgoing).
+    # Never auto-freeze or replace the pointer here; use --enter-dual-active / --finalize-launch.
+    active_codes = {row["set_code"] for row in active_set_rows()}
+    if code in active_codes:
+        update_active_pointer_meta(
+            set_code=code,
+            set_name=set_info.get("name") or code,
+            generated_at=meta.get("generated_at"),
+            as_of_label=meta.get("as_of_label"),
+            start_date=args.start_date,
+            guide_slug=set_info.get("slug") or out_dir.name,
+            data_dir=out_dir.name,
+        )
+    else:
+        print(
+            f"note: {code} is not an active set in current-set.json; "
+            "data written but pointer unchanged. "
+            "Use --enter-dual-active to promote a spoiled incoming set.",
+            file=sys.stderr,
+        )
 
     print(
         json.dumps(
@@ -713,14 +791,97 @@ def main(argv: list[str] | None = None) -> int:
                 "generated_at": meta["generated_at"],
                 "cards": meta["counts"]["cards"],
                 "graded": meta["counts"]["graded"],
+                "seventeenlands_available": meta.get("seventeenlands_available", True),
                 "baseline_win_rate": round(meta["baseline"]["win_rate"], 4),
                 "baseline_games": meta["baseline"]["games"],
                 "out_dir": str(out_dir.relative_to(ROOT)),
+                "active_sets": [row["set_code"] for row in active_set_rows()],
             },
             indent=2,
         )
     )
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--enter-dual-active",
+        action="store_true",
+        help=(
+            "Promote --incoming to the default Limited landing and keep the current "
+            "set as outgoing_set (do not archive yet)"
+        ),
+    )
+    mode.add_argument(
+        "--finalize-launch",
+        action="store_true",
+        help=(
+            "On launch day: freeze outgoing_set into limited-archives.json and leave "
+            "only the launched set active"
+        ),
+    )
+
+    parser.add_argument("--set", default=None, help="Set code to refresh, e.g. TRK")
+    parser.add_argument(
+        "--incoming",
+        default=None,
+        help="Incoming set code for --enter-dual-active",
+    )
+    parser.add_argument(
+        "--guide-slug",
+        default=None,
+        help="Guide folder slug for incoming set (default: Scryfall name slug)",
+    )
+    parser.add_argument(
+        "--set-name",
+        default=None,
+        help="Display name override for --enter-dual-active",
+    )
+    parser.add_argument(
+        "--refresh-incoming",
+        action="store_true",
+        default=True,
+        help="When entering dual-active, also pull Scryfall (+ optional 17Lands) for incoming (default)",
+    )
+    parser.add_argument(
+        "--no-refresh-incoming",
+        action="store_false",
+        dest="refresh_incoming",
+        help="Skip data pull during --enter-dual-active (pointer only)",
+    )
+    parser.add_argument(
+        "--freeze-date",
+        default=None,
+        help="YYYY-MM-DD for --finalize-launch (default: today UTC)",
+    )
+    parser.add_argument(
+        "--format",
+        default="PremierDraft",
+        help="17Lands format / event_type (default: PremierDraft)",
+    )
+    parser.add_argument("--start-date", default=None, help="YYYY-MM-DD inclusive")
+    parser.add_argument("--end-date", default=None, help="YYYY-MM-DD inclusive")
+    parser.add_argument(
+        "--out-dir",
+        default=None,
+        help="Override output directory (default: docs/data/<set>)",
+    )
+    args = parser.parse_args(argv)
+
+    if args.enter_dual_active:
+        if not args.incoming:
+            parser.error("--enter-dual-active requires --incoming SET")
+        return cmd_enter_dual_active(args)
+    if args.finalize_launch:
+        return cmd_finalize_launch(args)
+    if not args.set:
+        parser.error("--set is required unless using --enter-dual-active or --finalize-launch")
+    return cmd_refresh(args)
 
 
 if __name__ == "__main__":
