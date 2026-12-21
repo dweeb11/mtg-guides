@@ -121,10 +121,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No data changes."
           else
-            LABEL=$(python3 -c "import json; p=json.load(open('docs/data/current-set.json')); codes=[p.get('set_code') or ''];
-o=p.get('outgoing_set') or {};
-codes += [o.get('set_code')] if p.get('dual_active') and o.get('set_code') else [];
-print('+'.join(c for c in codes if c))")
+            LABEL=$(python3 -c "import json; p=json.load(open('docs/data/current-set.json')); codes=[p.get('set_code') or '']; o=p.get('outgoing_set') or {}; codes += [o.get('set_code')] if p.get('dual_active') and o.get('set_code') else []; print('+'.join(c for c in codes if c))")
             git commit -m "data: refresh ${LABEL} Limited ratings"
             git push
           fi

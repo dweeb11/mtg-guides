@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-17T08:09:44Z",
+    "generated_at": "2026-12-21T16:11:31Z",
     "set": {
       "code": "TRK",
       "name": "Star Trek",
@@ -14,13 +14,14 @@
     "format": "PremierDraft",
     "window": {
       "start_date": "2026-11-10",
-      "end_date": "2026-12-17",
+      "end_date": "2026-12-21",
       "note": "Explicit date window passed to 17Lands."
     },
+    "seventeenlands_available": true,
     "baseline": {
-      "win_rate": 0.5504217202626015,
-      "wins": 247332,
-      "games": 449350,
+      "win_rate": 0.550689588107459,
+      "wins": 260496,
+      "games": 473036,
       "explanation": "17Lands users win more than 50%; compare cards and pairs to this baseline, not coin-flip. A card at baseline is average."
     },
     "grading": {
@@ -51,8 +52,8 @@
     },
     "counts": {
       "cards": 342,
-      "graded": 122,
-      "provisional_or_unrated": 220
+      "graded": 117,
+      "provisional_or_unrated": 225
     },
     "draft_support": {
       "schema": "mtg-guides.draft_support.v0",
@@ -60,267 +61,267 @@
       "notes": "Later phase: attach 17Lands/Arena draft-log pick sequences and coaching summaries here. Do not invent fields in CI.",
       "pick_log_refs": []
     },
-    "as_of_label": "2026-12-17"
+    "as_of_label": "2026-12-21"
   },
   "rows": [
     {
       "is_summary": true,
       "color_name": "Mono-color",
       "short_name": 1,
-      "wins": 6348,
-      "games": 11088
+      "wins": 6672,
+      "games": 11669
     },
     {
       "is_summary": false,
       "color_name": "Mono-White",
       "short_name": "W",
-      "wins": 635,
-      "games": 1117
+      "wins": 684,
+      "games": 1206
     },
     {
       "is_summary": false,
       "color_name": "Mono-Blue",
       "short_name": "U",
-      "wins": 572,
-      "games": 1171
+      "wins": 596,
+      "games": 1223
     },
     {
       "is_summary": false,
       "color_name": "Mono-Black",
       "short_name": "B",
-      "wins": 330,
-      "games": 656
+      "wins": 356,
+      "games": 699
     },
     {
       "is_summary": false,
       "color_name": "Mono-Red",
       "short_name": "R",
-      "wins": 3166,
-      "games": 5249
+      "wins": 3301,
+      "games": 5494
     },
     {
       "is_summary": false,
       "color_name": "Mono-Green",
       "short_name": "G",
-      "wins": 1645,
-      "games": 2895
+      "wins": 1735,
+      "games": 3047
     },
     {
       "is_summary": true,
       "color_name": "Two-color",
       "short_name": 2,
-      "wins": 202073,
-      "games": 364357
+      "wins": 212672,
+      "games": 383263
     },
     {
       "is_summary": false,
       "color_name": "Azorius (WU)",
       "short_name": "WU",
-      "wins": 8971,
-      "games": 16852
+      "wins": 9383,
+      "games": 17560
     },
     {
       "is_summary": false,
       "color_name": "Dimir (UB)",
       "short_name": "UB",
-      "wins": 11026,
-      "games": 21934
+      "wins": 11491,
+      "games": 22806
     },
     {
       "is_summary": false,
       "color_name": "Rakdos (BR)",
       "short_name": "BR",
-      "wins": 33096,
-      "games": 57519
+      "wins": 34849,
+      "games": 60489
     },
     {
       "is_summary": false,
       "color_name": "Gruul (RG)",
       "short_name": "RG",
-      "wins": 35592,
-      "games": 62962
+      "wins": 37498,
+      "games": 66358
     },
     {
       "is_summary": false,
       "color_name": "Selesnya (GW)",
       "short_name": "WG",
-      "wins": 11396,
-      "games": 21467
+      "wins": 11899,
+      "games": 22415
     },
     {
       "is_summary": false,
       "color_name": "Orzhov (WB)",
       "short_name": "WB",
-      "wins": 20893,
-      "games": 38687
+      "wins": 21941,
+      "games": 40636
     },
     {
       "is_summary": false,
       "color_name": "Golgari (BG)",
       "short_name": "BG",
-      "wins": 24710,
-      "games": 43553
+      "wins": 26132,
+      "games": 46082
     },
     {
       "is_summary": false,
       "color_name": "Simic (GU)",
       "short_name": "UG",
-      "wins": 23468,
-      "games": 42367
+      "wins": 24782,
+      "games": 44708
     },
     {
       "is_summary": false,
       "color_name": "Izzet (UR)",
       "short_name": "UR",
-      "wins": 15120,
-      "games": 27270
+      "wins": 15941,
+      "games": 28715
     },
     {
       "is_summary": false,
       "color_name": "Boros (RW)",
       "short_name": "WR",
-      "wins": 17801,
-      "games": 31746
+      "wins": 18756,
+      "games": 33494
     },
     {
       "is_summary": true,
       "color_name": "Three-color",
       "short_name": 3,
-      "wins": 37180,
-      "games": 70536
+      "wins": 39280,
+      "games": 74472
     },
     {
       "is_summary": false,
       "color_name": "Jeskai (WUR)",
       "short_name": "WUR",
-      "wins": 866,
-      "games": 1731
+      "wins": 907,
+      "games": 1800
     },
     {
       "is_summary": false,
       "color_name": "Sultai (UBG)",
       "short_name": "UBG",
-      "wins": 10484,
-      "games": 19126
+      "wins": 11230,
+      "games": 20491
     },
     {
       "is_summary": false,
       "color_name": "Mardu (BRW)",
       "short_name": "WBR",
-      "wins": 1275,
-      "games": 2665
+      "wins": 1342,
+      "games": 2799
     },
     {
       "is_summary": false,
       "color_name": "Temur (RGU)",
       "short_name": "URG",
-      "wins": 8865,
-      "games": 16205
+      "wins": 9299,
+      "games": 17006
     },
     {
       "is_summary": false,
       "color_name": "Abzan (GWB)",
       "short_name": "WBG",
-      "wins": 1531,
-      "games": 3071
+      "wins": 1652,
+      "games": 3311
     },
     {
       "is_summary": false,
       "color_name": "Esper (WUB)",
       "short_name": "WUB",
-      "wins": 2288,
-      "games": 4694
+      "wins": 2366,
+      "games": 4869
     },
     {
       "is_summary": false,
       "color_name": "Grixis (UBR)",
       "short_name": "UBR",
-      "wins": 1382,
-      "games": 2774
+      "wins": 1463,
+      "games": 2921
     },
     {
       "is_summary": false,
       "color_name": "Jund (BRG)",
       "short_name": "BRG",
-      "wins": 4966,
-      "games": 9519
+      "wins": 5286,
+      "games": 10122
     },
     {
       "is_summary": false,
       "color_name": "Naya (RGW)",
       "short_name": "WRG",
-      "wins": 1677,
-      "games": 3389
+      "wins": 1731,
+      "games": 3512
     },
     {
       "is_summary": false,
       "color_name": "Bant (GWU)",
       "short_name": "WUG",
-      "wins": 3846,
-      "games": 7362
+      "wins": 4004,
+      "games": 7641
     },
     {
       "is_summary": true,
       "color_name": "Four-color",
       "short_name": 4,
-      "wins": 1706,
-      "games": 3326
+      "wins": 1845,
+      "games": 3584
     },
     {
       "is_summary": false,
       "color_name": "Not-Green (WUBR)",
       "short_name": "WUBR",
-      "wins": 53,
-      "games": 108
+      "wins": 63,
+      "games": 127
     },
     {
       "is_summary": false,
       "color_name": "Not-White (UBRG)",
       "short_name": "UBRG",
-      "wins": 995,
-      "games": 1854
+      "wins": 1077,
+      "games": 1998
     },
     {
       "is_summary": false,
       "color_name": "Not-Blue (BRGW)",
       "short_name": "WBRG",
-      "wins": 102,
-      "games": 193
+      "wins": 105,
+      "games": 207
     },
     {
       "is_summary": false,
       "color_name": "Not-Black (RGWU)",
       "short_name": "WURG",
-      "wins": 272,
-      "games": 548
+      "wins": 298,
+      "games": 597
     },
     {
       "is_summary": false,
       "color_name": "Not-Red (GWUB)",
       "short_name": "WUBG",
-      "wins": 284,
-      "games": 623
+      "wins": 302,
+      "games": 655
     },
     {
       "is_summary": true,
       "color_name": "Five-color",
       "short_name": 5,
-      "wins": 25,
-      "games": 43
+      "wins": 27,
+      "games": 48
     },
     {
       "is_summary": false,
       "color_name": "All Colors (WUBRG)",
       "short_name": "WUBRG",
-      "wins": 25,
-      "games": 43
+      "wins": 27,
+      "games": 48
     },
     {
       "is_summary": true,
       "color_name": "All Decks",
       "short_name": "All",
-      "wins": 247332,
-      "games": 449350
+      "wins": 260496,
+      "games": 473036
     }
   ]
 }
