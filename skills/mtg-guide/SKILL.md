@@ -263,6 +263,7 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 
 - Commit email for this repo: `80615739+dweeb11@users.noreply.github.com`
 - Secret scan workflow on push/PR (`.gitleaks.toml` allowlists known false positives)
+- Workflow YAML lint on push/PR touching `.github/workflows/**` (`scripts/lint_workflows.py` + pinned actionlint)
 - Never commit `.env`, keys, `.private/`, raw research dumps
 - Archive old Limited guides with a banner linking to the current set
 
@@ -282,4 +283,5 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 - [ ] Spotlight lists validate 60 + Standard-legal
 - [ ] README + this skill match the pipeline
 - [ ] `python3 scripts/test_set_lifecycle.py` passes
+- [ ] `python3 scripts/lint_workflows.py` passes when workflows change
 - [ ] Draft-coaching fields reserved only (not implemented)

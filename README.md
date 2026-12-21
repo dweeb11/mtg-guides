@@ -42,6 +42,9 @@ python3 scripts/refresh_data.py --set TRK --start-date 2026-11-10 --end-date 202
 # Dry-run set lifecycle transitions (does not touch live Star Trek state)
 python3 scripts/test_set_lifecycle.py
 
+# Parse .github/workflows/*.yml (needs PyYAML; CI also runs actionlint)
+python3 scripts/lint_workflows.py
+
 # Rebuild the live notebook site
 python3 scripts/build_home.py
 python3 scripts/build_star_trek_guide.py
@@ -74,6 +77,7 @@ scripts/
   refresh_data.py
   check_set_status.py
   lib_set_state.py
+  lint_workflows.py
   test_set_lifecycle.py
   validate_decklist.py
   build_home.py
