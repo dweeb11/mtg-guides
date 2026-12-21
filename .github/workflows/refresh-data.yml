@@ -49,7 +49,6 @@ jobs:
           END_OVERRIDE: ${{ github.event.inputs.end_date || '' }}
         run: |
           set -euo pipefail
-          END="${END_OVERRIDE:-$(date -u +%F)}"
           python3 - <<'PY'
           import json, os, subprocess, sys
           from pathlib import Path
