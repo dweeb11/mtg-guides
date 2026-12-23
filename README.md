@@ -42,6 +42,10 @@ python3 scripts/refresh_data.py --set TRK --start-date 2026-11-10 --end-date 202
 # Dry-run set lifecycle transitions (does not touch live Star Trek state)
 python3 scripts/test_set_lifecycle.py
 
+# Fail if guide copy under docs/ or the skill uses an em dash (CI)
+python3 scripts/check_em_dashes.py
+python3 scripts/test_em_dashes.py
+
 # Parse .github/workflows/*.yml (needs PyYAML; CI also runs actionlint)
 python3 scripts/lint_workflows.py
 

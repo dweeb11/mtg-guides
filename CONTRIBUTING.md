@@ -16,6 +16,8 @@ The **Secret scan** workflow checks current files and available Git history on p
 
 The **Lint workflows** check runs on changes under `.github/workflows/` (and `scripts/lint_workflows.py`): it `yaml.safe_load`s every workflow file and runs a pinned `actionlint` binary so broken `run: |` indentation cannot ship with 0 jobs again. Locally: `python3 scripts/lint_workflows.py` (needs PyYAML).
 
+The **Tests** workflow runs on every push and pull request: set-lifecycle dry-runs (`python3 scripts/test_set_lifecycle.py`) and the no-em-dash writing-style check (`python3 scripts/test_em_dashes.py` / `check_em_dashes.py`). Em dashes in guide copy under `docs/` or `skills/mtg-guide/SKILL.md` fail CI with file and line; Scryfall `docs/data/**/cards.json` is excluded.
+
 Do not publish credentials, private keys, local backups, raw research output, or gateway/login diagnostics. `.gitignore` helps prevent accidental additions; it does not protect already tracked files or explicitly forced additions.
 
 The guide-building recipe, including where private build notes go, is in [`skills/mtg-guide/SKILL.md`](skills/mtg-guide/SKILL.md).
