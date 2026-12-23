@@ -764,6 +764,8 @@ def cmd_refresh(args: argparse.Namespace) -> int:
 
     # Update pointer metadata only when this set is already active (primary or outgoing).
     # Never auto-freeze or replace the pointer here; use --enter-dual-active / --finalize-launch.
+    # Preserve existing guide_slug / guide_href: custom folder slugs (e.g. FRA→fracture)
+    # are set only by activation flows, never by a plain weekly refresh.
     active_codes = {row["set_code"] for row in active_set_rows()}
     if code in active_codes:
         update_active_pointer_meta(
@@ -772,7 +774,6 @@ def cmd_refresh(args: argparse.Namespace) -> int:
             generated_at=meta.get("generated_at"),
             as_of_label=meta.get("as_of_label"),
             start_date=args.start_date,
-            guide_slug=set_info.get("slug") or out_dir.name,
             data_dir=out_dir.name,
         )
     else:
