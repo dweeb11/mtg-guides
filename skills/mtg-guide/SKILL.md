@@ -43,7 +43,7 @@ Encode these on every Limited and spotlight page. They come from the Star Trek L
 3. **Handwritten callouts stay direct and matter-of-fact.** No cutesy zingers ("trust the lanes"). Example: "red is dominant here."
 4. **No fake first-person player voice.** Prefer "Strong interactions" over "interaction I'd actually take".
 5. **Never invent coined format labels or cryptic shorthand.** Do not write "Build-up Limited." or "Live tops". Use normal Magic terms players actually say ("Top cards by win rate").
-6. **Never use em dashes anywhere** in copy, headings, titles, footers, or generator strings (Unicode U+2014, the HTML named mdash entity, or decimal entity 8212). Use periods, colons, commas, parentheses, or a spaced hyphen (` - `) instead. Verify with a search for those three forms on site pages/copy before shipping.
+6. **Never use em dashes anywhere** in copy, headings, titles, footers, or generator strings (Unicode U+2014, the HTML named mdash entity, or decimal entity 8212). Use periods, colons, commas, parentheses, or a spaced hyphen (` - `) instead. Enforced by `python3 scripts/check_em_dashes.py` / `test_em_dashes.py` in CI (scans `docs/` plus this skill; skips Scryfall `docs/data/**/cards.json`).
 7. **Leave trap/pass copy plain.** Prefer "Leave these for someone else." over sleeve metaphors.
 
 ## Layout rules (hard rules)
@@ -263,6 +263,7 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 
 - Commit email for this repo: `80615739+dweeb11@users.noreply.github.com`
 - Secret scan workflow on push/PR (`.gitleaks.toml` allowlists known false positives)
+- Tests workflow on push/PR (`scripts/test_set_lifecycle.py`, `scripts/test_em_dashes.py`)
 - Workflow YAML lint on push/PR touching `.github/workflows/**` (`scripts/lint_workflows.py` + pinned actionlint)
 - Never commit `.env`, keys, `.private/`, raw research dumps
 - Archive old Limited guides with a banner linking to the current set
@@ -277,11 +278,12 @@ Wizards mechanics / release / design articles. Limited Resources, Lords of Limit
 - [ ] Hub / Draft / Sealed pages present; hub URL still works
 - [ ] Color pairs render as scatter (not table); archetype filters sit in-section
 - [ ] Card tiles have no black sleeve bleed; captions clean in Dark + Light
-- [ ] Zero em dashes in site pages/copy (search for U+2014 and HTML mdash entities)
+- [ ] Zero em dashes in site pages/copy (`python3 scripts/check_em_dashes.py`)
 - [ ] Phone + desktop screenshots attached to the PR when UI changes
 - [ ] Fan Content Policy footer present
 - [ ] Spotlight lists validate 60 + Standard-legal
 - [ ] README + this skill match the pipeline
 - [ ] `python3 scripts/test_set_lifecycle.py` passes
+- [ ] `python3 scripts/test_em_dashes.py` passes
 - [ ] `python3 scripts/lint_workflows.py` passes when workflows change
 - [ ] Draft-coaching fields reserved only (not implemented)
